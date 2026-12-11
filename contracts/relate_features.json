@@ -1,0 +1,186 @@
+{
+  "format": "ubograph-relate-features/1",
+  "items": [
+    {
+      "id": "chains",
+      "feature": "Who controls a company",
+      "capability": "path_query",
+      "queries": [
+        "owners"
+      ],
+      "runs": [
+        "tests",
+        "build"
+      ],
+      "proof": [
+        "tests/test_relate_templates.py::test_cypher_returns_the_golden_ids_on_relate",
+        "owners"
+      ],
+      "status": "shipped"
+    },
+    {
+      "id": "loops",
+      "feature": "Ownership loops",
+      "capability": "path_query",
+      "queries": [
+        "cycles_all",
+        "loops"
+      ],
+      "runs": [
+        "tests",
+        "build"
+      ],
+      "proof": [
+        "tests/test_relate_templates.py::test_cypher_returns_the_golden_ids_on_relate",
+        "cycles_all"
+      ],
+      "status": "shipped"
+    },
+    {
+      "id": "outside",
+      "feature": "Owners outside the UK",
+      "capability": "path_query",
+      "queries": [
+        "offshore_paths",
+        "outside"
+      ],
+      "runs": [
+        "tests",
+        "build"
+      ],
+      "proof": [
+        "tests/test_relate_templates.py::test_cypher_returns_the_golden_ids_on_relate",
+        "offshore_paths"
+      ],
+      "status": "shipped"
+    },
+    {
+      "id": "group",
+      "feature": "Company groups",
+      "capability": "one_hop",
+      "queries": [
+        "company_links",
+        "group"
+      ],
+      "runs": [
+        "tests",
+        "build"
+      ],
+      "proof": [
+        "tests/test_relate_templates.py::test_cypher_returns_the_golden_ids_on_relate",
+        "company_links"
+      ],
+      "status": "shipped"
+    },
+    {
+      "id": "path",
+      "feature": "How two companies link",
+      "capability": "shortest_path",
+      "queries": [
+        "path"
+      ],
+      "runs": [
+        "tests",
+        "build"
+      ],
+      "proof": [
+        "tests/test_relate_templates.py::test_path_ties_go_to_the_lowest_edge_ids_on_relate",
+        "path"
+      ],
+      "status": "shipped"
+    },
+    {
+      "id": "ubo_ranking",
+      "feature": "Top beneficial owners",
+      "capability": "path_query",
+      "queries": [
+        "ubo_paths"
+      ],
+      "runs": [
+        "build"
+      ],
+      "proof": [
+        "ubo_paths"
+      ],
+      "status": "shipped"
+    },
+    {
+      "id": "similar_names",
+      "feature": "Similar names",
+      "capability": "vector_search",
+      "queries": [
+        "similar_names"
+      ],
+      "runs": [
+        "tests",
+        "build"
+      ],
+      "proof": [
+        "tests/test_store_build.py::test_vector_search_answers",
+        "similar_names"
+      ],
+      "status": "shipped"
+    },
+    {
+      "id": "search",
+      "feature": "Find a company by name",
+      "capability": "fulltext_search",
+      "queries": [
+        "search"
+      ],
+      "runs": [
+        "tests",
+        "build"
+      ],
+      "proof": [
+        "tests/test_store_build.py::test_fulltext_search_answers",
+        "search"
+      ],
+      "status": "shipped"
+    },
+    {
+      "id": "store",
+      "feature": "One store, many readers",
+      "capability": "aggregation",
+      "queries": [
+        "counts"
+      ],
+      "runs": [
+        "tests",
+        "build"
+      ],
+      "proof": [
+        "tests/test_store_build.py::test_open_is_read_only_and_refuses_every_kind_of_write",
+        "counts"
+      ],
+      "status": "shipped"
+    },
+    {
+      "id": "mcp",
+      "feature": "Connect an agent over MCP",
+      "capability": "read_only_guard",
+      "queries": [],
+      "runs": [],
+      "proof": [],
+      "status": "not_built"
+    },
+    {
+      "id": "agent_lock",
+      "feature": "Agent lock",
+      "capability": "read_only_guard",
+      "queries": [],
+      "runs": [],
+      "proof": [],
+      "status": "not_built"
+    },
+    {
+      "id": "map",
+      "feature": "Address map",
+      "capability": "geospatial",
+      "queries": [],
+      "runs": [],
+      "proof": [],
+      "status": "not_built"
+    }
+  ]
+}

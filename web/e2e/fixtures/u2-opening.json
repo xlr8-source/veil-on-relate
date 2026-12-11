@@ -1,0 +1,166 @@
+{
+  "session": "Explore chat, owner asks #885 and #896, demo dataset. Submit all eight turns in order in one live chat.",
+  "turns": [
+    {
+      "question": "who controls brindle mill foods ltd?",
+      "facts": [
+        "Brindle Mill Foods Ltd has no exact match in the demo. Ask which company the user meant, with the suggested matches and no control claim."
+      ],
+      "text": ["Nettle Mill Foods Limited", "Kelp Mill Foods Ltd", "Lark Mill Foods Ltd", "Osprey Mill Foods Ltd", "Dale Foods Ltd"],
+      "litNodes": ["c:ZZ031799", "c:ZZ032448", "c:ZZ031554", "c:ZZ032916", "c:ZZ033743"]
+    },
+    {
+      "question": "what is harlow corporate services limited",
+      "facts": [
+        "Harlow Corporate Services Limited is an entity recorded as an officer of 41 companies. No direct ownership stake is shown.",
+        "Show the profile in an accepted card."
+      ],
+      "card": true,
+      "text": ["Harlow Corporate Services Limited", "41"],
+      "litNodes": ["e:W0500"]
+    },
+    {
+      "question": "walk me through the chain related to it with the most flags",
+      "facts": [
+        "Resolve 'it' to Harlow. Among 41 directly linked companies, Anchor Ltd is first by company ID among eight tied at 2 Insights flags. The flags are Ownership loop and Nominee or busy officer.",
+        "Harlow is Anchor's corporate secretary through o:00069. Anchor's ownership paths are Ostrel B. → Anchor Ltd and Inkwell Ltd → Quill Ltd → Anchor Ltd.",
+        "Show the flag findings, link and paths in an accepted card."
+      ],
+      "card": true,
+      "text": ["Anchor Ltd", "Ownership loop", "Nominee or busy officer", "Ostrel B.", "Inkwell Ltd", "Quill Ltd"],
+      "litNodes": ["e:W0500", "c:ZZ030006", "p:W0001", "c:ZZ030007", "c:ZZ030005"],
+      "litEdges": ["o:00069"]
+    },
+    {
+      "question": "lay out the all the chain of anchro ltd with max amount of layers avaialbe",
+      "facts": [
+        "Resolve the swapped letters in Anchro Ltd to Anchor Ltd and run ownership to the maximum search depth of 8.",
+        "The returned ownership paths have 1 and 2 links. Show both paths and the direct links on the graph."
+      ],
+      "text": ["Anchor Ltd", "Ostrel B.", "Inkwell Ltd", "Quill Ltd"],
+      "litNodes": ["c:ZZ030006", "p:W0001", "c:ZZ030007", "c:ZZ030005"]
+    },
+    {
+      "question": "lay out the all the chain of anchor ltd with max amount of layers avaialbe",
+      "facts": [
+        "Search to depth 8. Ostrel B. holds more than 50 and under 75 percent of Anchor Ltd and is its controller by the register's test.",
+        "The second path is Inkwell Ltd → Quill Ltd → Anchor Ltd. Each link is more than 25 up to 50 percent.",
+        "Include the five officers: Dev A. as director since 2007, Omar R. as secretary since 2011, Harlow as corporate secretary, Quill as corporate director, and Lysander Nominees Limited as corporate nominee director.",
+        "Show Anchor's direct holding of more than 25 up to 50 percent of Inkwell Ltd, c:ZZ030007, in the same accepted card."
+      ],
+      "card": true,
+      "text": ["Anchor Ltd", "Ostrel B.", "Quill Ltd", "Inkwell Ltd", "Dev A.", "Omar R.", "Harlow Corporate Services Limited", "Lysander Nominees Limited"],
+      "litNodes": ["c:ZZ030006", "p:W0001", "c:ZZ030005", "c:ZZ030007", "p:W3198", "p:W3199", "e:W0500", "e:W0556"],
+      "litEdges": ["r:00007", "o:00318", "o:00319", "o:00069", "o:00148", "o:00238"]
+    },
+    {
+      "question": "what about dev a, and omar r. ? was it a mistake and why didnt you lay it in a propper frontend on this chat ?",
+      "facts": [
+        "Use Anchor Ltd as context to distinguish the matching people. Dev A. (p:W3198) is its director, appointed 2007-08-18. Omar R. (p:W3199) is its secretary, appointed 2011-11-15.",
+        "Show both appointments in an accepted card. Answer the question about omission from the actual result of the preceding turn."
+      ],
+      "card": true,
+      "text": ["Dev A.", "Omar R.", "Anchor Ltd"],
+      "litNodes": ["p:W3198", "p:W3199", "c:ZZ030006"],
+      "litEdges": ["o:00318", "o:00319"]
+    },
+    {
+      "question": "tell me everything about jasper cross security ltd",
+      "facts": [
+        "Resolve the company by name and present the company facts and ownership paths together.",
+        "Jasper Cross Security Ltd is active, incorporated 2011-01-15, with micro-entity accounts. SIC 68100 is buying and selling own real estate despite the name Security. Its address is used by 2–4 companies.",
+        "Jasper Roasting Ltd holds more than 25 up to 50 percent of shares and votes directly. Bruno O. holds 25–50 percent of Jasper Roasting Ltd and is connected through the chain. His stake in the intermediary falls below a majority, so the path does not establish him as a beneficial owner of Jasper Cross Security Ltd.",
+        "Jasper Cross Security Ltd directly holds more than 50 and under 75 percent of shares and votes in both Gorse Ridge Capital Ltd and Kestrel Cross Logistics Ltd.",
+        "Quince Ford Retail Limited is a sister held by Jasper Roasting Ltd at 25–50 percent. Jasper Cross Security Ltd has no holding in Quince Ford Retail Limited.",
+        "Hana H. is a director appointed 2012-03-03. Clara B. is a director appointed 2026-08-14, a recent appointment in the demo context."
+      ],
+      "nativeOnlyFacts": [
+        "The native demo store records direct stake notification dates of 2019-09-15 for Jasper Roasting, 2016-01-08 for Gorse Ridge and 2025-04-25 for Kestrel. The public browser pack omits these notification dates."
+      ],
+      "card": true,
+      "text": [
+        "Jasper Cross Security Ltd",
+        "Jasper Roasting Ltd",
+        "Bruno O.",
+        "Gorse Ridge Capital Ltd",
+        "Kestrel Cross Logistics Ltd",
+        "Quince Ford Retail Limited",
+        "Hana H.",
+        "Clara B.",
+        "2011-01-15",
+        "micro-entity",
+        "68100",
+        "2012-03-03",
+        "2026-08-14"
+      ],
+      "litNodes": [
+        "c:ZZ030346",
+        "c:ZZ030345",
+        "p:W0147",
+        "c:ZZ030347",
+        "c:ZZ030348",
+        "c:ZZ030349",
+        "p:W3350",
+        "p:W3351"
+      ],
+      "litEdges": [
+        "r:00351",
+        "r:00352",
+        "r:00353",
+        "r:00354",
+        "r:00355",
+        "o:00470",
+        "o:00471"
+      ]
+    },
+    {
+      "question": "in text what can we observe about it and all of its related nodes?",
+      "facts": [
+        "Reuse Jasper Cross Security Ltd from the previous answer. Explain the real-estate activity despite the name, the shared address and the recent appointment in prose, alongside all verified relationships.",
+        "Jasper Cross Security Ltd is active, incorporated 2011-01-15, with micro-entity accounts. SIC 68100 is buying and selling own real estate despite the name Security. Its address is used by 2–4 companies.",
+        "Jasper Roasting Ltd holds more than 25 up to 50 percent of shares and votes directly. Bruno O. holds 25–50 percent of Jasper Roasting Ltd and is connected through the chain. His stake in the intermediary falls below a majority, so the path does not establish him as a beneficial owner of Jasper Cross Security Ltd.",
+        "Jasper Cross Security Ltd directly holds more than 50 and under 75 percent of shares and votes in both Gorse Ridge Capital Ltd and Kestrel Cross Logistics Ltd.",
+        "Quince Ford Retail Limited is a sister held by Jasper Roasting Ltd at 25–50 percent. Jasper Cross Security Ltd has no holding in Quince Ford Retail Limited.",
+        "Hana H. is a director appointed 2012-03-03. Clara B. is a director appointed 2026-08-14, a recent appointment in the demo context."
+      ],
+      "nativeOnlyFacts": [
+        "The native demo store records direct stake notification dates of 2019-09-15 for Jasper Roasting, 2016-01-08 for Gorse Ridge and 2025-04-25 for Kestrel. The public browser pack omits these notification dates."
+      ],
+      "card": true,
+      "text": [
+        "Jasper Cross Security Ltd",
+        "Jasper Roasting Ltd",
+        "Bruno O.",
+        "Gorse Ridge Capital Ltd",
+        "Kestrel Cross Logistics Ltd",
+        "Quince Ford Retail Limited",
+        "Hana H.",
+        "Clara B.",
+        "2011-01-15",
+        "micro-entity",
+        "68100",
+        "2012-03-03",
+        "2026-08-14"
+      ],
+      "litNodes": [
+        "c:ZZ030346",
+        "c:ZZ030345",
+        "p:W0147",
+        "c:ZZ030347",
+        "c:ZZ030348",
+        "c:ZZ030349",
+        "p:W3350",
+        "p:W3351"
+      ],
+      "litEdges": [
+        "r:00351",
+        "r:00352",
+        "r:00353",
+        "r:00354",
+        "r:00355",
+        "o:00470",
+        "o:00471"
+      ]
+    }
+  ]
+}

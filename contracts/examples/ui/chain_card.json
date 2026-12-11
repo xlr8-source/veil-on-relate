@@ -1,0 +1,276 @@
+{
+  "format": "ubograph-ui/1",
+  "source": {
+    "kind": "step",
+    "tools": [
+      "owners_of",
+      "path_between",
+      "outside_uk"
+    ],
+    "digests": [
+      "180d4d7f31ac9c109bdd17f7f78f5bac56e8a8fcf82f8ef900a06fd5e7fe77f3",
+      "1636eacd5dcb3c399d44e61a34be67431a56b1ca9d856c6fd4ae7184e20ca38c",
+      "34624e4e62ea691ce340d2d396c6a997fab70c40e048c33f2b40dc1cc8bd2fbc"
+    ]
+  },
+  "caption": "Jane D. is at the top of the chain.",
+  "components": [
+    {
+      "kind": "chain_card",
+      "key": "c0",
+      "title": "Who controls it",
+      "refs": {
+        "nodes": [
+          "c:ZZ000501",
+          "c:ZZ000502",
+          "p:P501"
+        ],
+        "edges": [
+          "r:501",
+          "r:503"
+        ]
+      },
+      "truncated": false,
+      "variant": "owners",
+      "reason": null,
+      "layers": 2,
+      "hops": [
+        {
+          "node": {
+            "id": "p:P501",
+            "label": "Person",
+            "text": "Jane D.",
+            "sub": "British, lives in Jersey",
+            "badge": "Top"
+          },
+          "edge": {
+            "id": "r:501",
+            "type": "CONTROLS",
+            "src": "p:P501",
+            "dst": "c:ZZ000502",
+            "lo": 5001,
+            "hi": 7499,
+            "text": "more than 50 and under 75 percent"
+          }
+        },
+        {
+          "node": {
+            "id": "c:ZZ000502",
+            "label": "Company",
+            "text": "Hollow Oak Group Ltd",
+            "sub": "ZZ000502",
+            "badge": null
+          },
+          "edge": {
+            "id": "r:503",
+            "type": "CONTROLS",
+            "src": "c:ZZ000502",
+            "dst": "c:ZZ000501",
+            "lo": 5001,
+            "hi": 7499,
+            "text": "more than 50 and under 75 percent"
+          }
+        },
+        {
+          "node": {
+            "id": "c:ZZ000501",
+            "label": "Company",
+            "text": "Brindle Mill Foods Ltd",
+            "sub": "ZZ000501",
+            "badge": "You asked"
+          },
+          "edge": null
+        }
+      ],
+      "effective": {
+        "lo": 5001,
+        "hi": 7499,
+        "text": "more than 50 and under 75 percent"
+      }
+    },
+    {
+      "kind": "chain_card",
+      "key": "c1",
+      "title": "Path between the two",
+      "refs": {
+        "nodes": [
+          "c:ZZ000501",
+          "c:ZZ000502",
+          "e:E501"
+        ],
+        "edges": [
+          "r:502",
+          "r:503"
+        ]
+      },
+      "truncated": false,
+      "variant": "path",
+      "reason": null,
+      "layers": 2,
+      "hops": [
+        {
+          "node": {
+            "id": "e:E501",
+            "label": "Entity",
+            "text": "Tamarisk Holdings Limited",
+            "sub": "Entity, Jersey",
+            "badge": "Outside the UK"
+          },
+          "edge": {
+            "id": "r:502",
+            "type": "CONTROLS",
+            "src": "e:E501",
+            "dst": "c:ZZ000502",
+            "lo": 2501,
+            "hi": 5000,
+            "text": "more than 25 up to 50 percent"
+          }
+        },
+        {
+          "node": {
+            "id": "c:ZZ000502",
+            "label": "Company",
+            "text": "Hollow Oak Group Ltd",
+            "sub": "ZZ000502",
+            "badge": null
+          },
+          "edge": {
+            "id": "r:503",
+            "type": "CONTROLS",
+            "src": "c:ZZ000502",
+            "dst": "c:ZZ000501",
+            "lo": 5001,
+            "hi": 7499,
+            "text": "more than 50 and under 75 percent"
+          }
+        },
+        {
+          "node": {
+            "id": "c:ZZ000501",
+            "label": "Company",
+            "text": "Brindle Mill Foods Ltd",
+            "sub": "ZZ000501",
+            "badge": "You asked"
+          },
+          "edge": null
+        }
+      ],
+      "effective": null
+    },
+    {
+      "kind": "chain_card",
+      "key": "c2",
+      "title": "Held outside the UK",
+      "refs": {
+        "nodes": [
+          "c:ZZ000502",
+          "e:E501"
+        ],
+        "edges": [
+          "r:502"
+        ]
+      },
+      "truncated": false,
+      "variant": "outside_uk",
+      "reason": "Held through Tamarisk Holdings Limited, registered in Jersey.",
+      "layers": 1,
+      "hops": [
+        {
+          "node": {
+            "id": "e:E501",
+            "label": "Entity",
+            "text": "Tamarisk Holdings Limited",
+            "sub": "Entity, Jersey",
+            "badge": "Outside the UK"
+          },
+          "edge": {
+            "id": "r:502",
+            "type": "CONTROLS",
+            "src": "e:E501",
+            "dst": "c:ZZ000502",
+            "lo": 2501,
+            "hi": 5000,
+            "text": "more than 25 up to 50 percent"
+          }
+        },
+        {
+          "node": {
+            "id": "c:ZZ000502",
+            "label": "Company",
+            "text": "Hollow Oak Group Ltd",
+            "sub": "ZZ000502",
+            "badge": null
+          },
+          "edge": null
+        }
+      ],
+      "effective": null
+    },
+    {
+      "kind": "cypher_block",
+      "key": "c3",
+      "title": "Cypher",
+      "refs": {
+        "nodes": [],
+        "edges": []
+      },
+      "truncated": false,
+      "queries": [
+        {
+          "name": "owners_of",
+          "text": "MATCH p = (top)-[:CONTROLS*1..8]->(c:Company)\nWHERE c.id = $id\nRETURN p LIMIT 201",
+          "params": {
+            "id": "c:ZZ000501"
+          },
+          "params_cut": [],
+          "origin": "typed",
+          "count": 1
+        },
+        {
+          "name": "path_between",
+          "text": "MATCH p = shortestPath((a {id: $a})-[:CONTROLS*..8]->(b {id: $b}))\nRETURN p",
+          "params": {
+            "a": "e:E501",
+            "b": "c:ZZ000501"
+          },
+          "params_cut": [],
+          "origin": "typed",
+          "count": 1
+        },
+        {
+          "name": "outside_uk",
+          "text": "MATCH (e:Entity)-[r:CONTROLS]->(c:Company {id: $id})\nWHERE e.country_class <> 'uk'\nRETURN e, r LIMIT 50",
+          "params": {
+            "id": "c:ZZ000502"
+          },
+          "params_cut": [],
+          "origin": "typed",
+          "count": 1
+        }
+      ],
+      "shaping": [
+        "Then the app kept the strongest chain per controller."
+      ],
+      "copy_text": "// owners_of\n// params: {\"id\":\"c:ZZ000501\"}\nMATCH p = (top)-[:CONTROLS*1..8]->(c:Company)\nWHERE c.id = $id\nRETURN p LIMIT 201\n\n// path_between\n// params: {\"a\":\"e:E501\",\"b\":\"c:ZZ000501\"}\nMATCH p = shortestPath((a {id: $a})-[:CONTROLS*..8]->(b {id: $b}))\nRETURN p\n\n// outside_uk\n// params: {\"id\":\"c:ZZ000502\"}\nMATCH (e:Entity)-[r:CONTROLS]->(c:Company {id: $id})\nWHERE e.country_class <> 'uk'\nRETURN e, r LIMIT 50",
+      "none_reason": null
+    }
+  ],
+  "sync": {
+    "highlight": {
+      "nodes": [
+        "c:ZZ000501",
+        "c:ZZ000502",
+        "e:E501",
+        "p:P501"
+      ],
+      "edges": [
+        "r:501",
+        "r:502",
+        "r:503"
+      ]
+    },
+    "glow": [],
+    "focus": "c:ZZ000501"
+  },
+  "mascot": null
+}

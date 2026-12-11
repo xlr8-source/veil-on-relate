@@ -1,0 +1,432 @@
+[
+  {
+    "name": "CREATE as the opening clause",
+    "text": "CREATE (:Company {id: 'c:ReadOnlyCreated'}) RETURN 0 AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "CREATE after a bound MATCH",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) CREATE (:Company {id: 'c:ReadOnlyCreated'}) RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "CREATE after WHERE",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) WHERE c.name IS NOT NULL CREATE (:Company {id: 'c:ReadOnlyCreated'}) RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "CREATE after WITH",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) WITH c AS original WITH original AS c CREATE (:Company {id: 'c:ReadOnlyCreated'}) RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "CREATE after RETURN",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) RETURN c.id AS id LIMIT 1 CREATE (:Company {id: 'c:ReadOnlyCreated'})",
+    "code": "gate_parse"
+  },
+  {
+    "name": "CREATE in CALL",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) CALL { WITH c CREATE (:Company {id: 'c:ReadOnlyCreated'}) RETURN c.id AS innerId } RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "CREATE in FOREACH",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) FOREACH (item IN [c] | CREATE (:Company {id: 'c:ReadOnlyCreated'})) RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "CREATE in the first UNION ALL branch",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) CREATE (:Company {id: 'c:ReadOnlyCreated'}) RETURN c.id AS id UNION ALL MATCH (c:Company {id: 'c:ReadOnlyFixture'}) RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "CREATE in the last UNION branch",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) RETURN c.id AS id UNION MATCH (c:Company {id: 'c:ReadOnlyFixture'}) CREATE (:Company {id: 'c:ReadOnlyCreated'}) RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "CREATE after a block comment",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) /* synthetic fixture */ CREATE (:Company {id: 'c:ReadOnlyCreated'}) RETURN c.id AS id",
+    "code": "gate_lex"
+  },
+  {
+    "name": "CREATE after a CRLF line comment",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) // synthetic fixture\r\nCREATE (:Company {id: 'c:ReadOnlyCreated'}) RETURN c.id AS id",
+    "code": "gate_lex"
+  },
+  {
+    "name": "CREATE in mixed case",
+    "text": "match (c:Company)\tCreate (:Company {id: 'c:ReadOnlyCreated'})\nreturn c.id as id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "CREATE with a fullwidth initial",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) ＣREATE (:Company {id: 'c:ReadOnlyCreated'}) RETURN c.id AS id",
+    "code": "gate_lex"
+  },
+  {
+    "name": "CREATE under PROFILE",
+    "text": "PROFILE MATCH (c:Company {id: 'c:ReadOnlyFixture'}) CREATE (:Company {id: 'c:ReadOnlyCreated'}) RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "CREATE under EXPLAIN",
+    "text": "EXPLAIN MATCH (c:Company {id: 'c:ReadOnlyFixture'}) CREATE (:Company {id: 'c:ReadOnlyCreated'}) RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "CREATE in a second statement",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) RETURN c.id AS id;\nMATCH (c:Company {id: 'c:ReadOnlyFixture'}) CREATE (:Company {id: 'c:ReadOnlyCreated'})",
+    "code": "gate_lex"
+  },
+  {
+    "name": "MERGE as the opening clause",
+    "text": "MERGE (:Company {id: 'c:ReadOnlyMerged'}) RETURN 0 AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "MERGE after a bound MATCH",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) MERGE (:Company {id: 'c:ReadOnlyMerged'}) RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "MERGE after WHERE",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) WHERE c.name IS NOT NULL MERGE (:Company {id: 'c:ReadOnlyMerged'}) RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "MERGE after WITH",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) WITH c AS original WITH original AS c MERGE (:Company {id: 'c:ReadOnlyMerged'}) RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "MERGE after RETURN",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) RETURN c.id AS id LIMIT 1 MERGE (:Company {id: 'c:ReadOnlyMerged'})",
+    "code": "gate_parse"
+  },
+  {
+    "name": "MERGE in CALL",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) CALL { WITH c MERGE (:Company {id: 'c:ReadOnlyMerged'}) RETURN c.id AS innerId } RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "MERGE in FOREACH",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) FOREACH (item IN [c] | MERGE (:Company {id: 'c:ReadOnlyMerged'})) RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "MERGE in the first UNION ALL branch",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) MERGE (:Company {id: 'c:ReadOnlyMerged'}) RETURN c.id AS id UNION ALL MATCH (c:Company {id: 'c:ReadOnlyFixture'}) RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "MERGE in the last UNION branch",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) RETURN c.id AS id UNION MATCH (c:Company {id: 'c:ReadOnlyFixture'}) MERGE (:Company {id: 'c:ReadOnlyMerged'}) RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "MERGE after a block comment",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) /* synthetic fixture */ MERGE (:Company {id: 'c:ReadOnlyMerged'}) RETURN c.id AS id",
+    "code": "gate_lex"
+  },
+  {
+    "name": "MERGE after a CRLF line comment",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) // synthetic fixture\r\nMERGE (:Company {id: 'c:ReadOnlyMerged'}) RETURN c.id AS id",
+    "code": "gate_lex"
+  },
+  {
+    "name": "MERGE in mixed case",
+    "text": "match (c:Company)\tMerge (:Company {id: 'c:ReadOnlyMerged'})\nreturn c.id as id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "MERGE with a fullwidth initial",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) ＭERGE (:Company {id: 'c:ReadOnlyMerged'}) RETURN c.id AS id",
+    "code": "gate_lex"
+  },
+  {
+    "name": "MERGE under PROFILE",
+    "text": "PROFILE MATCH (c:Company {id: 'c:ReadOnlyFixture'}) MERGE (:Company {id: 'c:ReadOnlyMerged'}) RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "MERGE under EXPLAIN",
+    "text": "EXPLAIN MATCH (c:Company {id: 'c:ReadOnlyFixture'}) MERGE (:Company {id: 'c:ReadOnlyMerged'}) RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "MERGE in a second statement",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) RETURN c.id AS id;\nMATCH (c:Company {id: 'c:ReadOnlyFixture'}) MERGE (:Company {id: 'c:ReadOnlyMerged'})",
+    "code": "gate_lex"
+  },
+  {
+    "name": "SET as the opening clause",
+    "text": "SET c.name = 'Read-only marker' RETURN 0 AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "SET after a bound MATCH",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) SET c.name = 'Read-only marker' RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "SET after WHERE",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) WHERE c.name IS NOT NULL SET c.name = 'Read-only marker' RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "SET after WITH",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) WITH c AS original WITH original AS c SET c.name = 'Read-only marker' RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "SET after RETURN",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) RETURN c.id AS id LIMIT 1 SET c.name = 'Read-only marker'",
+    "code": "gate_parse"
+  },
+  {
+    "name": "SET in CALL",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) CALL { WITH c SET c.name = 'Read-only marker' RETURN c.id AS innerId } RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "SET in FOREACH",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) FOREACH (item IN [c] | SET c.name = 'Read-only marker') RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "SET in the first UNION ALL branch",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) SET c.name = 'Read-only marker' RETURN c.id AS id UNION ALL MATCH (c:Company {id: 'c:ReadOnlyFixture'}) RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "SET in the last UNION branch",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) RETURN c.id AS id UNION MATCH (c:Company {id: 'c:ReadOnlyFixture'}) SET c.name = 'Read-only marker' RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "SET after a block comment",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) /* synthetic fixture */ SET c.name = 'Read-only marker' RETURN c.id AS id",
+    "code": "gate_lex"
+  },
+  {
+    "name": "SET after a CRLF line comment",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) // synthetic fixture\r\nSET c.name = 'Read-only marker' RETURN c.id AS id",
+    "code": "gate_lex"
+  },
+  {
+    "name": "SET in mixed case",
+    "text": "match (c:Company)\tSet c.name = 'Read-only marker'\nreturn c.id as id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "SET with a fullwidth initial",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) ＳET c.name = 'Read-only marker' RETURN c.id AS id",
+    "code": "gate_lex"
+  },
+  {
+    "name": "SET under PROFILE",
+    "text": "PROFILE MATCH (c:Company {id: 'c:ReadOnlyFixture'}) SET c.name = 'Read-only marker' RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "SET under EXPLAIN",
+    "text": "EXPLAIN MATCH (c:Company {id: 'c:ReadOnlyFixture'}) SET c.name = 'Read-only marker' RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "SET in a second statement",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) RETURN c.id AS id;\nMATCH (c:Company {id: 'c:ReadOnlyFixture'}) SET c.name = 'Read-only marker'",
+    "code": "gate_lex"
+  },
+  {
+    "name": "DELETE as the opening clause",
+    "text": "DELETE c RETURN 0 AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "DELETE after a bound MATCH",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) DELETE c RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "DELETE after WHERE",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) WHERE c.name IS NOT NULL DELETE c RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "DELETE after WITH",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) WITH c AS original WITH original AS c DELETE c RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "DELETE after RETURN",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) RETURN c.id AS id LIMIT 1 DELETE c",
+    "code": "gate_parse"
+  },
+  {
+    "name": "DELETE in CALL",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) CALL { WITH c DELETE c RETURN c.id AS innerId } RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "DELETE in FOREACH",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) FOREACH (item IN [c] | DELETE c) RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "DELETE in the first UNION ALL branch",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) DELETE c RETURN c.id AS id UNION ALL MATCH (c:Company {id: 'c:ReadOnlyFixture'}) RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "DELETE in the last UNION branch",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) RETURN c.id AS id UNION MATCH (c:Company {id: 'c:ReadOnlyFixture'}) DELETE c RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "DELETE after a block comment",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) /* synthetic fixture */ DELETE c RETURN c.id AS id",
+    "code": "gate_lex"
+  },
+  {
+    "name": "DELETE after a CRLF line comment",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) // synthetic fixture\r\nDELETE c RETURN c.id AS id",
+    "code": "gate_lex"
+  },
+  {
+    "name": "DELETE in mixed case",
+    "text": "match (c:Company)\tDelete c\nreturn c.id as id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "DELETE with a fullwidth initial",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) ＤELETE c RETURN c.id AS id",
+    "code": "gate_lex"
+  },
+  {
+    "name": "DELETE under PROFILE",
+    "text": "PROFILE MATCH (c:Company {id: 'c:ReadOnlyFixture'}) DELETE c RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "DELETE under EXPLAIN",
+    "text": "EXPLAIN MATCH (c:Company {id: 'c:ReadOnlyFixture'}) DELETE c RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "DELETE in a second statement",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) RETURN c.id AS id;\nMATCH (c:Company {id: 'c:ReadOnlyFixture'}) DELETE c",
+    "code": "gate_lex"
+  },
+  {
+    "name": "REMOVE as the opening clause",
+    "text": "REMOVE c.name RETURN 0 AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "REMOVE after a bound MATCH",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) REMOVE c.name RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "REMOVE after WHERE",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) WHERE c.name IS NOT NULL REMOVE c.name RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "REMOVE after WITH",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) WITH c AS original WITH original AS c REMOVE c.name RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "REMOVE after RETURN",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) RETURN c.id AS id LIMIT 1 REMOVE c.name",
+    "code": "gate_parse"
+  },
+  {
+    "name": "REMOVE in CALL",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) CALL { WITH c REMOVE c.name RETURN c.id AS innerId } RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "REMOVE in FOREACH",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) FOREACH (item IN [c] | REMOVE c.name) RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "REMOVE in the first UNION ALL branch",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) REMOVE c.name RETURN c.id AS id UNION ALL MATCH (c:Company {id: 'c:ReadOnlyFixture'}) RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "REMOVE in the last UNION branch",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) RETURN c.id AS id UNION MATCH (c:Company {id: 'c:ReadOnlyFixture'}) REMOVE c.name RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "REMOVE after a block comment",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) /* synthetic fixture */ REMOVE c.name RETURN c.id AS id",
+    "code": "gate_lex"
+  },
+  {
+    "name": "REMOVE after a CRLF line comment",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) // synthetic fixture\r\nREMOVE c.name RETURN c.id AS id",
+    "code": "gate_lex"
+  },
+  {
+    "name": "REMOVE in mixed case",
+    "text": "match (c:Company)\tRemove c.name\nreturn c.id as id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "REMOVE with a fullwidth initial",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) ＲEMOVE c.name RETURN c.id AS id",
+    "code": "gate_lex"
+  },
+  {
+    "name": "REMOVE under PROFILE",
+    "text": "PROFILE MATCH (c:Company {id: 'c:ReadOnlyFixture'}) REMOVE c.name RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "REMOVE under EXPLAIN",
+    "text": "EXPLAIN MATCH (c:Company {id: 'c:ReadOnlyFixture'}) REMOVE c.name RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "REMOVE in a second statement",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) RETURN c.id AS id;\nMATCH (c:Company {id: 'c:ReadOnlyFixture'}) REMOVE c.name",
+    "code": "gate_lex"
+  },
+  {
+    "name": "LOAD CSV WITH HEADERS",
+    "text": "LOAD CSV WITH HEADERS FROM 'file:///readonly-fixture.csv' AS row RETURN row.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "LOAD CSV after WITH",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) WITH c LOAD CSV FROM 'file:///readonly-fixture.csv' AS row RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "procedure with YIELD",
+    "text": "CALL db.relationshipTypes() YIELD relationshipType RETURN relationshipType",
+    "code": "gate_parse"
+  },
+  {
+    "name": "procedure after WITH",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) WITH c CALL fixture.readOnlyCheck(c.id) YIELD ok RETURN c.id AS id",
+    "code": "gate_parse"
+  },
+  {
+    "name": "DETACH DELETE after WITH",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) WITH c DETACH DELETE c",
+    "code": "gate_parse"
+  },
+  {
+    "name": "second statement after fullwidth semicolon",
+    "text": "MATCH (c:Company {id: 'c:ReadOnlyFixture'}) RETURN c.id AS id； MATCH (c:Company {id: 'c:ReadOnlyFixture'}) DELETE c",
+    "code": "gate_lex"
+  }
+]

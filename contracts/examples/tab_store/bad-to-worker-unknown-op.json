@@ -1,0 +1,10 @@
+{
+  "target": "to_worker",
+  "why": "an op the worker does not know",
+  "schema_rejects": true,
+  "data": {
+    "v": 1,
+    "id": 1,
+    "op": "reset"
+  }
+}

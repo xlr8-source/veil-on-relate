@@ -1,0 +1,13 @@
+{
+  "name": "ubograph-deploy-tool",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Deploy-time tool only (wrangler, to bundle and deploy the door Worker). Never part of the site build. See docs/DEPLOY-WORKER.md.",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "wrangler": "4.158.0"
+  }
+}

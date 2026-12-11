@@ -1,0 +1,12 @@
+store/** binary
+*.rl binary
+snapshots/** -text
+contracts/** -text
+runs/** -text
+eval/** -text
+tests/expected/** -text
+setup text eol=lf
+Makefile text eol=lf
+*.sh text eol=lf
+LICENSE text eol=lf
+_headers text eol=lf

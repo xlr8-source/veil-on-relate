@@ -1,0 +1,771 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ubograph.invalid/contracts/snapshot.schema.json",
+  "title": "ubograph snapshot (format ubograph-snapshot/1)",
+  "description": "This file has no root instance: validate a manifest against #/$defs/Manifest and each JSONL row against #/$defs/<Label or REL type>. Rows have exactly these keys (extra keys are an error). In privacy.persons 'counts' mode Company rows also carry individual_controllers and individual_officers and there are no Person rows; in 'scoped' mode those two keys are absent. Rows are sorted by id. Rules the schema cannot state (id equals c:<number>, sort order, sha256 and counts, every Person has exactly one relationship unless it carries a reach id, reach and not_ranked agree with the links) are checked by snapshot.py and by the TS loader. Authority: snapshot.validate_row (fullmatch) is the gate, not this file. Every pattern here ends in $, and JSON Schema (ECMA-262) has no \\Z, so a validator that searches (Python jsonschema) also accepts a value with a trailing newline (\"2015-03-02\\n\") that validate_row refuses; tests/test_schemas.py pins that gap.",
+  "$defs": {
+    "Manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "name",
+        "kind",
+        "preset",
+        "created_at",
+        "builder",
+        "source",
+        "privacy",
+        "vector",
+        "officers",
+        "files",
+        "counts"
+      ],
+      "properties": {
+        "format": {
+          "const": "ubograph-snapshot/1"
+        },
+        "name": {
+          "type": "string"
+        },
+        "kind": {
+          "const": "invented"
+        },
+        "preset": {
+          "enum": [
+            "tiny",
+            "demo",
+            "1k",
+            "10k",
+            "50k"
+          ]
+        },
+        "created_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "builder": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "version",
+            "git_commit"
+          ],
+          "properties": {
+            "version": {
+              "type": "string"
+            },
+            "git_commit": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "source": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "company_file",
+                "psc_files",
+                "psc_snapshot_date",
+                "attribution",
+                "terms_url"
+              ],
+              "properties": {
+                "company_file": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "name",
+                    "date",
+                    "sha256"
+                  ],
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "date": {
+                      "type": "string"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                },
+                "psc_files": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "name",
+                      "sha256"
+                    ],
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      }
+                    }
+                  }
+                },
+                "psc_snapshot_date": {
+                  "type": "string"
+                },
+                "attribution": {
+                  "type": "string"
+                },
+                "terms_url": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "privacy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "persons"
+          ],
+          "properties": {
+            "persons": {
+              "enum": [
+                "scoped",
+                "counts"
+              ]
+            }
+          }
+        },
+        "vector": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "fn",
+            "dim"
+          ],
+          "properties": {
+            "fn": {
+              "const": "tri-fnv1a-signed/1"
+            },
+            "dim": {
+              "const": 128
+            }
+          }
+        },
+        "officers": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source",
+            "fetched_from",
+            "fetched_to",
+            "companies"
+          ],
+          "properties": {
+            "source": {
+              "enum": [
+                "api",
+                "invented",
+                "none"
+              ]
+            },
+            "fetched_from": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "fetched_to": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "companies": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "fetched",
+                "not_fetched",
+                "failed"
+              ],
+              "properties": {
+                "fetched": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "not_fetched": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "failed": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        },
+        "files": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "kind",
+              "label",
+              "rows",
+              "sha256"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^(nodes|rels)/[A-Za-z_]+\\.jsonl(\\.gz)?$"
+              },
+              "kind": {
+                "enum": [
+                  "node",
+                  "rel"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "rows": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          }
+        },
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "nodes",
+            "rels"
+          ],
+          "properties": {
+            "nodes": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "Company",
+                "Entity",
+                "Person"
+              ],
+              "properties": {
+                "Company": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "Entity": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "Person": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            },
+            "rels": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "CONTROLS",
+                "MAYBE_SAME",
+                "OFFICER_OF"
+              ],
+              "properties": {
+                "CONTROLS": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "MAYBE_SAME": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "OFFICER_OF": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "invented"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Company": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "number",
+        "name",
+        "status",
+        "category",
+        "incorporated",
+        "sic",
+        "origin",
+        "address_shared",
+        "statements",
+        "exempt",
+        "accounts",
+        "officers_status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[c]:[A-Za-z0-9]{1,32}$"
+        },
+        "number": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9]{1,32}$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "category": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "incorporated": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sic": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9]{4,5}$"
+          }
+        },
+        "origin": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "address_shared": {
+          "enum": [
+            "1",
+            "2-4",
+            "5-19",
+            "20+",
+            null
+          ]
+        },
+        "statements": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          }
+        },
+        "exempt": {
+          "type": "boolean"
+        },
+        "accounts": {
+          "description": "Slug of the company category (proxy for company size weighting); null when not known. The size-weight table lives in contracts/explore_vocab.json (created later by S2h).",
+          "enum": [
+            "dormant",
+            "micro-entity",
+            "small",
+            "total-exemption-small",
+            "total-exemption-full",
+            "unaudited-abridged",
+            "audited-abridged",
+            "medium",
+            "full",
+            "group",
+            "audit-exemption-subsidiary",
+            "filing-exemption-subsidiary",
+            "initial",
+            "no-accounts-filed",
+            "accounts-type-not-available",
+            "partial-exemption",
+            "unknown",
+            null
+          ]
+        },
+        "officers_status": {
+          "enum": [
+            "fetched",
+            "not_fetched",
+            "failed"
+          ]
+        },
+        "district": {
+          "description": "Optional. Postcode outward code (for example M1 or SW1A), or null. Set only when at least 10 companies of the same preset share it (checked by verify-public, not by this schema). Rows that have no district omit the key.",
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Z]{1,2}[0-9][0-9A-Z]?$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "individual_controllers": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "individual_officers": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "Entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "name",
+        "country",
+        "country_class",
+        "reg_number",
+        "source"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[e]:[A-Za-z0-9]{1,32}$"
+        },
+        "kind": {
+          "enum": [
+            "corporate",
+            "legal"
+          ]
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "country": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "country_class": {
+          "enum": [
+            "uk",
+            "cd_ot",
+            "foreign",
+            "unknown"
+          ]
+        },
+        "reg_number": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "enum": [
+            "psc",
+            "officer",
+            "both"
+          ]
+        }
+      }
+    },
+    "Person": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "display",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[p]:[A-Za-z0-9]{1,32}$"
+        },
+        "display": {
+          "type": "string",
+          "pattern": "^((Person|Director|Secretary|Member|Manager|Officer) [A-Z]{1,3}|Protected person|Name not shown|[^\\s\\d!-&(-,./:-@\\[-`{-~'\u2019\\-][^\\s\\d!-&(-,./:-@\\[-`{-~]* [^\\s\\d!-/:-@\\[-`{-~\u2019]\\.)$",
+          "description": "Fictional display: one invented forename token, one uppercase letter of any script and a full stop, or a role label such as 'Person A' or 'Director A'. 'Name not shown' and 'Protected person' are the only hidden-name labels. This pattern is an approximation; snapshot.forename_initial_ok and verify-public enforce it."
+        },
+        "kind": {
+          "enum": [
+            "individual",
+            "protected",
+            "beneficial_owner",
+            "officer"
+          ]
+        },
+        "nationality": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[^0-9]+$",
+          "description": "One name from the closed FCDO list of country and territory names (citizen names, plus English, Welsh, Scottish and Northern Irish). British and Briton remain distinct list values. Never free text and never a digit. Absent when the fixture value is not on the list (src/ubograph/data/countries.json, Contains public sector information licensed under the Open Government Licence v3.0; snapshot.validate_row and countries.py are the rule, this pattern is only the structure)."
+        },
+        "country_of_residence": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[^0-9]+$",
+          "description": "One name from the closed FCDO list of country and territory names (country and territory names, official names, plus England, Scotland, Wales, Northern Ireland, UK and Great Britain). Never free text and never a digit. Absent when the fixture value is not on the list (src/ubograph/data/countries.json; snapshot.validate_row and countries.py are the rule, this pattern is only the structure)."
+        },
+        "reach": {
+          "type": "string",
+          "pattern": "^k:[a-z2-7]{26}$",
+          "description": "Fictional reach id generated from the demo fixture seed. It links rows only inside this invented graph. A person may link to several companies only when it carries a reach id. One reach id is on one Person row of kind individual."
+        },
+        "not_ranked": {
+          "type": "boolean",
+          "description": "True when the fictional reach id links more than 100 companies in this graph (snapshot.REACH_CAP). The person remains visible on each company but is not ranked as a beneficial owner."
+        }
+      },
+      "description": "The fictional Person fields are this allow-list and nothing else (snapshot.PERSON_ALLOW_LIST): never a title, middle names, an address or any birth field. Optional: nationality, country_of_residence, reach, not_ranked."
+    },
+    "CONTROLS": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "src",
+        "dst",
+        "strength",
+        "bands",
+        "held_via",
+        "notified_on"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[r]:[A-Za-z0-9]{1,32}$"
+        },
+        "src": {
+          "type": "string",
+          "pattern": "^[pce]:[A-Za-z0-9]{1,32}$"
+        },
+        "dst": {
+          "type": "string",
+          "pattern": "^[ce]:[A-Za-z0-9]{1,32}$"
+        },
+        "strength": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "bands": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Share and vote bands are inclusive basis-point intervals, table snapshot.BAND_BASIS_POINTS (10000 = 100 percent): 25_50 = 2501..5000, 50_75 = 5001..7499, 75_100 = 7500..10000, more_than_25 = 2501..10000 (overseas entities filed only as more than 25 percent). UK register wording: 25_50 is more than 25 but not more than 50 percent, 50_75 is more than 50 but less than 75 percent, 75_100 is 75 percent or more.",
+          "items": {
+            "enum": [
+              "shares_25_50",
+              "shares_50_75",
+              "shares_75_100",
+              "votes_25_50",
+              "votes_50_75",
+              "votes_75_100",
+              "shares_more_than_25",
+              "votes_more_than_25",
+              "appoints_directors",
+              "significant_influence",
+              "other"
+            ]
+          }
+        },
+        "held_via": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "direct",
+              "trust",
+              "firm",
+              "control_over_trust",
+              "control_over_firm",
+              "llp",
+              "overseas_entity"
+            ]
+          }
+        },
+        "notified_on": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "MAYBE_SAME": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "src",
+        "dst",
+        "score",
+        "basis"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[m]:[A-Za-z0-9]{1,32}$"
+        },
+        "src": {
+          "type": "string",
+          "pattern": "^[e]:[A-Za-z0-9]{1,32}$"
+        },
+        "dst": {
+          "type": "string",
+          "pattern": "^[c]:[A-Za-z0-9]{1,32}$"
+        },
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "basis": {
+          "enum": [
+            "number",
+            "name_trigram"
+          ]
+        }
+      }
+    },
+    "OFFICER_OF": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "src",
+        "dst",
+        "role",
+        "role_class",
+        "nominee",
+        "appointed_on"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[o]:[A-Za-z0-9]{1,32}$"
+        },
+        "src": {
+          "type": "string",
+          "pattern": "^[pce]:[A-Za-z0-9]{1,32}$"
+        },
+        "dst": {
+          "type": "string",
+          "pattern": "^[c]:[A-Za-z0-9]{1,32}$"
+        },
+        "role": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "role_class": {
+          "enum": [
+            "director",
+            "secretary",
+            "llp_member",
+            "manager",
+            "other"
+          ]
+        },
+        "nominee": {
+          "type": "boolean"
+        },
+        "appointed_on": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

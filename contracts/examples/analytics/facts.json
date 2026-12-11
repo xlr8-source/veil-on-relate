@@ -1,0 +1,100 @@
+{
+  "format": "ubograph-facts/1",
+  "dataset": {
+    "id": "demo",
+    "kind": "invented",
+    "manifest_sha256": "aea70f28f1024842b1b5e4c141824b8035d182076b39d85ffb534cd751c466cc",
+    "slice_rule": null
+  },
+  "companies": {
+    "c:ZZ040101": {
+      "status": "active",
+      "category": "private-limited-company",
+      "incorporated": "2015-03-02",
+      "sic": [
+        "70100"
+      ],
+      "statements": [],
+      "address_shared": "2-4",
+      "origin": "united-kingdom",
+      "loop": 1
+    },
+    "c:ZZ040201": {
+      "status": "active",
+      "category": "private-limited-company",
+      "incorporated": "2012-09-17",
+      "sic": [
+        "47110",
+        "47190"
+      ],
+      "statements": [],
+      "address_shared": "1",
+      "origin": "united-kingdom",
+      "similar": [
+        [
+          "c:ZZ040202",
+          912
+        ],
+        [
+          "e:E5",
+          903
+        ]
+      ]
+    },
+    "c:ZZ040301": {
+      "status": "dissolved",
+      "category": "private-limited-company",
+      "incorporated": "2009-01-30",
+      "sic": [
+        "47110"
+      ],
+      "statements": [],
+      "address_shared": "20+",
+      "origin": "united-kingdom",
+      "group": [
+        "G2",
+        2
+      ]
+    },
+    "c:ZZ040401": {
+      "status": "active",
+      "category": null,
+      "incorporated": null,
+      "sic": [],
+      "statements": [
+        "psc-exists-but-not-identified"
+      ],
+      "address_shared": null,
+      "origin": null,
+      "group": [
+        "G1",
+        4
+      ]
+    }
+  },
+  "persons": {
+    "p:P4": {
+      "protected": 1
+    },
+    "p:W0001": {
+      "reach": 7
+    },
+    "p:W0388": {
+      "reach": 7
+    },
+    "p:W0420": {
+      "not_ranked": 1
+    }
+  },
+  "entities": {
+    "e:E9": {
+      "unnamed": 1
+    }
+  },
+  "reach": {
+    "7": [
+      "p:W0001",
+      "p:W0388"
+    ]
+  }
+}

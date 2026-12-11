@@ -1,0 +1,176 @@
+{
+  "format": "ubograph-ui/1",
+  "source": {
+    "kind": "answer",
+    "tools": [
+      "owners_of",
+      "describe"
+    ],
+    "digests": [
+      "180d4d7f31ac9c109bdd17f7f78f5bac56e8a8fcf82f8ef900a06fd5e7fe77f3",
+      "6090c06d575f7d845af9cae06f0db57db4b893285de0db89b9f8213bcf4e7c76"
+    ]
+  },
+  "caption": null,
+  "components": [
+    {
+      "kind": "answer",
+      "key": "c0",
+      "title": "Answer",
+      "refs": {
+        "nodes": [
+          "c:ZZ000501",
+          "c:ZZ000502",
+          "e:E501",
+          "p:P501",
+          "p:P502"
+        ],
+        "edges": [
+          "r:501",
+          "r:502",
+          "r:504"
+        ]
+      },
+      "truncated": false,
+      "text": "Jane D. is at the top of the chain. Control is a range, more than 50 and under 75 percent.",
+      "measure_text": "Values are ranges from bands, not exact percentages.",
+      "claims": [
+        {
+          "text": "Jane D. holds more than 50 and under 75 percent of Hollow Oak Group Ltd.",
+          "verdict": "supported",
+          "reasons": [],
+          "edges": [
+            "r:501"
+          ],
+          "nodes": [
+            "c:ZZ000502",
+            "p:P501"
+          ],
+          "on_click": {
+            "do": "highlight",
+            "nodes": [
+              "c:ZZ000502",
+              "p:P501"
+            ],
+            "edges": [
+              "r:501"
+            ]
+          }
+        },
+        {
+          "text": "Tamarisk Holdings Limited holds more than 25 up to 50 percent of Hollow Oak Group Ltd.",
+          "verdict": "supported",
+          "reasons": [],
+          "edges": [
+            "r:502"
+          ],
+          "nodes": [
+            "c:ZZ000502",
+            "e:E501"
+          ],
+          "on_click": {
+            "do": "highlight",
+            "nodes": [
+              "c:ZZ000502",
+              "e:E501"
+            ],
+            "edges": [
+              "r:502"
+            ]
+          }
+        },
+        {
+          "text": "Hollow Oak Group Ltd was set up in 2009.",
+          "verdict": "unsupported",
+          "reasons": [
+            "no_edges"
+          ],
+          "edges": [],
+          "nodes": [],
+          "on_click": {
+            "do": "highlight",
+            "nodes": [],
+            "edges": []
+          }
+        },
+        {
+          "text": "Omar K. holds 75 percent or more of Brindle Mill Foods Ltd.",
+          "verdict": "invalid",
+          "reasons": [
+            "band_mismatch"
+          ],
+          "edges": [
+            "r:504"
+          ],
+          "nodes": [
+            "c:ZZ000501",
+            "p:P502"
+          ],
+          "on_click": {
+            "do": "highlight",
+            "nodes": [
+              "c:ZZ000501",
+              "p:P502"
+            ],
+            "edges": [
+              "r:504"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "cypher_block",
+      "key": "c1",
+      "title": "Cypher",
+      "refs": {
+        "nodes": [],
+        "edges": []
+      },
+      "truncated": false,
+      "queries": [
+        {
+          "name": "owners_of",
+          "text": "MATCH p = (top)-[:CONTROLS*1..8]->(c:Company)\nWHERE c.id = $id\nRETURN p LIMIT 201",
+          "params": {
+            "id": "c:ZZ000501"
+          },
+          "params_cut": [],
+          "origin": "typed",
+          "count": 1
+        },
+        {
+          "name": "describe",
+          "text": "MATCH (c:Company) WHERE c.id = $id\nRETURN c, COUNT { ()-[:CONTROLS]->(c) } AS controllers",
+          "params": {
+            "id": "c:ZZ000501"
+          },
+          "params_cut": [],
+          "origin": "typed",
+          "count": 1
+        }
+      ],
+      "shaping": [
+        "Then the app kept the strongest chain per controller."
+      ],
+      "copy_text": "// owners_of\n// params: {\"id\":\"c:ZZ000501\"}\nMATCH p = (top)-[:CONTROLS*1..8]->(c:Company)\nWHERE c.id = $id\nRETURN p LIMIT 201\n\n// describe\n// params: {\"id\":\"c:ZZ000501\"}\nMATCH (c:Company) WHERE c.id = $id\nRETURN c, COUNT { ()-[:CONTROLS]->(c) } AS controllers",
+      "none_reason": null
+    }
+  ],
+  "sync": {
+    "highlight": {
+      "nodes": [
+        "c:ZZ000502",
+        "e:E501",
+        "p:P501"
+      ],
+      "edges": [
+        "r:501",
+        "r:502"
+      ]
+    },
+    "glow": [],
+    "focus": "c:ZZ000501"
+  },
+  "mascot": null
+}

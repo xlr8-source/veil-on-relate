@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ubograph"
+version = "0.1.0"
+description = "Who controls a company: an invented ownership world in a Relate graph, typed tools and an evidence-checked agent."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "relate-db==1.0.1",
+    "anthropic==2.8.0",
+    "mcp==2.3.0",
+    "networkx==3.7",
+    "pydantic==2.14.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "jsonschema==4.26.0",
+]
+
+[project.scripts]
+ubograph = "ubograph.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ubograph = ["data/*.csv", "data/*.json", "vocab/*.csv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
+markers = [
+    "network: needs the internet (never in make test)",
+    "api: one live AI question, needs an AI key, costs cents",
+]

@@ -1,0 +1,69 @@
+{"country":"Luxembourg","country_class":"foreign","id":"e:W0001","kind":"corporate","name":"Cedarpoint Capital S.A.","reg_number":"ZZB8573503","source":"psc"}
+{"country":"United States","country_class":"foreign","id":"e:W0002","kind":"corporate","name":"Harbor Light Inc.","reg_number":"ZZ2864419","source":"psc"}
+{"country":"USA","country_class":"foreign","id":"e:W0003","kind":"corporate","name":"Pinecrest Holdings LLC","reg_number":"ZZ7001272","source":"psc"}
+{"country":"U.S.A.","country_class":"foreign","id":"e:W0004","kind":"corporate","name":"Redwood Ventures Inc.","reg_number":"ZZ2219399","source":"psc"}
+{"country":"Delaware","country_class":"foreign","id":"e:W0005","kind":"corporate","name":"Stonebridge Capital LLC","reg_number":"ZZ1876791","source":"psc"}
+{"country":"State of Delaware","country_class":"foreign","id":"e:W0006","kind":"corporate","name":"Cascade Foods Inc.","reg_number":"ZZ8380092","source":"psc"}
+{"country":"United States","country_class":"foreign","id":"e:W0007","kind":"corporate","name":"Lakeshore Partners LP","reg_number":"ZZ5594740","source":"psc"}
+{"country":"USA","country_class":"foreign","id":"e:W0008","kind":"corporate","name":"Summit Peak Corp.","reg_number":"ZZ6424162","source":"psc"}
+{"country":"U.S.A.","country_class":"foreign","id":"e:W0009","kind":"corporate","name":"Bluegrass Trading LLC","reg_number":"ZZ7963223","source":"psc"}
+{"country":"Delaware","country_class":"foreign","id":"e:W0010","kind":"corporate","name":"Ironwood Media Inc.","reg_number":"ZZ6178248","source":"psc"}
+{"country":"State of Delaware","country_class":"foreign","id":"e:W0011","kind":"corporate","name":"Prairie Wind Energy LLC","reg_number":"ZZ6173876","source":"psc"}
+{"country":"Germany","country_class":"foreign","id":"e:W0012","kind":"corporate","name":"Delmar Investments GmbH","reg_number":"ZZHRB0161370","source":"psc"}
+{"country":"Cayman Islands","country_class":"cd_ot","id":"e:W0027","kind":"corporate","name":"Halloran Capital Limited","reg_number":"ZZ3952599","source":"psc"}
+{"country":"Switzerland","country_class":"foreign","id":"e:W0030","kind":"corporate","name":"Lindqvist Partners GmbH","reg_number":"ZZCHE2383241","source":"psc"}
+{"country":"Netherlands","country_class":"foreign","id":"e:W0041","kind":"corporate","name":"Zielinski Trading N.V.","reg_number":"ZZNL4934493","source":"psc"}
+{"country":null,"country_class":"unknown","id":"e:W0083","kind":"corporate","name":"ALDERBROOK HOLDINGS LIMITED","reg_number":"ZZX2350140","source":"psc"}
+{"country":null,"country_class":"unknown","id":"e:W0084","kind":"corporate","name":"OAKFORD PACKAGING HOLDING LIMITED","reg_number":"ZZX7203790","source":"psc"}
+{"country":null,"country_class":"unknown","id":"e:W0085","kind":"corporate","name":"AMBERHOLLOW DIGITAL LTD","reg_number":"ZZX0231126","source":"psc"}
+{"country":null,"country_class":"unknown","id":"e:W0086","kind":"corporate","name":"HERROWMOOR ESTATES LTD","reg_number":"ZZX9524253","source":"psc"}
+{"country":null,"country_class":"unknown","id":"e:W0087","kind":"corporate","name":"FALLOWTHORPE LEISURE GROUP LIMITED","reg_number":"ZZX3676315","source":"psc"}
+{"country":null,"country_class":"unknown","id":"e:W0088","kind":"corporate","name":"IVYSTONE SOFTWARE LIMITED","reg_number":"ZZX0487470","source":"psc"}
+{"country":null,"country_class":"unknown","id":"e:W0091","kind":"corporate","name":"COPPERBRIDGE FITNESS LTD","reg_number":"ZZX2456191","source":"psc"}
+{"country":null,"country_class":"unknown","id":"e:W0108","kind":"corporate","name":"ALDERBROOK HOLDINGS HOLDING LIMITED","reg_number":"ZZX1605036","source":"psc"}
+{"country":null,"country_class":"unknown","id":"e:W0109","kind":"corporate","name":"OAKFORD PACKAGING LTD","reg_number":"ZZX1865405","source":"psc"}
+{"country":null,"country_class":"unknown","id":"e:W0110","kind":"corporate","name":"EMBERHOLLOW DIGITAL LTD","reg_number":"ZZX5171960","source":"psc"}
+{"country":null,"country_class":"unknown","id":"e:W0111","kind":"corporate","name":"HARROWMOOR ESTATES GROUP LIMITED","reg_number":"ZZX7188945","source":"psc"}
+{"country":null,"country_class":"unknown","id":"e:W0112","kind":"corporate","name":"FALLOWTHORPE LEISURE LIMITED","reg_number":"ZZX4122650","source":"psc"}
+{"country":null,"country_class":"unknown","id":"e:W0113","kind":"corporate","name":"IVYSTONE SOFTWARE HOLDING LIMITED","reg_number":"ZZX1756475","source":"psc"}
+{"country":null,"country_class":"unknown","id":"e:W0116","kind":"corporate","name":"COPPERBRIDGE FITNESS GROUP LIMITED","reg_number":"ZZX1227647","source":"psc"}
+{"country":null,"country_class":"unknown","id":"e:W0118","kind":"corporate","name":"Falcone Investments Limited","reg_number":"zz030002","source":"psc"}
+{"country":null,"country_class":"unknown","id":"e:W0122","kind":"corporate","name":"Lindqvist Investments Limited","reg_number":"zz031508","source":"psc"}
+{"country":null,"country_class":"unknown","id":"e:W0123","kind":"corporate","name":"Sarnoff Participations Limited","reg_number":"zz030331","source":"psc"}
+{"country":"Singapore","country_class":"foreign","id":"e:W0131","kind":"legal","name":"Hartung Trust","reg_number":"ZZSG1917646","source":"psc"}
+{"country":"Malta","country_class":"foreign","id":"e:W0147","kind":"corporate","name":"Sarnoff Properties Limited","reg_number":"ZZC5923748","source":"psc"}
+{"country":"Cyprus","country_class":"foreign","id":"e:W0160","kind":"corporate","name":"Aldrin Asset Management Limited","reg_number":"ZZHE8534888","source":"psc"}
+{"country":"United Arab Emirates","country_class":"foreign","id":"e:W0167","kind":"corporate","name":"Ravenna Holdings LLC","reg_number":"ZZAE5070980","source":"psc"}
+{"country":"Spain","country_class":"foreign","id":"e:W0191","kind":"legal","name":"Halloran Pension Fund","reg_number":"ZZES8281542","source":"both"}
+{"country":"Switzerland","country_class":"foreign","id":"e:W0212","kind":"corporate","name":"Marenco Properties AG","reg_number":"ZZCHE0765077","source":"psc"}
+{"country":"Norway","country_class":"foreign","id":"e:W0237","kind":"corporate","name":"Kovacs Holdings AS","reg_number":"ZZNO2194178","source":"psc"}
+{"country":"Ireland","country_class":"foreign","id":"e:W0248","kind":"legal","name":"Montoya Pension Fund","reg_number":"ZZIE3881480","source":"psc"}
+{"country":"Italy","country_class":"foreign","id":"e:W0308","kind":"corporate","name":"Weissmann Investments S.p.A.","reg_number":"ZZIT1909458","source":"psc"}
+{"country":"Germany","country_class":"foreign","id":"e:W0350","kind":"corporate","name":"Torvald Properties AG","reg_number":"ZZHRB0945821","source":"psc"}
+{"country":"United Arab Emirates","country_class":"foreign","id":"e:W0375","kind":"corporate","name":"Ivanova Participations LLC","reg_number":"ZZAE2164071","source":"psc"}
+{"country":"Spain","country_class":"foreign","id":"e:W0422","kind":"legal","name":"Brandt Foundation","reg_number":"ZZES8881128","source":"psc"}
+{"country":"France","country_class":"foreign","id":"e:W0449","kind":"corporate","name":"Rosenthal Asset Management SAS","reg_number":"ZZFR1044679","source":"psc"}
+{"country":"Hong Kong","country_class":"foreign","id":"e:W0481","kind":"corporate","name":"Novak Capital Limited","reg_number":"ZZHK7193115","source":"psc"}
+{"country":"United Kingdom","country_class":"uk","id":"e:W0499","kind":"corporate","name":"Westmere Company Secretaries Limited","reg_number":"ZZ90556143","source":"officer"}
+{"country":"United Kingdom","country_class":"uk","id":"e:W0500","kind":"corporate","name":"Harlow Corporate Services Limited","reg_number":"ZZ96289975","source":"officer"}
+{"country":"United Kingdom","country_class":"uk","id":"e:W0501","kind":"corporate","name":"Ember Management Limited","reg_number":"ZZ93198377","source":"officer"}
+{"country":"United Kingdom","country_class":"uk","id":"e:W0502","kind":"corporate","name":"Quince Advisory Limited","reg_number":"ZZ90797180","source":"officer"}
+{"country":"United Kingdom","country_class":"uk","id":"e:W0506","kind":"corporate","name":"Eddy Directors Limited","reg_number":"ZZ91354771","source":"officer"}
+{"country":"United Kingdom","country_class":"uk","id":"e:W0512","kind":"corporate","name":"Indigo Management Limited","reg_number":"ZZ93409434","source":"officer"}
+{"country":"United Kingdom","country_class":"uk","id":"e:W0518","kind":"corporate","name":"Indigo Directors Limited","reg_number":"ZZ94069825","source":"officer"}
+{"country":"United Kingdom","country_class":"uk","id":"e:W0519","kind":"corporate","name":"Thistle Management Limited","reg_number":"ZZ91621915","source":"officer"}
+{"country":"United Kingdom","country_class":"uk","id":"e:W0520","kind":"corporate","name":"Lark Advisory Limited","reg_number":"ZZ95792202","source":"officer"}
+{"country":"United Kingdom","country_class":"uk","id":"e:W0523","kind":"corporate","name":"Rowan Corporate Services Limited","reg_number":"ZZ92660139","source":"officer"}
+{"country":"United Kingdom","country_class":"uk","id":"e:W0524","kind":"corporate","name":"Fallow Advisory Limited","reg_number":"ZZ95277664","source":"officer"}
+{"country":"United Kingdom","country_class":"uk","id":"e:W0532","kind":"corporate","name":"Quarry Directors Limited","reg_number":"ZZ91628923","source":"officer"}
+{"country":"Jersey","country_class":"cd_ot","id":"e:W0556","kind":"corporate","name":"Lysander Nominees Limited","reg_number":"ZZ92648256","source":"officer"}
+{"country":"Jersey","country_class":"cd_ot","id":"e:W0565","kind":"corporate","name":"Valmora Nominees Limited","reg_number":"ZZ91355720","source":"officer"}
+{"country":"Jersey","country_class":"cd_ot","id":"e:W0568","kind":"corporate","name":"Ivanova Nominees Limited","reg_number":"ZZ96659063","source":"officer"}
+{"country":"Guernsey","country_class":"cd_ot","id":"e:W0573","kind":"corporate","name":"Lysander Nominees Limited","reg_number":"ZZ95446759","source":"officer"}
+{"country":"Guernsey","country_class":"cd_ot","id":"e:W0579","kind":"corporate","name":"Pellino Nominees Limited","reg_number":"ZZ90245616","source":"officer"}
+{"country":null,"country_class":"unknown","id":"e:W0581","kind":"corporate","name":null,"reg_number":null,"source":"officer"}
+{"country":null,"country_class":"unknown","id":"e:W0595","kind":"corporate","name":null,"reg_number":null,"source":"officer"}
+{"country":null,"country_class":"unknown","id":"e:W0597","kind":"corporate","name":null,"reg_number":null,"source":"officer"}
+{"country":"British Virgin Islands","country_class":"cd_ot","id":"e:W0601","kind":"corporate","name":"Velnor Trust Company Ltd","reg_number":"ZZ4758105","source":"psc"}
+{"country":"Luxembourg","country_class":"foreign","id":"e:W0602","kind":"corporate","name":"Ostrevan Participations S.a r.l.","reg_number":"ZZ2135536","source":"psc"}
+{"country":"United Kingdom","country_class":"uk","id":"e:W0603","kind":"corporate","name":"Pelvorn Nominees Limited","reg_number":"ZZ91433412","source":"officer"}

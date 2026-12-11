@@ -1,0 +1,6 @@
+{"display":"Person A","id":"p:P1","kind":"individual"}
+{"display":"Person A","id":"p:P2","kind":"individual"}
+{"display":"Person A","id":"p:P3","kind":"individual"}
+{"display":"Protected person","id":"p:P4","kind":"protected"}
+{"display":"Director A","id":"p:P5","kind":"officer"}
+{"display":"Secretary A","id":"p:P6","kind":"officer"}

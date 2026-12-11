@@ -1,0 +1,427 @@
+{
+  "format": "ubograph-analytics-tiny/1",
+  "snapshot": "tiny",
+  "about": "Hand answers for the analytics build on snapshots/tiny (arch sec 10, P1). Worked out from the 34 CONTROLS rows by hand, not from the code: two loops (C11 C12 and C14 C15 C16); E1 Luxembourg over C1 C2 C3 C18 C19 and E2 Jersey over C17; seven company groups; C20 filed a statement that nobody is identified, C22 filed one that a controller exists but is not identified, C34 filed nothing; two people rank, because a person is the beneficial owner of every company down a majority chain: P2 of C7, C6, C4 and C5, P3 of C10, C8 and C9 (P1 holds one company and P4 is protected). The tie rule for the five longest chains is layers desc, then entity id, then company id.",
+  "counts": {
+    "companies": 34,
+    "persons": 4,
+    "entities": 5,
+    "controls": 34,
+    "loops": 2,
+    "companies_in_loops": 5,
+    "offshore_companies": 6,
+    "groups": 7,
+    "no_identified_controller": 3
+  },
+  "ubo_ranking": {
+    "status": "ok",
+    "total": 2,
+    "items": [
+      {
+        "rank": 1,
+        "person": {
+          "key": "p:P2",
+          "text": "Person A",
+          "sub": null
+        },
+        "companies": 4,
+        "majority": 4,
+        "items_total": 4,
+        "items": [
+          {
+            "company": "c:ZZ000107",
+            "band": {
+              "lo": 7500,
+              "hi": 10000,
+              "text": "75 percent or more"
+            },
+            "layers": 1,
+            "majority": true
+          },
+          {
+            "company": "c:ZZ000106",
+            "band": {
+              "lo": 7500,
+              "hi": 10000,
+              "text": "between 75 and 100 percent"
+            },
+            "layers": 2,
+            "majority": true
+          },
+          {
+            "company": "c:ZZ000104",
+            "band": {
+              "lo": 7500,
+              "hi": 10000,
+              "text": "between 75 and 100 percent"
+            },
+            "layers": 3,
+            "majority": true
+          },
+          {
+            "company": "c:ZZ000105",
+            "band": {
+              "lo": 5001,
+              "hi": 7499,
+              "text": "between 50 and 74 percent"
+            },
+            "layers": 2,
+            "majority": true
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "person": {
+          "key": "p:P3",
+          "text": "Person A",
+          "sub": null
+        },
+        "companies": 3,
+        "majority": 3,
+        "items_total": 3,
+        "items": [
+          {
+            "company": "c:ZZ000110",
+            "band": {
+              "lo": 7500,
+              "hi": 10000,
+              "text": "75 percent or more"
+            },
+            "layers": 1,
+            "majority": true
+          },
+          {
+            "company": "c:ZZ000108",
+            "band": {
+              "lo": 7500,
+              "hi": 10000,
+              "text": "between 75 and 100 percent"
+            },
+            "layers": 2,
+            "majority": true
+          },
+          {
+            "company": "c:ZZ000109",
+            "band": {
+              "lo": 7500,
+              "hi": 10000,
+              "text": "between 75 and 100 percent"
+            },
+            "layers": 2,
+            "majority": true
+          }
+        ]
+      }
+    ]
+  },
+  "loops": [
+    {
+      "size": 2,
+      "nodes": [
+        "c:ZZ000111",
+        "c:ZZ000112",
+        "c:ZZ000111"
+      ],
+      "edges": [
+        "r:014",
+        "r:015"
+      ]
+    },
+    {
+      "size": 3,
+      "nodes": [
+        "c:ZZ000114",
+        "c:ZZ000115",
+        "c:ZZ000116",
+        "c:ZZ000114"
+      ],
+      "edges": [
+        "r:017",
+        "r:018",
+        "r:019"
+      ]
+    }
+  ],
+  "offshore": {
+    "total": 6,
+    "by_country": [
+      {
+        "country": "Luxembourg",
+        "class": "foreign",
+        "companies": 5,
+        "owners": 1
+      },
+      {
+        "country": "Jersey",
+        "class": "cd_ot",
+        "companies": 1,
+        "owners": 1
+      }
+    ],
+    "longest": [
+      {
+        "top": "e:E1",
+        "company": "c:ZZ000101",
+        "nodes": [
+          "e:E1",
+          "c:ZZ000103",
+          "c:ZZ000102",
+          "c:ZZ000101"
+        ],
+        "edges": [
+          "r:001",
+          "r:002",
+          "r:003"
+        ],
+        "layers": 3
+      },
+      {
+        "top": "e:E1",
+        "company": "c:ZZ000102",
+        "nodes": [
+          "e:E1",
+          "c:ZZ000103",
+          "c:ZZ000102"
+        ],
+        "edges": [
+          "r:001",
+          "r:002"
+        ],
+        "layers": 2
+      },
+      {
+        "top": "e:E1",
+        "company": "c:ZZ000118",
+        "nodes": [
+          "e:E1",
+          "c:ZZ000103",
+          "c:ZZ000118"
+        ],
+        "edges": [
+          "r:001",
+          "r:021"
+        ],
+        "layers": 2
+      },
+      {
+        "top": "e:E1",
+        "company": "c:ZZ000119",
+        "nodes": [
+          "e:E1",
+          "c:ZZ000103",
+          "c:ZZ000119"
+        ],
+        "edges": [
+          "r:001",
+          "r:022"
+        ],
+        "layers": 2
+      },
+      {
+        "top": "e:E1",
+        "company": "c:ZZ000103",
+        "nodes": [
+          "e:E1",
+          "c:ZZ000103"
+        ],
+        "edges": [
+          "r:001"
+        ],
+        "layers": 1
+      }
+    ]
+  },
+  "groups": [
+    {
+      "key": "G1",
+      "label": "c:ZZ000134",
+      "members": 10,
+      "sample": [
+        "c:ZZ000125",
+        "c:ZZ000126",
+        "c:ZZ000127",
+        "c:ZZ000128",
+        "c:ZZ000129",
+        "c:ZZ000130",
+        "c:ZZ000131",
+        "c:ZZ000132"
+      ],
+      "cut_below": null
+    },
+    {
+      "key": "G2",
+      "label": "c:ZZ000103",
+      "members": 5,
+      "sample": [
+        "c:ZZ000101",
+        "c:ZZ000102",
+        "c:ZZ000118",
+        "c:ZZ000119"
+      ],
+      "cut_below": null
+    },
+    {
+      "key": "G3",
+      "label": "c:ZZ000107",
+      "members": 4,
+      "sample": [
+        "c:ZZ000104",
+        "c:ZZ000105",
+        "c:ZZ000106"
+      ],
+      "cut_below": null
+    },
+    {
+      "key": "G4",
+      "label": "c:ZZ000110",
+      "members": 3,
+      "sample": [
+        "c:ZZ000108",
+        "c:ZZ000109"
+      ],
+      "cut_below": null
+    },
+    {
+      "key": "G5",
+      "label": "c:ZZ000111",
+      "members": 3,
+      "sample": [
+        "c:ZZ000112",
+        "c:ZZ000113"
+      ],
+      "cut_below": null
+    },
+    {
+      "key": "G6",
+      "label": "c:ZZ000114",
+      "members": 3,
+      "sample": [
+        "c:ZZ000115",
+        "c:ZZ000116"
+      ],
+      "cut_below": null
+    },
+    {
+      "key": "G7",
+      "label": "c:ZZ000122",
+      "members": 2,
+      "sample": [
+        "c:ZZ000121"
+      ],
+      "cut_below": null
+    }
+  ],
+  "unidentified": {
+    "total": 3,
+    "items": [
+      {
+        "code": "no-individual-or-entity-with-signficant-control",
+        "companies": 1
+      },
+      {
+        "code": "none_filed",
+        "companies": 1
+      },
+      {
+        "code": "psc-exists-but-not-identified",
+        "companies": 1
+      }
+    ]
+  },
+  "facts": {
+    "loop_companies": [
+      "c:ZZ000111",
+      "c:ZZ000112",
+      "c:ZZ000114",
+      "c:ZZ000115",
+      "c:ZZ000116"
+    ],
+    "group_of": {
+      "c:ZZ000101": [
+        "G2",
+        5
+      ],
+      "c:ZZ000134": [
+        "G1",
+        10
+      ],
+      "c:ZZ000113": [
+        "G5",
+        3
+      ],
+      "c:ZZ000121": [
+        "G7",
+        2
+      ]
+    },
+    "no_group": [
+      "c:ZZ000117",
+      "c:ZZ000120",
+      "c:ZZ000123",
+      "c:ZZ000124"
+    ],
+    "persons": {
+      "p:P4": {
+        "protected": 1
+      }
+    },
+    "entities": {
+      "e:E5": {
+        "unnamed": 1
+      }
+    }
+  },
+  "chips": {
+    "c:ZZ000101": {
+      "id": "c:ZZ000101",
+      "label": "Company",
+      "text": "Alder Retail Ltd",
+      "sub": "ZZ000101",
+      "badge": null
+    },
+    "e:E1": {
+      "id": "e:E1",
+      "label": "Entity",
+      "text": "Cedar Capital SA",
+      "sub": "Entity, Luxembourg",
+      "badge": null
+    }
+  },
+  "edge_chips": {
+    "r:001": {
+      "id": "r:001",
+      "type": "CONTROLS",
+      "src": "e:E1",
+      "dst": "c:ZZ000103",
+      "lo": 5001,
+      "hi": 7499,
+      "text": "more than 50 and under 75 percent"
+    },
+    "r:022": {
+      "id": "r:022",
+      "type": "CONTROLS",
+      "src": "c:ZZ000103",
+      "dst": "c:ZZ000119",
+      "lo": 2501,
+      "hi": 5000,
+      "text": "more than 25 up to 50 percent"
+    }
+  },
+  "company_runs_rows": {
+    "about": "rows per query in company_order for c:ZZ000101: the company row, two holders (c:ZZ000102 and p:P1), two top owners (e:E1 and p:P1), no loop, one chain from E1 outside the UK, four linked companies",
+    "c:ZZ000101": [
+      1,
+      2,
+      2,
+      0,
+      1,
+      4
+    ]
+  },
+  "ubo_counts": {
+    "p:P1": 1,
+    "p:P2": 4,
+    "p:P3": 3
+  }
+}

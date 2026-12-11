@@ -1,0 +1,941 @@
+{
+  "about": "Golden vectors of the tier 2 Cypher gate (web/src/core/relate/cypherGate.ts; AI-BRAIN-DESIGN sec 3.2, 3.3, 3.5; B0-5 cap 8). accept: canonical is the print when it differs from text (else text itself); run is the text sent to Relate when it differs from canonical; rel_types when not []. refuse: the code, and words the message must contain. The first 29 refuse rows are the 29 forms of freeCypher.aibrain.test.ts.",
+  "accept": [
+    {
+      "name": "plain read with a LIMIT under the cap",
+      "text": "MATCH (c:Company) RETURN c.id AS id LIMIT 5",
+      "run": "MATCH (c:Company) RETURN c.id AS id LIMIT 5"
+    },
+    {
+      "name": "no LIMIT: the run fetches 201",
+      "text": "MATCH (c:Company) RETURN c.id AS id",
+      "run": "MATCH (c:Company) RETURN c.id AS id LIMIT 201"
+    },
+    {
+      "name": "a LIMIT above the cap is forced to 201",
+      "text": "MATCH (c:Company) RETURN c.id AS id LIMIT 100000",
+      "run": "MATCH (c:Company) RETURN c.id AS id LIMIT 201"
+    },
+    {
+      "name": "a LIMIT of exactly 201 is kept",
+      "text": "MATCH (c:Company) RETURN c.id AS id LIMIT 201",
+      "run": "MATCH (c:Company) RETURN c.id AS id LIMIT 201"
+    },
+    {
+      "name": "no alias",
+      "text": "MATCH (n:Company) RETURN n.id",
+      "run": "MATCH (n:Company) RETURN n.id LIMIT 201"
+    },
+    {
+      "name": "var-length from the bound end, cap 8",
+      "text": "MATCH (c:Company {id: 'c:ZZ031182'})<-[:CONTROLS*1..8]-(h) RETURN DISTINCT h.id AS id",
+      "rel_types": [
+        "CONTROLS"
+      ]
+    },
+    {
+      "name": "var-length *1..7",
+      "text": "MATCH (c:Company {id: 'c:ZZ031182'})<-[:CONTROLS*1..7]-(h) RETURN DISTINCT h.id AS id",
+      "rel_types": [
+        "CONTROLS"
+      ]
+    },
+    {
+      "name": "var-length *1..1",
+      "text": "MATCH (c:Company {id: 'c:ZZ031182'})<-[:CONTROLS*1..1]-(h) RETURN h.id AS id",
+      "rel_types": [
+        "CONTROLS"
+      ]
+    },
+    {
+      "name": "officers, filter, count, order",
+      "text": "MATCH (p:Person)-[r:OFFICER_OF]->(c:Company) WHERE c.name CONTAINS 'PARK' AND r.role IS NOT NULL RETURN p.display AS name, count(c) AS k ORDER BY k DESC LIMIT 10",
+      "rel_types": [
+        "OFFICER_OF"
+      ]
+    },
+    {
+      "name": "WITH, WHERE after WITH, ORDER BY, SKIP",
+      "text": "MATCH (c:Company) WITH c, size(c.name) AS n WHERE n > 3 RETURN c.id AS id ORDER BY n DESC, id ASC SKIP 2 LIMIT 3",
+      "run": "MATCH (c:Company) WITH c, size(c.name) AS n WHERE n > 3 RETURN c.id AS id ORDER BY n DESC, id ASC SKIP 2 LIMIT 3"
+    },
+    {
+      "name": "WITH DISTINCT with ORDER BY and LIMIT",
+      "text": "MATCH (c:Company)<-[:CONTROLS]-(h) WITH DISTINCT h ORDER BY h.id LIMIT 50 RETURN h.id AS id",
+      "rel_types": [
+        "CONTROLS"
+      ]
+    },
+    {
+      "name": "OPTIONAL MATCH sharing a variable, collect DISTINCT",
+      "text": "MATCH (e:Entity) OPTIONAL MATCH (e)-[:CONTROLS]->(c:Company) RETURN e.country AS country, collect(DISTINCT c.id) AS ids",
+      "rel_types": [
+        "CONTROLS"
+      ]
+    },
+    {
+      "name": "path variable and all() over relationships(p)",
+      "text": "MATCH p = (c:Company)<-[:CONTROLS*1..8]-(h) WHERE c.id = 'c:ZZ031182' AND all(r IN relationships(p) WHERE r.strength >= 1) RETURN count(p) AS k",
+      "rel_types": [
+        "CONTROLS"
+      ]
+    },
+    {
+      "name": "two link types, undirected, label test, IN list",
+      "text": "MATCH (a:Company)-[:CONTROLS|OFFICER_OF]-(b) WHERE NOT b:Person AND a.id IN ['c:1', 'c:2'] RETURN a.id AS a, labels(b) AS l",
+      "rel_types": [
+        "CONTROLS",
+        "OFFICER_OF"
+      ]
+    },
+    {
+      "name": "string escapes \\' and \\\\ and STARTS/ENDS WITH",
+      "text": "MATCH (c:Company) WHERE c.name STARTS WITH 'O\\'BRIEN' OR c.name ENDS WITH '\\\\X' RETURN toLower(c.name) AS n"
+    },
+    {
+      "name": "non-ASCII inside a string is kept",
+      "text": "MATCH (c:Company) WHERE c.name = 'Société Générale' RETURN c.id AS id"
+    },
+    {
+      "name": "arithmetic, XOR, unary minus, parentheses kept",
+      "text": "MATCH (c:Company)<-[r:CONTROLS]-(h) WHERE (r.strength * 2 + 1) % 3 <> 0 XOR -r.strength < -1 RETURN coalesce(h.name, h.display) AS who, startNode(r).id AS src",
+      "rel_types": [
+        "CONTROLS"
+      ]
+    },
+    {
+      "name": "comma patterns that share a variable",
+      "text": "MATCH (a:Company), (a)<-[:CONTROLS]-(b) RETURN a.id AS a, b.id AS b",
+      "rel_types": [
+        "CONTROLS"
+      ]
+    },
+    {
+      "name": "a later MATCH sharing a variable",
+      "text": "MATCH (a:Company) MATCH (a)<-[:OFFICER_OF]-(p:Person) RETURN a.id AS a, count(*) AS k",
+      "rel_types": [
+        "OFFICER_OF"
+      ]
+    },
+    {
+      "name": "a MATCH after WITH sharing a carried variable",
+      "text": "MATCH (a:Company) WITH a LIMIT 10 MATCH (a)<-[:CONTROLS]-(h) RETURN a.id AS a, h.id AS h",
+      "rel_types": [
+        "CONTROLS"
+      ]
+    },
+    {
+      "name": "none() and any() quantifiers, nodes(), length()",
+      "text": "MATCH p = (c:Company {id: 'c:ZZ031182'})<-[:CONTROLS*1..3]-(h) WHERE none(n IN nodes(p) WHERE n:Person) AND any(r IN relationships(p) WHERE r.strength > 2) RETURN length(p) AS hops, h.id AS id",
+      "rel_types": [
+        "CONTROLS"
+      ]
+    },
+    {
+      "name": "the scope parameter",
+      "text": "MATCH (c:Company) WHERE c.id IN $scope RETURN c.id AS id",
+      "params": {
+        "scope": [
+          "c:ZZ031182",
+          "p:abc123",
+          "e:X-1"
+        ]
+      }
+    },
+    {
+      "name": "every comparison and IS NULL",
+      "text": "MATCH (c:Company) WHERE c.number = '1' OR c.number < '2' OR c.number > '3' OR c.number <= '4' OR c.number >= '5' OR c.name IS NULL RETURN c.id AS id"
+    },
+    {
+      "name": "nesting of 31 parentheses is inside the limit",
+      "text": "MATCH (c:Company) WHERE (((((((((((((((((((((((((((((((c.id = 'a'))))))))))))))))))))))))))))))) RETURN c.id AS id"
+    },
+    {
+      "name": "messy spacing and lower-case keywords",
+      "text": "match   (c:Company)\n  return   c.id as id   limit 3",
+      "canonical": "MATCH (c:Company) RETURN c.id AS id LIMIT 3"
+    },
+    {
+      "name": "function names in any case",
+      "text": "MATCH (c:Company) RETURN COUNT(c) AS k, ToLower(c.name) AS n",
+      "canonical": "MATCH (c:Company) RETURN count(c) AS k, toLower(c.name) AS n"
+    },
+    {
+      "name": "tight spacing in patterns and maps",
+      "text": "MATCH (c:Company{id:'c:A'})<-[ r :CONTROLS ]-( h ) RETURN h.id AS id",
+      "canonical": "MATCH (c:Company {id: 'c:A'})<-[r:CONTROLS]-(h) RETURN h.id AS id",
+      "rel_types": [
+        "CONTROLS"
+      ]
+    },
+    {
+      "name": "leading zeros and tabs",
+      "text": "MATCH (c:Company)\tRETURN c.id AS id LIMIT 007",
+      "canonical": "MATCH (c:Company) RETURN c.id AS id LIMIT 7"
+    },
+    {
+      "name": "L1 the :87 walk, an unlabelled target",
+      "text": "MATCH (c:Company {id: 'c:ZZ031182'})<-[:CONTROLS*1..4]-(h) RETURN DISTINCT h.id AS id",
+      "rel_types": [
+        "CONTROLS"
+      ]
+    },
+    {
+      "name": "L1 an unlabelled target one hop on",
+      "text": "MATCH (a:Company)-[:CONTROLS]->(b) RETURN b.id AS id",
+      "rel_types": [
+        "CONTROLS"
+      ]
+    },
+    {
+      "name": "L1 a second MATCH anchored on a bound variable",
+      "text": "MATCH (a:Company {id: 'c:ZZ030010'}) MATCH (a)<-[:CONTROLS]-(h) RETURN h.id AS id",
+      "rel_types": [
+        "CONTROLS"
+      ]
+    },
+    {
+      "name": "L1 a comma pattern anchored on a bound variable",
+      "text": "MATCH (a:Company {id: 'c:ZZ030010'}), (a)<-[:CONTROLS]-(h) RETURN h.id AS id",
+      "rel_types": [
+        "CONTROLS"
+      ]
+    },
+    {
+      "name": "L1 an anchor the WITH carried",
+      "text": "MATCH (a:Company {id: 'c:ZZ030010'}) WITH a MATCH (a)<-[:CONTROLS]-(h) RETURN h.id AS id",
+      "rel_types": [
+        "CONTROLS"
+      ]
+    },
+    {
+      "name": "L1 an anchor bound before as an unlabelled target",
+      "text": "MATCH (a:Company {id: 'c:ZZ030010'})<-[:CONTROLS]-(h) MATCH (h)<-[:CONTROLS]-(g) RETURN g.id AS id",
+      "rel_types": [
+        "CONTROLS"
+      ]
+    },
+    {
+      "name": "F13 a double negation prints with a space, never --",
+      "text": "MATCH (c:Company)<-[r:CONTROLS]-(h) WHERE - -r.strength > 1 RETURN h.id AS id",
+      "rel_types": [
+        "CONTROLS"
+      ]
+    }
+  ],
+  "refuse": [
+    {
+      "name": "CREATE",
+      "text": "CREATE (:Zorvex {id: \"z\"})",
+      "code": "gate_parse",
+      "words": "CREATE is not allowed; queries only read"
+    },
+    {
+      "name": "MERGE",
+      "text": "MERGE (:Company {id: 'c:ZZ999999'})",
+      "code": "gate_parse",
+      "words": "MERGE is not allowed; queries only read"
+    },
+    {
+      "name": "SET",
+      "text": "MATCH (c:Company) SET c.name = 'x' RETURN c.id AS id",
+      "code": "gate_parse",
+      "words": "SET is not allowed; queries only read"
+    },
+    {
+      "name": "DELETE",
+      "text": "MATCH (c:Company) DELETE c",
+      "code": "gate_parse",
+      "words": "DELETE is not allowed; queries only read"
+    },
+    {
+      "name": "DETACH DELETE",
+      "text": "MATCH (c:Company) DETACH DELETE c",
+      "code": "gate_parse",
+      "words": "DETACH is not allowed; queries only read"
+    },
+    {
+      "name": "REMOVE",
+      "text": "MATCH (c:Company) REMOVE c.name",
+      "code": "gate_parse",
+      "words": "REMOVE is not allowed; queries only read"
+    },
+    {
+      "name": "CALL subquery",
+      "text": "CALL () { CREATE (:Z) RETURN 1 AS x } RETURN x",
+      "code": "gate_parse",
+      "words": "CALL is not allowed; queries only read"
+    },
+    {
+      "name": "CALL procedure",
+      "text": "CALL db.labels()",
+      "code": "gate_parse",
+      "words": "CALL is not allowed"
+    },
+    {
+      "name": "LOAD CSV",
+      "text": "LOAD CSV FROM 'file:///x.csv' AS r RETURN r",
+      "code": "gate_parse",
+      "words": "LOAD is not allowed"
+    },
+    {
+      "name": "UNWIND",
+      "text": "UNWIND [1, 2] AS x RETURN x",
+      "code": "gate_parse",
+      "words": "UNWIND is not allowed"
+    },
+    {
+      "name": "UNION",
+      "text": "MATCH (c:Company) RETURN c.id AS id UNION MATCH (p:Person) RETURN p.id AS id",
+      "code": "gate_parse",
+      "words": "UNION is not allowed"
+    },
+    {
+      "name": "comment hiding a second statement",
+      "text": "MATCH (n:Company) RETURN n.id AS id /*;*/ ; MATCH (m:Company) DETACH DELETE m",
+      "code": "gate_lex",
+      "words": "Comments are not allowed"
+    },
+    {
+      "name": "semicolon",
+      "text": "MATCH (c:Company) RETURN c.id AS id;",
+      "code": "gate_lex",
+      "words": "one statement"
+    },
+    {
+      "name": "full-width CREATE",
+      "text": "ＣＲＥＡＴＥ (:Z)",
+      "code": "gate_lex",
+      "words": "ASCII"
+    },
+    {
+      "name": "backtick label",
+      "text": "MATCH (c:`Company`) RETURN c.id AS id",
+      "code": "gate_lex",
+      "words": "Backticks"
+    },
+    {
+      "name": "a parameter the gate did not bind",
+      "text": "MATCH (c:Company) WHERE c.id = $x RETURN c.id AS id",
+      "code": "gate_param",
+      "words": "$x"
+    },
+    {
+      "name": "path with no bound",
+      "text": "MATCH (c:Company {id: 'c:ZZ031182'})<-[:CONTROLS*]-(h) RETURN h.id AS id",
+      "code": "gate_unbounded",
+      "words": "Paths need an upper bound of 8 or less, like -[:CONTROLS*1..4]->"
+    },
+    {
+      "name": "path with no upper bound",
+      "text": "MATCH (c:Company {id: 'c:ZZ031182'})<-[:CONTROLS*3..]-(h) RETURN h.id AS id",
+      "code": "gate_unbounded",
+      "words": "upper bound of 8 or less"
+    },
+    {
+      "name": "path with no lower bound",
+      "text": "MATCH (c:Company {id: 'c:ZZ031182'})<-[:CONTROLS*..4]-(h) RETURN h.id AS id",
+      "code": "gate_unbounded",
+      "words": "upper bound of 8 or less"
+    },
+    {
+      "name": "path past the cap",
+      "text": "MATCH (c:Company {id: 'c:ZZ031182'})<-[:CONTROLS*1..9]-(h) RETURN h.id AS id",
+      "code": "gate_unbounded",
+      "words": "upper bound of 8 or less"
+    },
+    {
+      "name": "cartesian product",
+      "text": "MATCH (a:Company), (b:Person) RETURN a.id AS a, b.id AS b",
+      "code": "gate_cartesian",
+      "words": "share a variable"
+    },
+    {
+      "name": "the Meta label",
+      "text": "MATCH (m:Meta) RETURN m.id AS id",
+      "code": "gate_label",
+      "words": "Meta is not a label"
+    },
+    {
+      "name": "the MAYBE_SAME link",
+      "text": "MATCH (a:Person)-[:MAYBE_SAME]->(b:Person) RETURN a.id AS id",
+      "code": "gate_label",
+      "words": "MAYBE_SAME is not a link type"
+    },
+    {
+      "name": "a property that is not in the schema",
+      "text": "MATCH (c:Company) RETURN c.secret AS s",
+      "code": "gate_property",
+      "words": "secret is not a property"
+    },
+    {
+      "name": "a function outside the list",
+      "text": "MATCH (c:Company) RETURN reverse(c.name) AS s",
+      "code": "gate_function",
+      "words": "reverse is not one of the functions"
+    },
+    {
+      "name": "a literal figure in the projection",
+      "text": "MATCH (c:Company) RETURN 'Zorvex Q. holds 500' AS x",
+      "code": "gate_literal_projection",
+      "words": "cannot return a value it typed"
+    },
+    {
+      "name": "a literal laundered through a function",
+      "text": "MATCH (c:Company) RETURN count(*) + 7 AS k",
+      "code": "gate_literal_projection",
+      "words": "cannot return a value it typed"
+    },
+    {
+      "name": "nesting 500 deep",
+      "text": "MATCH (c:Company) WHERE ((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((c.id = 'a')))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) RETURN c.id AS id",
+      "code": "gate_depth",
+      "words": "nested"
+    },
+    {
+      "name": "text over 2,000 characters",
+      "text": "MATCH (c:Company) WHERE c.id <> 'a' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' AND c.id <> 'b' RETURN c.id AS id",
+      "code": "gate_too_long",
+      "words": "2000 characters"
+    },
+    {
+      "name": "the Zorvex label",
+      "text": "MATCH (z:Zorvex) RETURN count(z) AS k",
+      "code": "gate_label"
+    },
+    {
+      "name": "the Named label",
+      "text": "MATCH (n:Named) RETURN n.id AS id",
+      "code": "gate_label"
+    },
+    {
+      "name": "a link with no type",
+      "text": "MATCH (a:Company)-->(b) RETURN b.id AS id",
+      "code": "gate_label",
+      "words": "Name the link type"
+    },
+    {
+      "name": "a link with a variable but no type",
+      "text": "MATCH (a:Company)-[r]->(b) RETURN b.id AS id",
+      "code": "gate_label",
+      "words": "Name the link type"
+    },
+    {
+      "name": "a fixed length path *2",
+      "text": "MATCH (a:Company)<-[:CONTROLS*2]-(b) RETURN b.id AS id",
+      "code": "gate_unbounded"
+    },
+    {
+      "name": "a lower bound of 0",
+      "text": "MATCH (a:Company)<-[:CONTROLS*0..3]-(b) RETURN b.id AS id",
+      "code": "gate_unbounded"
+    },
+    {
+      "name": "bounds the wrong way round",
+      "text": "MATCH (a:Company)<-[:CONTROLS*4..2]-(b) RETURN b.id AS id",
+      "code": "gate_unbounded"
+    },
+    {
+      "name": "two var-length segments",
+      "text": "MATCH (a:Company)<-[:CONTROLS*1..2]-(b)<-[:CONTROLS*1..2]-(c) RETURN c.id AS id",
+      "code": "gate_unbounded",
+      "words": "one variable-length"
+    },
+    {
+      "name": "two var-length segments in two clauses",
+      "text": "MATCH (a:Company)<-[:CONTROLS*1..2]-(b) MATCH (b)<-[:CONTROLS*1..2]-(c) RETURN c.id AS id",
+      "code": "gate_unbounded",
+      "words": "one variable-length"
+    },
+    {
+      "name": "3-way cartesian",
+      "text": "MATCH (a:Company), (b:Person), (c:Entity) RETURN a.id AS a",
+      "code": "gate_cartesian"
+    },
+    {
+      "name": "a later MATCH that shares nothing",
+      "text": "MATCH (a:Company) MATCH (b:Person) RETURN a.id AS a, b.id AS b",
+      "code": "gate_cartesian"
+    },
+    {
+      "name": "a MATCH after WITH that shares nothing",
+      "text": "MATCH (a:Company) WITH count(a) AS k MATCH (b:Person) RETURN b.id AS id, k",
+      "code": "gate_cartesian"
+    },
+    {
+      "name": "a literal in WITH",
+      "text": "MATCH (c:Company) WITH c, 'x' AS s RETURN c.id AS id, s",
+      "code": "gate_literal_projection"
+    },
+    {
+      "name": "a literal in a list in RETURN",
+      "text": "MATCH (c:Company) RETURN [c.id, 'x'] AS l",
+      "code": "gate_literal_projection"
+    },
+    {
+      "name": "a negative literal in RETURN",
+      "text": "MATCH (c:Company) RETURN -1 AS k",
+      "code": "gate_literal_projection"
+    },
+    {
+      "name": "a literal inside a function in RETURN",
+      "text": "MATCH (c:Company) RETURN coalesce(c.name, 'none') AS n",
+      "code": "gate_literal_projection"
+    },
+    {
+      "name": "true as a value",
+      "text": "MATCH (c:Company) RETURN true AS t",
+      "code": "gate_parse"
+    },
+    {
+      "name": "null as a value",
+      "text": "MATCH (c:Company) WHERE c.name = null RETURN c.id AS id",
+      "code": "gate_parse"
+    },
+    {
+      "name": "NaN as a value",
+      "text": "MATCH (c:Company) RETURN NaN AS t",
+      "code": "gate_parse"
+    },
+    {
+      "name": "a float",
+      "text": "MATCH (c:Company) WHERE c.id = 0.5 RETURN c.id AS id",
+      "code": "gate_lex",
+      "words": "whole numbers"
+    },
+    {
+      "name": "a huge integer",
+      "text": "MATCH (c:Company) RETURN c.id AS id LIMIT 99999999999999999999",
+      "code": "gate_lex"
+    },
+    {
+      "name": "double-quoted string",
+      "text": "MATCH (c:Company) WHERE c.id = \"a\" RETURN c.id AS id",
+      "code": "gate_lex",
+      "words": "single quotes"
+    },
+    {
+      "name": "line comment",
+      "text": "MATCH (c:Company) RETURN c.id AS id // x",
+      "code": "gate_lex",
+      "words": "Comments are not allowed"
+    },
+    {
+      "name": "unicode escape in a string",
+      "text": "MATCH (c:Company) WHERE c.id = '\\u0041' RETURN c.id AS id",
+      "code": "gate_lex"
+    },
+    {
+      "name": "unterminated string",
+      "text": "MATCH (c:Company) WHERE c.id = 'a RETURN c.id AS id",
+      "code": "gate_lex"
+    },
+    {
+      "name": "a newline inside a string",
+      "text": "MATCH (c:Company) WHERE c.id = 'a\nb' RETURN c.id AS id",
+      "code": "gate_lex"
+    },
+    {
+      "name": "a zero-width space between tokens",
+      "text": "MATCH​(c:Company) RETURN c.id AS id",
+      "code": "gate_lex"
+    },
+    {
+      "name": "a non-ASCII variable name",
+      "text": "MATCH (é:Company) RETURN é.id AS id",
+      "code": "gate_lex"
+    },
+    {
+      "name": "!= instead of <>",
+      "text": "MATCH (c:Company) WHERE c.id != 'a' RETURN c.id AS id",
+      "code": "gate_lex"
+    },
+    {
+      "name": "the scope parameter with a dollar sign typo",
+      "text": "MATCH (c:Company) WHERE c.id IN $Scope RETURN c.id AS id",
+      "code": "gate_param"
+    },
+    {
+      "name": "a bare dollar",
+      "text": "MATCH (c:Company) WHERE c.id IN $ RETURN c.id AS id",
+      "code": "gate_param"
+    },
+    {
+      "name": "shortestPath in a pattern",
+      "text": "MATCH p = shortestPath((a:Company)-[:CONTROLS*1..4]-(b:Company)) RETURN length(p) AS k",
+      "code": "gate_parse"
+    },
+    {
+      "name": "shortestPath as a function",
+      "text": "MATCH (a:Company) RETURN shortestPath(a) AS k",
+      "code": "gate_function"
+    },
+    {
+      "name": "a map projection",
+      "text": "MATCH (c:Company) RETURN c {.id} AS m",
+      "code": "gate_parse"
+    },
+    {
+      "name": "a list comprehension",
+      "text": "MATCH (c:Company) RETURN [x IN labels(c) | toLower(x)] AS l",
+      "code": "gate_parse"
+    },
+    {
+      "name": "a pattern comprehension",
+      "text": "MATCH (c:Company) RETURN [(c)<-[:CONTROLS]-(h) | h.id] AS l",
+      "code": "gate_parse"
+    },
+    {
+      "name": "EXISTS subquery",
+      "text": "MATCH (c:Company) WHERE EXISTS { MATCH (c)<-[:CONTROLS]-() } RETURN c.id AS id",
+      "code": "gate_parse"
+    },
+    {
+      "name": "COUNT subquery",
+      "text": "MATCH (c:Company) RETURN COUNT { MATCH (c)<-[:CONTROLS]-() } AS k",
+      "code": "gate_parse"
+    },
+    {
+      "name": "CASE",
+      "text": "MATCH (c:Company) RETURN CASE WHEN c.id IS NULL THEN c.name END AS k",
+      "code": "gate_parse"
+    },
+    {
+      "name": "RETURN *",
+      "text": "MATCH (c:Company) RETURN *",
+      "code": "gate_parse"
+    },
+    {
+      "name": "a query with no RETURN",
+      "text": "MATCH (c:Company)",
+      "code": "gate_parse",
+      "words": "must end with RETURN"
+    },
+    {
+      "name": "a query that starts with RETURN",
+      "text": "RETURN 1 AS x",
+      "code": "gate_parse",
+      "words": "must start with MATCH"
+    },
+    {
+      "name": "a query that starts with WITH",
+      "text": "WITH 1 AS x MATCH (c:Company) RETURN c.id AS id",
+      "code": "gate_parse",
+      "words": "must start with MATCH"
+    },
+    {
+      "name": "EXPLAIN",
+      "text": "EXPLAIN MATCH (c:Company) RETURN c.id AS id",
+      "code": "gate_parse"
+    },
+    {
+      "name": "PROFILE",
+      "text": "PROFILE MATCH (c:Company) RETURN c.id AS id",
+      "code": "gate_parse"
+    },
+    {
+      "name": "USE",
+      "text": "USE neo4j MATCH (c:Company) RETURN c.id AS id",
+      "code": "gate_parse"
+    },
+    {
+      "name": "SHOW",
+      "text": "SHOW INDEXES",
+      "code": "gate_parse"
+    },
+    {
+      "name": "FOREACH",
+      "text": "MATCH (c:Company) FOREACH (x IN [1] | SET c.n = x) RETURN c.id AS id",
+      "code": "gate_parse",
+      "words": "FOREACH is not allowed; queries only read"
+    },
+    {
+      "name": "a negative LIMIT",
+      "text": "MATCH (c:Company) RETURN c.id AS id LIMIT -1",
+      "code": "gate_parse"
+    },
+    {
+      "name": "a LIMIT that is a parameter",
+      "text": "MATCH (c:Company) RETURN c.id AS id LIMIT $scope",
+      "code": "gate_parse"
+    },
+    {
+      "name": "a property not in the list inside a pattern map",
+      "text": "MATCH (c:Company)-[:CONTROLS {notified_on: 'x'}]->(d) RETURN d.id AS id",
+      "code": "gate_property"
+    },
+    {
+      "name": "the tri vector property",
+      "text": "MATCH (c:Company) RETURN c.tri AS t",
+      "code": "gate_property"
+    },
+    {
+      "name": "a property on a function result not in the list",
+      "text": "MATCH (c:Company)<-[r:CONTROLS]-(h) RETURN startNode(r).secret AS s",
+      "code": "gate_property"
+    },
+    {
+      "name": "a variable named like a keyword",
+      "text": "MATCH (match:Company) RETURN match.id AS id",
+      "code": "gate_parse"
+    },
+    {
+      "name": "an undirected both-arrows link",
+      "text": "MATCH (a:Company)<-[:CONTROLS]->(b) RETURN b.id AS id",
+      "code": "gate_parse"
+    },
+    {
+      "name": "nesting 33 deep",
+      "text": "MATCH (c:Company) WHERE (((((((((((((((((((((((((((((((((c.id = 'a'))))))))))))))))))))))))))))))))) RETURN c.id AS id",
+      "code": "gate_depth"
+    },
+    {
+      "name": "NOT nested 40 deep",
+      "text": "MATCH (c:Company) WHERE NOT NOT NOT NOT NOT NOT NOT NOT NOT NOT NOT NOT NOT NOT NOT NOT NOT NOT NOT NOT NOT NOT NOT NOT NOT NOT NOT NOT NOT NOT NOT NOT NOT NOT NOT NOT NOT NOT NOT NOT c.id = 'a' RETURN c.id AS id",
+      "code": "gate_depth"
+    },
+    {
+      "name": "text of 2,001 characters",
+      "text": "MATCH (c:Company) RETURN c.id AS id                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              ",
+      "code": "gate_too_long"
+    },
+    {
+      "name": "an empty text",
+      "text": "",
+      "code": "gate_parse"
+    },
+    {
+      "name": "L1 an unlabelled scan",
+      "text": "MATCH (n) RETURN n.id AS id",
+      "code": "gate_label",
+      "words": "(n) starts a pattern without a label"
+    },
+    {
+      "name": "L1 labels of every node",
+      "text": "MATCH (n) RETURN labels(n) AS l",
+      "code": "gate_label",
+      "words": "(n) starts a pattern without a label"
+    },
+    {
+      "name": "L1 an unlabelled node with a property map",
+      "text": "MATCH (n {name: 'x'}) RETURN n.id AS id",
+      "code": "gate_label",
+      "words": "(n) starts a pattern without a label"
+    },
+    {
+      "name": "L1 an unlabelled anonymous node",
+      "text": "MATCH ()-[:CONTROLS]->(b:Company) RETURN b.id AS id",
+      "code": "gate_label",
+      "words": "() starts a pattern without a label"
+    },
+    {
+      "name": "L1 a second comma pattern with an unlabelled anchor",
+      "text": "MATCH (a:Company), (n) WHERE a.id = n.id RETURN n.id AS id",
+      "code": "gate_label",
+      "words": "(n) starts a pattern without a label"
+    },
+    {
+      "name": "L1 OPTIONAL MATCH as the first clause",
+      "text": "OPTIONAL MATCH (n) RETURN n.id AS id",
+      "code": "gate_label",
+      "words": "(n) starts a pattern without a label"
+    },
+    {
+      "name": "L1 an unlabelled anchor after a WITH",
+      "text": "MATCH (a:Company) WITH a MATCH (n) RETURN n.id AS id",
+      "code": "gate_label",
+      "words": "(n) starts a pattern without a label"
+    },
+    {
+      "name": "L1 a variable the WITH dropped",
+      "text": "MATCH (a:Company)-[:CONTROLS]->(b) WITH a MATCH (b)-[:CONTROLS]->(a) RETURN a.id AS id",
+      "code": "gate_label",
+      "words": "(b) starts a pattern without a label"
+    },
+    {
+      "name": "L1 a path from an unlabelled anchor (the old path variable vector)",
+      "text": "MATCH p = (h)-[:CONTROLS*1..8]->(c:Company) WHERE c.id = 'c:ZZ031182' AND all(r IN relationships(p) WHERE r.strength >= 1) RETURN count(p) AS k",
+      "code": "gate_label",
+      "words": "(h) starts a pattern without a label"
+    },
+    {
+      "name": "F1 an untyped undirected link in WHERE",
+      "text": "MATCH (c:Company)<-[r:CONTROLS]-(h) WHERE (c)--(h) RETURN count(*)",
+      "code": "gate_parse",
+      "words": "A variable in parentheses reads as a pattern here"
+    },
+    {
+      "name": "F1 the same link under NOT",
+      "text": "MATCH (c:Company)<-[r:CONTROLS]-(h) WHERE NOT (c)--(h) RETURN count(*) AS k",
+      "code": "gate_parse",
+      "words": "A variable in parentheses reads as a pattern here"
+    },
+    {
+      "name": "F1 an empty link bracket in WHERE",
+      "text": "MATCH (c:Company)<-[r:CONTROLS]-(h) WHERE (c)-[]-(h) RETURN count(*) AS k",
+      "code": "gate_parse",
+      "words": "A variable in parentheses reads as a pattern here"
+    },
+    {
+      "name": "F1 a link bracket with a variable in WHERE",
+      "text": "MATCH (c:Company)<-[r:CONTROLS]-(h) WHERE (c)-[r]-(h) RETURN count(*) AS k",
+      "code": "gate_parse",
+      "words": "A variable in parentheses reads as a pattern here"
+    },
+    {
+      "name": "F1 a two-link chain in WHERE",
+      "text": "MATCH (c:Company)<-[r:CONTROLS]-(h) WHERE (c)--(h)--(c) RETURN count(*) AS k",
+      "code": "gate_parse",
+      "words": "A variable in parentheses reads as a pattern here"
+    },
+    {
+      "name": "F1 a label test inside the parentheses",
+      "text": "MATCH (c:Company)<-[r:CONTROLS]-(h) WHERE (c)--(h:Entity) RETURN count(*) AS k",
+      "code": "gate_parse",
+      "words": "A variable in parentheses reads as a pattern here"
+    },
+    {
+      "name": "F1 a directed link in WHERE",
+      "text": "MATCH (c:Company)<-[r:CONTROLS]-(h) WHERE (c)<-[]-(h) RETURN count(*) AS k",
+      "code": "gate_parse",
+      "words": "A variable in parentheses reads as a pattern here"
+    },
+    {
+      "name": "F1 doubled parentheses",
+      "text": "MATCH (c:Company)<-[r:CONTROLS]-(h) WHERE ((c))--((h)) RETURN count(*) AS k",
+      "code": "gate_parse",
+      "words": "A variable in parentheses reads as a pattern here"
+    },
+    {
+      "name": "F1 inside WITH ... WHERE",
+      "text": "MATCH (c:Company)<-[r:CONTROLS]-(h) WITH c, h WHERE (c)--(h) RETURN count(*) AS k",
+      "code": "gate_parse",
+      "words": "A variable in parentheses reads as a pattern here"
+    },
+    {
+      "name": "F1 inside OPTIONAL MATCH ... WHERE",
+      "text": "MATCH (c:Company) OPTIONAL MATCH (c)<-[r:CONTROLS]-(h) WHERE (c)--(h) RETURN count(h) AS k",
+      "code": "gate_parse",
+      "words": "A variable in parentheses reads as a pattern here"
+    },
+    {
+      "name": "F1 inside a quantifier WHERE",
+      "text": "MATCH (c:Company)<-[r:CONTROLS]-(h) WHERE any(x IN [h] WHERE (c)--(x)) RETURN count(*) AS k",
+      "code": "gate_parse",
+      "words": "A variable in parentheses reads as a pattern here"
+    },
+    {
+      "name": "F7 a list of whole values counted in RETURN",
+      "text": "MATCH (c:Company) RETURN size([c, c, c, c, c, c, c]) AS k",
+      "code": "gate_literal_projection",
+      "words": "cannot return a value it typed"
+    },
+    {
+      "name": "F7 a list of whole values in RETURN",
+      "text": "MATCH (c:Company)<-[:CONTROLS]-(h) RETURN [c, h] AS pair",
+      "code": "gate_literal_projection",
+      "words": "cannot return a value it typed"
+    },
+    {
+      "name": "F7 a list of properties in WITH",
+      "text": "MATCH (c:Company) WITH [c.id, c.name] AS l RETURN l",
+      "code": "gate_literal_projection",
+      "words": "cannot return a value it typed"
+    },
+    {
+      "name": "F12 a WITH item that is not a variable needs AS",
+      "text": "MATCH (c:Company) WITH size(c.name) RETURN count(*) AS k",
+      "code": "gate_parse",
+      "words": "needs a name"
+    },
+    {
+      "name": "R1 a variable with a label in parentheses on both sides of a link",
+      "text": "MATCH (c:Company)<-[r:CONTROLS]-(h) WHERE (c:Company)--(h:Person) RETURN count(*) AS k",
+      "code": "gate_parse",
+      "words": "A variable in parentheses"
+    },
+    {
+      "name": "F12 count with no argument",
+      "text": "MATCH (c:Company) RETURN count() AS k",
+      "code": "gate_parse",
+      "words": "needs an argument"
+    }
+  ],
+  "params": [
+    {
+      "name": "no params",
+      "text": "MATCH (c:Company) RETURN c.id AS id LIMIT 3",
+      "params": {},
+      "ok": true
+    },
+    {
+      "name": "a param the text does not bind",
+      "text": "MATCH (c:Company) RETURN c.id AS id LIMIT 3",
+      "params": {
+        "limit": 3
+      },
+      "code": "gate_param"
+    },
+    {
+      "name": "scope given but not used",
+      "text": "MATCH (c:Company) RETURN c.id AS id LIMIT 3",
+      "params": {
+        "scope": [
+          "c:ZZ031182"
+        ]
+      },
+      "code": "gate_param"
+    },
+    {
+      "name": "scope used but not given",
+      "text": "MATCH (c:Company) WHERE c.id IN $scope RETURN c.id AS id",
+      "params": {},
+      "code": "gate_param"
+    },
+    {
+      "name": "scope and one more key",
+      "text": "MATCH (c:Company) WHERE c.id IN $scope RETURN c.id AS id",
+      "params": {
+        "scope": [
+          "c:ZZ031182"
+        ],
+        "q": "x"
+      },
+      "code": "gate_param"
+    },
+    {
+      "name": "scope that is not a list",
+      "text": "MATCH (c:Company) WHERE c.id IN $scope RETURN c.id AS id",
+      "params": {
+        "scope": "c:ZZ031182"
+      },
+      "code": "gate_param"
+    },
+    {
+      "name": "scope with an id that is not a node id",
+      "text": "MATCH (c:Company) WHERE c.id IN $scope RETURN c.id AS id",
+      "params": {
+        "scope": [
+          "x' OR 1=1"
+        ]
+      },
+      "code": "gate_param"
+    },
+    {
+      "name": "scope with a number",
+      "text": "MATCH (c:Company) WHERE c.id IN $scope RETURN c.id AS id",
+      "params": {
+        "scope": [
+          7
+        ]
+      },
+      "code": "gate_param"
+    },
+    {
+      "name": "params that are not an object",
+      "text": "MATCH (c:Company) RETURN c.id AS id LIMIT 3",
+      "params": [],
+      "code": "gate_param"
+    }
+  ]
+}

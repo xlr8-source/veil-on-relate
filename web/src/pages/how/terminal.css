@@ -1,0 +1,90 @@
+/* The terminal block (Terminal.tsx): a dark terminal frame in both themes, drawn with the theme's terminal tokens (the same ones the Cypher
+   card uses). Monospace for every line, a prompt sign, a tint per part of a command, one Copy button per command. Long commands wrap inside
+   the frame. Tokens only; only opacity and transform move. */
+.term {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--relate-term);
+  color: var(--relate-term-ink);
+  box-shadow: var(--elev-2), inset 0 0 0 1px var(--relate-term-line);
+}
+.term-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 40px;
+  padding: 0 var(--space-4);
+  background: var(--relate-term-bar);
+  border-bottom: 1px solid var(--relate-term-line);
+}
+.term-dots { display: inline-flex; gap: 6px; }
+.term-dots i { width: 10px; height: 10px; border-radius: var(--radius-round); background: var(--relate-term-line); }
+.term-title { min-width: 0; color: var(--relate-term-dim); font-size: var(--fs-meta); line-height: var(--lh-meta); font-weight: 600; }
+.term-rows { margin: 0; padding: 0; list-style: none; }
+.term-row { display: grid; gap: var(--space-1); padding: var(--space-4); }
+.term-row + .term-row { border-top: 1px solid var(--relate-term-line); }
+
+.term-line {
+  min-width: 0;
+  font-family: var(--font-code);
+  font-size: var(--fs-meta);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.term .term-line { margin: 0; max-width: none; color: inherit; }
+.term .term-comment, .term .term-out { color: var(--relate-term-dim); }
+.term-cmd { display: flex; align-items: flex-start; gap: var(--space-3); }
+.term-cmd .term-line { flex: 1 1 auto; padding-block: 5px; font-size: var(--fs-body); }
+.term-prompt { margin-right: var(--space-2); color: var(--relate-term-kw); user-select: none; }
+.term-line code { font: inherit; color: inherit; background: none; }
+.tok-env { color: var(--relate-term-param); }
+.tok-program { font-weight: 700; }
+.tok-flag { color: var(--relate-term-kw); }
+.tok-arg { color: var(--relate-term-str); }
+.term .term-pass { color: var(--relate-term-str); }
+
+.term-copy {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  min-width: 88px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--relate-term-bar);
+  color: var(--relate-term-ink);
+  box-shadow: inset 0 0 0 1px var(--relate-term-line);
+  font: inherit;
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-settle);
+  -webkit-tap-highlight-color: transparent;
+}
+.term-copy:hover { background: var(--relate-term-line); }
+.term-copy:active { transform: translateY(1px) scale(var(--build-scale)); }
+.term-copy:focus-visible { outline: var(--focus-width) solid var(--relate-term-kw); outline-offset: var(--focus-offset); }
+.term-copy[data-copy-state="copied"] { color: var(--relate-term-str); }
+.term-copy[data-copy-state="failed"] { color: var(--relate-term-param); }
+.term-copy-icon { flex: none; }
+.term-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); border: 0; }
+
+@media (max-width: 40rem) {
+  .term-row { padding: var(--space-3); }
+  .term-cmd { flex-direction: column; gap: var(--space-2); }
+  .term-copy { align-self: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { .term-copy { transition: none; } }
+@media (forced-colors: active) {
+  .term, .term-copy { border: 1px solid CanvasText; }
+  .term-row + .term-row { border-top-color: CanvasText; }
+}
+@media (pointer: coarse) {
+  .term-copy { min-height: 44px; min-width: 44px; }
+}

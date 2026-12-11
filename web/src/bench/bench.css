@@ -1,0 +1,14 @@
+/* The benchmark page: a plain strip, the graph at the size Explore gives it, and the pasteable result below. */
+html, body { margin: 0; background: var(--ground); color: var(--text); font-family: var(--font-ui); }
+.bench-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3, 12px); padding: 10px 16px; height: 44px; box-sizing: border-box; border-bottom: 1px solid var(--line, rgba(128,128,128,.3)); }
+.bench-bar h1 { margin: 0; font-size: 15px; font-weight: 600; }
+.bench-bar button { font: inherit; font-weight: 600; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--line, rgba(128,128,128,.4)); background: var(--p1, #fff); color: var(--text); cursor: pointer; }
+.bench-bar button:disabled { opacity: .5; cursor: default; }
+.bench-bar button:focus-visible { outline: 2px solid var(--focus, currentColor); outline-offset: 2px; }
+.bench-status { font-size: 13px; opacity: .85; min-width: 0; }
+.bench-stage { position: relative; width: 100vw; height: calc(100vh - 44px); }
+.bench-out { padding: 16px; max-width: 1100px; }
+.bench-out pre { font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--p1, #f4f4f4); padding: 12px; border-radius: 8px; overflow: auto; white-space: pre; }
+.bench-out h2 { font-size: 14px; margin: 16px 0 6px; }
+.bench-out button { font: inherit; padding: 6px 12px; margin-right: 8px; border-radius: 8px; border: 1px solid var(--line, rgba(128,128,128,.4)); background: var(--p1, #fff); color: var(--text); cursor: pointer; }
+.bench-note { font-size: 13px; opacity: .8; max-width: 80ch; }

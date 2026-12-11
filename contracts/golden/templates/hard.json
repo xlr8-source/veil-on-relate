@@ -1,0 +1,1414 @@
+{
+ "format": "ubograph-templates-golden/1",
+ "world": "graph (in this file)",
+ "note": "A second, small world for the cases the demo world cannot tell apart. rows, nodes and edges as in demo.json. chains: for owners and outside, EVERY chain the Cypher returns (edge ids, owner first), before the page keeps the strongest chain to each owner; for loops, every loop; Relate must return exactly these. The shaping rule: the weakest link first (higher wins), then fewer layers, then the lower edge ids.",
+ "graph": {
+  "nodes": [
+   {
+    "id": "c:HA",
+    "label": "Company",
+    "text": "Alder Ltd",
+    "sub": "HA",
+    "badge": null
+   },
+   {
+    "id": "c:HB",
+    "label": "Company",
+    "text": "Birch Ltd",
+    "sub": "HB",
+    "badge": null
+   },
+   {
+    "id": "c:HC",
+    "label": "Company",
+    "text": "Cedar Ltd",
+    "sub": "HC",
+    "badge": null
+   },
+   {
+    "id": "p:HP",
+    "label": "Person",
+    "text": "Pia T.",
+    "sub": "Person",
+    "badge": null
+   },
+   {
+    "id": "p:HQ",
+    "label": "Person",
+    "text": "Quin T.",
+    "sub": "Person",
+    "badge": null
+   },
+   {
+    "id": "p:HR",
+    "label": "Person",
+    "text": "Rhea T.",
+    "sub": "Person",
+    "badge": null
+   },
+   {
+    "id": "c:HN1",
+    "label": "Company",
+    "text": "HN1 Ltd",
+    "sub": "HN1",
+    "badge": null
+   },
+   {
+    "id": "c:HN2",
+    "label": "Company",
+    "text": "HN2 Ltd",
+    "sub": "HN2",
+    "badge": null
+   },
+   {
+    "id": "p:HW",
+    "label": "Person",
+    "text": "Wren T.",
+    "sub": "Person",
+    "badge": null
+   },
+   {
+    "id": "c:HX1",
+    "label": "Company",
+    "text": "HX1 Ltd",
+    "sub": "HX1",
+    "badge": null
+   },
+   {
+    "id": "c:HX2",
+    "label": "Company",
+    "text": "HX2 Ltd",
+    "sub": "HX2",
+    "badge": null
+   },
+   {
+    "id": "c:HX3",
+    "label": "Company",
+    "text": "HX3 Ltd",
+    "sub": "HX3",
+    "badge": null
+   },
+   {
+    "id": "c:HL1",
+    "label": "Company",
+    "text": "HL1 Ltd",
+    "sub": "HL1",
+    "badge": null
+   },
+   {
+    "id": "c:HL2",
+    "label": "Company",
+    "text": "HL2 Ltd",
+    "sub": "HL2",
+    "badge": null
+   },
+   {
+    "id": "c:HL3",
+    "label": "Company",
+    "text": "HL3 Ltd",
+    "sub": "HL3",
+    "badge": null
+   },
+   {
+    "id": "c:HM1",
+    "label": "Company",
+    "text": "HM1 Ltd",
+    "sub": "HM1",
+    "badge": null
+   },
+   {
+    "id": "c:HM2",
+    "label": "Company",
+    "text": "HM2 Ltd",
+    "sub": "HM2",
+    "badge": null
+   },
+   {
+    "id": "c:HM3",
+    "label": "Company",
+    "text": "HM3 Ltd",
+    "sub": "HM3",
+    "badge": null
+   },
+   {
+    "id": "c:HY1",
+    "label": "Company",
+    "text": "HY1 Ltd",
+    "sub": "HY1",
+    "badge": null
+   },
+   {
+    "id": "c:HY2",
+    "label": "Company",
+    "text": "HY2 Ltd",
+    "sub": "HY2",
+    "badge": null
+   },
+   {
+    "id": "c:HY3",
+    "label": "Company",
+    "text": "HY3 Ltd",
+    "sub": "HY3",
+    "badge": null
+   },
+   {
+    "id": "c:HY4",
+    "label": "Company",
+    "text": "HY4 Ltd",
+    "sub": "HY4",
+    "badge": null
+   },
+   {
+    "id": "c:HY5",
+    "label": "Company",
+    "text": "HY5 Ltd",
+    "sub": "HY5",
+    "badge": null
+   },
+   {
+    "id": "c:HY6",
+    "label": "Company",
+    "text": "HY6 Ltd",
+    "sub": "HY6",
+    "badge": null
+   },
+   {
+    "id": "c:HY7",
+    "label": "Company",
+    "text": "HY7 Ltd",
+    "sub": "HY7",
+    "badge": null
+   },
+   {
+    "id": "c:HY8",
+    "label": "Company",
+    "text": "HY8 Ltd",
+    "sub": "HY8",
+    "badge": null
+   },
+   {
+    "id": "c:HY9",
+    "label": "Company",
+    "text": "HY9 Ltd",
+    "sub": "HY9",
+    "badge": null
+   },
+   {
+    "id": "e:HE",
+    "label": "Entity",
+    "text": "Eider Holdings",
+    "sub": "Entity, Jersey",
+    "badge": null
+   },
+   {
+    "id": "e:HU",
+    "label": "Entity",
+    "text": "Ulva Holdings",
+    "sub": "Entity, United Kingdom",
+    "badge": null
+   },
+   {
+    "id": "e:HF",
+    "label": "Entity",
+    "text": "Fenix Holdings",
+    "sub": "Entity, France",
+    "badge": null
+   },
+   {
+    "id": "p:HV",
+    "label": "Person",
+    "text": "Vera T.",
+    "sub": "Person",
+    "badge": null
+   },
+   {
+    "id": "c:HO1",
+    "label": "Company",
+    "text": "HO1 Ltd",
+    "sub": "HO1",
+    "badge": null
+   },
+   {
+    "id": "c:HO2",
+    "label": "Company",
+    "text": "HO2 Ltd",
+    "sub": "HO2",
+    "badge": null
+   },
+   {
+    "id": "c:HO3",
+    "label": "Company",
+    "text": "HO3 Ltd",
+    "sub": "HO3",
+    "badge": null
+   },
+   {
+    "id": "p:HG",
+    "label": "Person",
+    "text": "Gale T.",
+    "sub": "Person",
+    "badge": null
+   },
+   {
+    "id": "e:HH",
+    "label": "Entity",
+    "text": "Heron Holdings",
+    "sub": "Entity, Guernsey",
+    "badge": null
+   },
+   {
+    "id": "c:HG1",
+    "label": "Company",
+    "text": "HG1 Ltd",
+    "sub": "HG1",
+    "badge": null
+   },
+   {
+    "id": "c:HG2",
+    "label": "Company",
+    "text": "HG2 Ltd",
+    "sub": "HG2",
+    "badge": null
+   },
+   {
+    "id": "c:HG3",
+    "label": "Company",
+    "text": "HG3 Ltd",
+    "sub": "HG3",
+    "badge": null
+   },
+   {
+    "id": "c:HG4",
+    "label": "Company",
+    "text": "HG4 Ltd",
+    "sub": "HG4",
+    "badge": null
+   },
+   {
+    "id": "c:HZ01",
+    "label": "Company",
+    "text": "HZ01 Ltd",
+    "sub": "HZ01",
+    "badge": null
+   },
+   {
+    "id": "c:HZ02",
+    "label": "Company",
+    "text": "HZ02 Ltd",
+    "sub": "HZ02",
+    "badge": null
+   },
+   {
+    "id": "c:HZ03",
+    "label": "Company",
+    "text": "HZ03 Ltd",
+    "sub": "HZ03",
+    "badge": null
+   },
+   {
+    "id": "c:HZ04",
+    "label": "Company",
+    "text": "HZ04 Ltd",
+    "sub": "HZ04",
+    "badge": null
+   },
+   {
+    "id": "c:HZ05",
+    "label": "Company",
+    "text": "HZ05 Ltd",
+    "sub": "HZ05",
+    "badge": null
+   },
+   {
+    "id": "c:HZ06",
+    "label": "Company",
+    "text": "HZ06 Ltd",
+    "sub": "HZ06",
+    "badge": null
+   },
+   {
+    "id": "c:HZ07",
+    "label": "Company",
+    "text": "HZ07 Ltd",
+    "sub": "HZ07",
+    "badge": null
+   },
+   {
+    "id": "c:HZ08",
+    "label": "Company",
+    "text": "HZ08 Ltd",
+    "sub": "HZ08",
+    "badge": null
+   },
+   {
+    "id": "c:HZ09",
+    "label": "Company",
+    "text": "HZ09 Ltd",
+    "sub": "HZ09",
+    "badge": null
+   },
+   {
+    "id": "c:HZ10",
+    "label": "Company",
+    "text": "HZ10 Ltd",
+    "sub": "HZ10",
+    "badge": null
+   }
+  ],
+  "edges": [
+   {
+    "id": "r:H01",
+    "type": "CONTROLS",
+    "src": "p:HP",
+    "dst": "c:HA",
+    "lo": 7500,
+    "hi": 10000,
+    "text": "75 percent or more"
+   },
+   {
+    "id": "r:H02",
+    "type": "CONTROLS",
+    "src": "p:HP",
+    "dst": "c:HB",
+    "lo": 2501,
+    "hi": 5000,
+    "text": "more than 25 up to 50 percent"
+   },
+   {
+    "id": "r:H03",
+    "type": "CONTROLS",
+    "src": "c:HA",
+    "dst": "c:HC",
+    "lo": 2501,
+    "hi": 5000,
+    "text": "more than 25 up to 50 percent"
+   },
+   {
+    "id": "r:H04",
+    "type": "CONTROLS",
+    "src": "c:HB",
+    "dst": "c:HC",
+    "lo": 7500,
+    "hi": 10000,
+    "text": "75 percent or more"
+   },
+   {
+    "id": "r:H05",
+    "type": "CONTROLS",
+    "src": "p:HQ",
+    "dst": "c:HC",
+    "lo": 2501,
+    "hi": 5000,
+    "text": "more than 25 up to 50 percent"
+   },
+   {
+    "id": "r:H06",
+    "type": "CONTROLS",
+    "src": "p:HQ",
+    "dst": "c:HA",
+    "lo": 7500,
+    "hi": 10000,
+    "text": "75 percent or more"
+   },
+   {
+    "id": "r:H07",
+    "type": "CONTROLS",
+    "src": "p:HR",
+    "dst": "c:HA",
+    "lo": 7500,
+    "hi": 10000,
+    "text": "75 percent or more"
+   },
+   {
+    "id": "r:H08",
+    "type": "CONTROLS",
+    "src": "p:HR",
+    "dst": "c:HB",
+    "lo": 7500,
+    "hi": 10000,
+    "text": "75 percent or more"
+   },
+   {
+    "id": "r:H31",
+    "type": "CONTROLS",
+    "src": "c:HN2",
+    "dst": "c:HN1",
+    "lo": 7500,
+    "hi": 10000,
+    "text": "75 percent or more"
+   },
+   {
+    "id": "r:H32",
+    "type": "CONTROLS",
+    "src": "c:HN1",
+    "dst": "c:HN2",
+    "lo": 7500,
+    "hi": 10000,
+    "text": "75 percent or more"
+   },
+   {
+    "id": "r:H11",
+    "type": "CONTROLS",
+    "src": "p:HW",
+    "dst": "c:HX1",
+    "lo": 7500,
+    "hi": 10000,
+    "text": "75 percent or more"
+   },
+   {
+    "id": "r:H12",
+    "type": "CONTROLS",
+    "src": "c:HX1",
+    "dst": "c:HX2",
+    "lo": 7500,
+    "hi": 10000,
+    "text": "75 percent or more"
+   },
+   {
+    "id": "r:H13",
+    "type": "CONTROLS",
+    "src": "c:HX2",
+    "dst": "c:HX3",
+    "lo": 7500,
+    "hi": 10000,
+    "text": "75 percent or more"
+   },
+   {
+    "id": "r:H14",
+    "type": "CONTROLS",
+    "src": "c:HX3",
+    "dst": "c:HX1",
+    "lo": 5001,
+    "hi": 7499,
+    "text": "more than 50 up to 75 percent"
+   },
+   {
+    "id": "r:H21",
+    "type": "CONTROLS",
+    "src": "c:HL1",
+    "dst": "c:HL2",
+    "lo": 5001,
+    "hi": 7499,
+    "text": "more than 50 up to 75 percent"
+   },
+   {
+    "id": "r:H22",
+    "type": "CONTROLS",
+    "src": "c:HL2",
+    "dst": "c:HL1",
+    "lo": 5001,
+    "hi": 7499,
+    "text": "more than 50 up to 75 percent"
+   },
+   {
+    "id": "r:H23",
+    "type": "CONTROLS",
+    "src": "c:HL1",
+    "dst": "c:HL3",
+    "lo": 5001,
+    "hi": 7499,
+    "text": "more than 50 up to 75 percent"
+   },
+   {
+    "id": "r:H24",
+    "type": "CONTROLS",
+    "src": "c:HL3",
+    "dst": "c:HL1",
+    "lo": 5001,
+    "hi": 7499,
+    "text": "more than 50 up to 75 percent"
+   },
+   {
+    "id": "r:H41",
+    "type": "CONTROLS",
+    "src": "c:HM1",
+    "dst": "c:HM2",
+    "lo": 5001,
+    "hi": 7499,
+    "text": "more than 50 up to 75 percent"
+   },
+   {
+    "id": "r:H42",
+    "type": "CONTROLS",
+    "src": "c:HM2",
+    "dst": "c:HM3",
+    "lo": 5001,
+    "hi": 7499,
+    "text": "more than 50 up to 75 percent"
+   },
+   {
+    "id": "r:H43",
+    "type": "CONTROLS",
+    "src": "c:HM3",
+    "dst": "c:HM2",
+    "lo": 5001,
+    "hi": 7499,
+    "text": "more than 50 up to 75 percent"
+   },
+   {
+    "id": "r:H44",
+    "type": "CONTROLS",
+    "src": "c:HM2",
+    "dst": "c:HM1",
+    "lo": 5001,
+    "hi": 7499,
+    "text": "more than 50 up to 75 percent"
+   },
+   {
+    "id": "r:H51",
+    "type": "CONTROLS",
+    "src": "c:HY1",
+    "dst": "c:HY2",
+    "lo": 5001,
+    "hi": 7499,
+    "text": "more than 50 up to 75 percent"
+   },
+   {
+    "id": "r:H52",
+    "type": "CONTROLS",
+    "src": "c:HY2",
+    "dst": "c:HY3",
+    "lo": 5001,
+    "hi": 7499,
+    "text": "more than 50 up to 75 percent"
+   },
+   {
+    "id": "r:H53",
+    "type": "CONTROLS",
+    "src": "c:HY3",
+    "dst": "c:HY4",
+    "lo": 5001,
+    "hi": 7499,
+    "text": "more than 50 up to 75 percent"
+   },
+   {
+    "id": "r:H54",
+    "type": "CONTROLS",
+    "src": "c:HY4",
+    "dst": "c:HY5",
+    "lo": 5001,
+    "hi": 7499,
+    "text": "more than 50 up to 75 percent"
+   },
+   {
+    "id": "r:H55",
+    "type": "CONTROLS",
+    "src": "c:HY5",
+    "dst": "c:HY6",
+    "lo": 5001,
+    "hi": 7499,
+    "text": "more than 50 up to 75 percent"
+   },
+   {
+    "id": "r:H56",
+    "type": "CONTROLS",
+    "src": "c:HY6",
+    "dst": "c:HY7",
+    "lo": 5001,
+    "hi": 7499,
+    "text": "more than 50 up to 75 percent"
+   },
+   {
+    "id": "r:H57",
+    "type": "CONTROLS",
+    "src": "c:HY7",
+    "dst": "c:HY8",
+    "lo": 5001,
+    "hi": 7499,
+    "text": "more than 50 up to 75 percent"
+   },
+   {
+    "id": "r:H58",
+    "type": "CONTROLS",
+    "src": "c:HY8",
+    "dst": "c:HY9",
+    "lo": 5001,
+    "hi": 7499,
+    "text": "more than 50 up to 75 percent"
+   },
+   {
+    "id": "r:H59",
+    "type": "CONTROLS",
+    "src": "c:HY9",
+    "dst": "c:HY1",
+    "lo": 5001,
+    "hi": 7499,
+    "text": "more than 50 up to 75 percent"
+   },
+   {
+    "id": "r:H61",
+    "type": "CONTROLS",
+    "src": "e:HE",
+    "dst": "c:HO1",
+    "lo": 7500,
+    "hi": 10000,
+    "text": "75 percent or more"
+   },
+   {
+    "id": "r:H62",
+    "type": "CONTROLS",
+    "src": "c:HO1",
+    "dst": "c:HO2",
+    "lo": 5001,
+    "hi": 7499,
+    "text": "more than 50 up to 75 percent"
+   },
+   {
+    "id": "r:H63",
+    "type": "CONTROLS",
+    "src": "c:HO2",
+    "dst": "c:HO1",
+    "lo": 5001,
+    "hi": 7499,
+    "text": "more than 50 up to 75 percent"
+   },
+   {
+    "id": "r:H64",
+    "type": "CONTROLS",
+    "src": "c:HO1",
+    "dst": "c:HO3",
+    "lo": 7500,
+    "hi": 10000,
+    "text": "75 percent or more"
+   },
+   {
+    "id": "r:H65",
+    "type": "CONTROLS",
+    "src": "e:HU",
+    "dst": "c:HO3",
+    "lo": 2501,
+    "hi": 5000,
+    "text": "more than 25 up to 50 percent"
+   },
+   {
+    "id": "r:H66",
+    "type": "CONTROLS",
+    "src": "p:HV",
+    "dst": "c:HO3",
+    "lo": 2501,
+    "hi": 5000,
+    "text": "more than 25 up to 50 percent"
+   },
+   {
+    "id": "r:H67",
+    "type": "CONTROLS",
+    "src": "e:HF",
+    "dst": "c:HO3",
+    "lo": 2501,
+    "hi": 5000,
+    "text": "more than 25 up to 50 percent"
+   },
+   {
+    "id": "r:H71",
+    "type": "CONTROLS",
+    "src": "p:HG",
+    "dst": "c:HG1",
+    "lo": 2501,
+    "hi": 5000,
+    "text": "more than 25 up to 50 percent"
+   },
+   {
+    "id": "r:H72",
+    "type": "CONTROLS",
+    "src": "p:HG",
+    "dst": "c:HG2",
+    "lo": 2501,
+    "hi": 5000,
+    "text": "more than 25 up to 50 percent"
+   },
+   {
+    "id": "r:H73",
+    "type": "CONTROLS",
+    "src": "c:HG1",
+    "dst": "c:HG3",
+    "lo": 5001,
+    "hi": 7499,
+    "text": "more than 50 up to 75 percent"
+   },
+   {
+    "id": "r:H74",
+    "type": "CONTROLS",
+    "src": "e:HH",
+    "dst": "c:HG3",
+    "lo": 2501,
+    "hi": 5000,
+    "text": "more than 25 up to 50 percent"
+   },
+   {
+    "id": "r:H75",
+    "type": "CONTROLS",
+    "src": "e:HH",
+    "dst": "c:HG4",
+    "lo": 2501,
+    "hi": 5000,
+    "text": "more than 25 up to 50 percent"
+   },
+   {
+    "id": "r:H81",
+    "type": "CONTROLS",
+    "src": "c:HZ01",
+    "dst": "c:HZ02",
+    "lo": 5001,
+    "hi": 7499,
+    "text": "more than 50 up to 75 percent"
+   },
+   {
+    "id": "r:H82",
+    "type": "CONTROLS",
+    "src": "c:HZ02",
+    "dst": "c:HZ03",
+    "lo": 5001,
+    "hi": 7499,
+    "text": "more than 50 up to 75 percent"
+   },
+   {
+    "id": "r:H83",
+    "type": "CONTROLS",
+    "src": "c:HZ03",
+    "dst": "c:HZ04",
+    "lo": 5001,
+    "hi": 7499,
+    "text": "more than 50 up to 75 percent"
+   },
+   {
+    "id": "r:H84",
+    "type": "CONTROLS",
+    "src": "c:HZ04",
+    "dst": "c:HZ05",
+    "lo": 5001,
+    "hi": 7499,
+    "text": "more than 50 up to 75 percent"
+   },
+   {
+    "id": "r:H85",
+    "type": "CONTROLS",
+    "src": "c:HZ05",
+    "dst": "c:HZ06",
+    "lo": 5001,
+    "hi": 7499,
+    "text": "more than 50 up to 75 percent"
+   },
+   {
+    "id": "r:H86",
+    "type": "CONTROLS",
+    "src": "c:HZ06",
+    "dst": "c:HZ07",
+    "lo": 5001,
+    "hi": 7499,
+    "text": "more than 50 up to 75 percent"
+   },
+   {
+    "id": "r:H87",
+    "type": "CONTROLS",
+    "src": "c:HZ07",
+    "dst": "c:HZ08",
+    "lo": 5001,
+    "hi": 7499,
+    "text": "more than 50 up to 75 percent"
+   },
+   {
+    "id": "r:H88",
+    "type": "CONTROLS",
+    "src": "c:HZ08",
+    "dst": "c:HZ09",
+    "lo": 5001,
+    "hi": 7499,
+    "text": "more than 50 up to 75 percent"
+   },
+   {
+    "id": "r:H89",
+    "type": "CONTROLS",
+    "src": "c:HZ09",
+    "dst": "c:HZ10",
+    "lo": 5001,
+    "hi": 7499,
+    "text": "more than 50 up to 75 percent"
+   }
+  ],
+  "layout": {}
+ },
+ "cases": [
+  {
+   "id": "owners-diamond-c-8",
+   "template": "owners",
+   "args": {
+    "company": "c:HC",
+    "n": 8
+   },
+   "rows": [
+    "p:HP",
+    "p:HQ",
+    "p:HR"
+   ],
+   "nodes": [
+    "c:HA",
+    "c:HB",
+    "c:HC",
+    "p:HP",
+    "p:HQ",
+    "p:HR"
+   ],
+   "edges": [
+    "r:H01",
+    "r:H03",
+    "r:H04",
+    "r:H05",
+    "r:H08"
+   ],
+   "chains": [
+    [
+     "r:H01",
+     "r:H03"
+    ],
+    [
+     "r:H02",
+     "r:H04"
+    ],
+    [
+     "r:H05"
+    ],
+    [
+     "r:H06",
+     "r:H03"
+    ],
+    [
+     "r:H07",
+     "r:H03"
+    ],
+    [
+     "r:H08",
+     "r:H04"
+    ]
+   ]
+  },
+  {
+   "id": "owners-diamond-a-8",
+   "template": "owners",
+   "args": {
+    "company": "c:HA",
+    "n": 8
+   },
+   "rows": [
+    "p:HP",
+    "p:HQ",
+    "p:HR"
+   ],
+   "nodes": [
+    "c:HA",
+    "p:HP",
+    "p:HQ",
+    "p:HR"
+   ],
+   "edges": [
+    "r:H01",
+    "r:H06",
+    "r:H07"
+   ],
+   "chains": [
+    [
+     "r:H01"
+    ],
+    [
+     "r:H06"
+    ],
+    [
+     "r:H07"
+    ]
+   ]
+  },
+  {
+   "id": "owners-chain-x3-1",
+   "template": "owners",
+   "args": {
+    "company": "c:HX3",
+    "n": 1
+   },
+   "rows": [
+    "c:HX2"
+   ],
+   "nodes": [
+    "c:HX2",
+    "c:HX3"
+   ],
+   "edges": [
+    "r:H13"
+   ],
+   "chains": [
+    [
+     "r:H13"
+    ]
+   ]
+  },
+  {
+   "id": "owners-chain-x3-2",
+   "template": "owners",
+   "args": {
+    "company": "c:HX3",
+    "n": 2
+   },
+   "rows": [
+    "c:HX1"
+   ],
+   "nodes": [
+    "c:HX1",
+    "c:HX2",
+    "c:HX3"
+   ],
+   "edges": [
+    "r:H12",
+    "r:H13"
+   ],
+   "chains": [
+    [
+     "r:H12",
+     "r:H13"
+    ]
+   ]
+  },
+  {
+   "id": "owners-chain-x3-3",
+   "template": "owners",
+   "args": {
+    "company": "c:HX3",
+    "n": 3
+   },
+   "rows": [
+    "p:HW"
+   ],
+   "nodes": [
+    "c:HX1",
+    "c:HX2",
+    "c:HX3",
+    "p:HW"
+   ],
+   "edges": [
+    "r:H11",
+    "r:H12",
+    "r:H13"
+   ],
+   "chains": [
+    [
+     "r:H11",
+     "r:H12",
+     "r:H13"
+    ]
+   ]
+  },
+  {
+   "id": "owners-chain-x3-8",
+   "template": "owners",
+   "args": {
+    "company": "c:HX3",
+    "n": 8
+   },
+   "rows": [
+    "p:HW"
+   ],
+   "nodes": [
+    "c:HX1",
+    "c:HX2",
+    "c:HX3",
+    "p:HW"
+   ],
+   "edges": [
+    "r:H11",
+    "r:H12",
+    "r:H13"
+   ],
+   "chains": [
+    [
+     "r:H11",
+     "r:H12",
+     "r:H13"
+    ]
+   ]
+  },
+  {
+   "id": "owners-outside-o3-8",
+   "template": "owners",
+   "args": {
+    "company": "c:HO3",
+    "n": 8
+   },
+   "rows": [
+    "c:HO2",
+    "e:HE",
+    "e:HF",
+    "e:HU",
+    "p:HV"
+   ],
+   "nodes": [
+    "c:HO1",
+    "c:HO2",
+    "c:HO3",
+    "e:HE",
+    "e:HF",
+    "e:HU",
+    "p:HV"
+   ],
+   "edges": [
+    "r:H61",
+    "r:H63",
+    "r:H64",
+    "r:H65",
+    "r:H66",
+    "r:H67"
+   ],
+   "chains": [
+    [
+     "r:H61",
+     "r:H64"
+    ],
+    [
+     "r:H63",
+     "r:H64"
+    ],
+    [
+     "r:H65"
+    ],
+    [
+     "r:H66"
+    ],
+    [
+     "r:H67"
+    ]
+   ]
+  },
+  {
+   "id": "path-tie-a-b",
+   "template": "path",
+   "args": {
+    "a": "c:HA",
+    "b": "c:HB"
+   },
+   "rows": [
+    "c:HA",
+    "p:HP",
+    "c:HB"
+   ],
+   "nodes": [
+    "c:HA",
+    "c:HB",
+    "p:HP"
+   ],
+   "edges": [
+    "r:H01",
+    "r:H02"
+   ]
+  },
+  {
+   "id": "path-tie-b-a",
+   "template": "path",
+   "args": {
+    "a": "c:HB",
+    "b": "c:HA"
+   },
+   "rows": [
+    "c:HB",
+    "p:HP",
+    "c:HA"
+   ],
+   "nodes": [
+    "c:HA",
+    "c:HB",
+    "p:HP"
+   ],
+   "edges": [
+    "r:H01",
+    "r:H02"
+   ]
+  },
+  {
+   "id": "path-two-edges",
+   "template": "path",
+   "args": {
+    "a": "c:HN1",
+    "b": "c:HN2"
+   },
+   "rows": [
+    "c:HN1",
+    "c:HN2"
+   ],
+   "nodes": [
+    "c:HN1",
+    "c:HN2"
+   ],
+   "edges": [
+    "r:H31"
+   ]
+  },
+  {
+   "id": "path-none",
+   "template": "path",
+   "args": {
+    "a": "c:HX1",
+    "b": "c:HG1"
+   },
+   "rows": [],
+   "nodes": [],
+   "edges": []
+  },
+  {
+   "id": "path-nine-steps-none",
+   "template": "path",
+   "args": {
+    "a": "c:HZ01",
+    "b": "c:HZ10"
+   },
+   "rows": [],
+   "nodes": [],
+   "edges": []
+  },
+  {
+   "id": "loops-eight-l1",
+   "template": "loops",
+   "args": {
+    "company": "c:HL1"
+   },
+   "rows": [
+    "c:HL2",
+    "c:HL3"
+   ],
+   "nodes": [
+    "c:HL1",
+    "c:HL2",
+    "c:HL3"
+   ],
+   "edges": [
+    "r:H21",
+    "r:H22",
+    "r:H23",
+    "r:H24"
+   ],
+   "chains": [
+    [
+     "r:H21",
+     "r:H22"
+    ],
+    [
+     "r:H23",
+     "r:H24"
+    ]
+   ]
+  },
+  {
+   "id": "loops-eight-l2",
+   "template": "loops",
+   "args": {
+    "company": "c:HL2"
+   },
+   "rows": [
+    "c:HL1"
+   ],
+   "nodes": [
+    "c:HL1",
+    "c:HL2"
+   ],
+   "edges": [
+    "r:H21",
+    "r:H22"
+   ],
+   "chains": [
+    [
+     "r:H22",
+     "r:H21"
+    ]
+   ]
+  },
+  {
+   "id": "loops-trail-m1",
+   "template": "loops",
+   "args": {
+    "company": "c:HM1"
+   },
+   "rows": [
+    "c:HM2"
+   ],
+   "nodes": [
+    "c:HM1",
+    "c:HM2"
+   ],
+   "edges": [
+    "r:H41",
+    "r:H44"
+   ],
+   "chains": [
+    [
+     "r:H41",
+     "r:H44"
+    ]
+   ]
+  },
+  {
+   "id": "loops-foot-x1",
+   "template": "loops",
+   "args": {
+    "company": "c:HX1"
+   },
+   "rows": [
+    "c:HX2",
+    "c:HX3"
+   ],
+   "nodes": [
+    "c:HX1",
+    "c:HX2",
+    "c:HX3"
+   ],
+   "edges": [
+    "r:H12",
+    "r:H13",
+    "r:H14"
+   ],
+   "chains": [
+    [
+     "r:H12",
+     "r:H13",
+     "r:H14"
+    ]
+   ]
+  },
+  {
+   "id": "loops-nine-none",
+   "template": "loops",
+   "args": {
+    "company": "c:HY1"
+   },
+   "rows": [],
+   "nodes": [],
+   "edges": [],
+   "chains": []
+  },
+  {
+   "id": "outside-o3",
+   "template": "outside",
+   "args": {
+    "company": "c:HO3"
+   },
+   "rows": [
+    "e:HE",
+    "e:HF"
+   ],
+   "nodes": [
+    "c:HO1",
+    "c:HO3",
+    "e:HE",
+    "e:HF"
+   ],
+   "edges": [
+    "r:H61",
+    "r:H64",
+    "r:H67"
+   ],
+   "chains": [
+    [
+     "r:H61",
+     "r:H64"
+    ],
+    [
+     "r:H67"
+    ]
+   ]
+  },
+  {
+   "id": "outside-diamond-none",
+   "template": "outside",
+   "args": {
+    "company": "c:HC"
+   },
+   "rows": [],
+   "nodes": [],
+   "edges": [],
+   "chains": []
+  },
+  {
+   "id": "group-person-link-g1",
+   "template": "group",
+   "args": {
+    "company": "c:HG1"
+   },
+   "rows": [
+    "c:HG3"
+   ],
+   "nodes": [
+    "c:HG1",
+    "c:HG3"
+   ],
+   "edges": [
+    "r:H73"
+   ]
+  },
+  {
+   "id": "group-entity-link-g3",
+   "template": "group",
+   "args": {
+    "company": "c:HG3"
+   },
+   "rows": [
+    "c:HG1"
+   ],
+   "nodes": [
+    "c:HG1",
+    "c:HG3"
+   ],
+   "edges": [
+    "r:H73"
+   ]
+  },
+  {
+   "id": "group-person-link-none-g2",
+   "template": "group",
+   "args": {
+    "company": "c:HG2"
+   },
+   "rows": [],
+   "nodes": [],
+   "edges": []
+  },
+  {
+   "id": "group-ten-chain-z1",
+   "template": "group",
+   "args": {
+    "company": "c:HZ01"
+   },
+   "rows": [
+    "c:HZ02",
+    "c:HZ03",
+    "c:HZ04",
+    "c:HZ05",
+    "c:HZ06",
+    "c:HZ07",
+    "c:HZ08",
+    "c:HZ09"
+   ],
+   "nodes": [
+    "c:HZ01",
+    "c:HZ02",
+    "c:HZ03",
+    "c:HZ04",
+    "c:HZ05",
+    "c:HZ06",
+    "c:HZ07",
+    "c:HZ08",
+    "c:HZ09"
+   ],
+   "edges": [
+    "r:H81",
+    "r:H82",
+    "r:H83",
+    "r:H84",
+    "r:H85",
+    "r:H86",
+    "r:H87",
+    "r:H88"
+   ]
+  }
+ ],
+ "rendered": {
+  "owners:3": "MATCH p = (top)-[:CONTROLS*1..3]->(c:Company {id: $id})\nWHERE ALL(x IN nodes(p) WHERE single(y IN nodes(p) WHERE y = x))\n  AND (length(p) = 3 OR NOT EXISTS { MATCH (o)-[:CONTROLS]->(top) WHERE NOT o IN nodes(p) })\nRETURN [x IN nodes(p) | x.id] AS nodes, [r IN relationships(p) | r.id] AS edges",
+  "owners:8": "MATCH p = (top)-[:CONTROLS*1..8]->(c:Company {id: $id})\nWHERE ALL(x IN nodes(p) WHERE single(y IN nodes(p) WHERE y = x))\n  AND (length(p) = 8 OR NOT EXISTS { MATCH (o)-[:CONTROLS]->(top) WHERE NOT o IN nodes(p) })\nRETURN [x IN nodes(p) | x.id] AS nodes, [r IN relationships(p) | r.id] AS edges",
+  "path": "MATCH p = ALL SHORTEST (a:Company {id: $a})-[:CONTROLS*1..8]-(b:Company {id: $b})\nWITH p, [r IN relationships(p) | r.id] AS edges\nORDER BY edges\nLIMIT 1\nRETURN [x IN nodes(p) | x.id] AS nodes, edges",
+  "loops": "MATCH p = (a:Company {id: $id})-[:CONTROLS*1..8]->(a)\nWHERE ALL(x IN nodes(p)[1..-1] WHERE x <> a AND single(y IN nodes(p)[1..-1] WHERE y = x))\nRETURN [x IN nodes(p) | x.id] AS nodes, [r IN relationships(p) | r.id] AS edges",
+  "outside": "MATCH p = (e:Entity)-[:CONTROLS*1..8]->(c:Company {id: $id})\nWHERE e.country_class IN ['cd_ot', 'foreign']\n  AND ALL(x IN nodes(p) WHERE single(y IN nodes(p) WHERE y = x))\nRETURN [x IN nodes(p) | x.id] AS nodes, [r IN relationships(p) | r.id] AS edges",
+  "group": "MATCH p = (a:Company {id: $id})-[:CONTROLS*1..8]-(g:Company)\nWHERE g <> a AND ALL(x IN nodes(p) WHERE x:Company)\nRETURN g.id AS id, min(length(p)) AS hops\nORDER BY hops, id\nLIMIT $limit"
+ }
+}

@@ -1,0 +1,39 @@
+{
+  "format": "ubograph-tab-store/1",
+  "dataset": "demo",
+  "manifest_sha256": "455b31ee8698d1eaa6c2314a2befea0ee9760d905b232c1fe77ea9ba1ce68eaf",
+  "created_at": "2026-11-16T00:00:00Z",
+  "relate": "1.0.1",
+  "pack": {
+    "path": "store-4909e880ff79.jsonl.gz",
+    "raw_sha256": "4909e880ff79b9848bbaeda20f4434ad6de292123fd0ba5245f77bf2ef07e9d3",
+    "raw_bytes": 304978,
+    "gz_bytes": 25899
+  },
+  "counts": {
+    "nodes": {
+      "Company": 488,
+      "Entity": 69,
+      "Person": 243
+    },
+    "rels": {
+      "CONTROLS": 491,
+      "MAYBE_SAME": 17,
+      "OFFICER_OF": 218
+    }
+  },
+  "dropped": {
+    "Company": [
+      "district"
+    ],
+    "Entity": [
+      "reg_number"
+    ],
+    "Person": [
+      "reach"
+    ],
+    "CONTROLS": [
+      "notified_on"
+    ]
+  }
+}

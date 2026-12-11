@@ -1,0 +1,30 @@
+{
+  "id": "own-v1",
+  "name": "V",
+  "licence": "own",
+  "source_note": "Hand-built SVG letter V, drawn for this project. One file, one rig, one fragment per state. No third-party art.",
+  "states": {
+    "asleep": {"file": "v.svg#asleep", "kind": "svg", "loop": true, "duration_ms": 6400},
+    "waking": {"file": "v.svg#waking", "kind": "svg", "loop": false, "duration_ms": 400},
+    "listening": {"file": "v.svg#listening", "kind": "svg", "loop": true, "duration_ms": 2400},
+    "thinking": {"file": "v.svg#thinking", "kind": "svg", "loop": true, "duration_ms": 2400},
+    "highlighting": {"file": "v.svg#highlighting", "kind": "svg", "loop": false, "duration_ms": 1200},
+    "done": {"file": "v.svg#done", "kind": "svg", "loop": false, "duration_ms": 1000},
+    "error": {"file": "v.svg#error", "kind": "svg", "loop": false, "duration_ms": 400}
+  },
+  "variants": {
+    "thinking_foot_tap": {"file": "v.svg#thinking-foot-tap", "kind": "svg", "loop": true, "duration_ms": 2400}
+  },
+  "sizes": [48, 64, 96, 128],
+  "alt": {
+    "asleep": "V, asleep. Press to open the chat.",
+    "waking": "V is waking up.",
+    "listening": "V is listening.",
+    "thinking": "V is thinking.",
+    "highlighting": "V points at the graph.",
+    "done": "V has answered.",
+    "error": "V is sorry. It could not answer."
+  },
+  "hand_anchor_permille": {"x": 102, "y": 626},
+  "aim": {"supported": true, "max_angle_deg": 45}
+}

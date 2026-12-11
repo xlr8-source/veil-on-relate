@@ -1,0 +1,49 @@
+{
+  "format": "ubograph-ui/1",
+  "source": {
+    "kind": "step",
+    "tools": [
+      "outside_uk"
+    ],
+    "digests": [
+      "34624e4e62ea691ce340d2d396c6a997fab70c40e048c33f2b40dc1cc8bd2fbc"
+    ]
+  },
+  "caption": "The query ran and found nothing.",
+  "components": [
+    {
+      "kind": "cypher_block",
+      "key": "c0",
+      "title": "Cypher",
+      "refs": {
+        "nodes": [],
+        "edges": []
+      },
+      "truncated": false,
+      "queries": [
+        {
+          "name": "outside_uk",
+          "text": "MATCH (e:Entity)-[r:CONTROLS]->(c:Company {id: $id})\nWHERE e.country_class <> 'uk'\nRETURN e, r LIMIT 50",
+          "params": {
+            "id": "c:ZZ000503"
+          },
+          "params_cut": [],
+          "origin": "typed",
+          "count": 1
+        }
+      ],
+      "shaping": [],
+      "copy_text": "// outside_uk\n// params: {\"id\":\"c:ZZ000503\"}\nMATCH (e:Entity)-[r:CONTROLS]->(c:Company {id: $id})\nWHERE e.country_class <> 'uk'\nRETURN e, r LIMIT 50",
+      "none_reason": "no_rows"
+    }
+  ],
+  "sync": {
+    "highlight": {
+      "nodes": [],
+      "edges": []
+    },
+    "glow": [],
+    "focus": null
+  },
+  "mascot": null
+}

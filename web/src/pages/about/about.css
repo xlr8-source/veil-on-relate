@@ -1,0 +1,158 @@
+/* The info pages (About, How it works): product pages in the site's theme. This sheet holds what both share (the hero, the marks every
+   drawing is made of) and the About page's own sections; How it works adds how/how.css and the terminal block how/terminal.css.
+   Tokens only; only opacity and transform move. Every drawing is decoration: the words beside it say what it shows. */
+.shell-main.info-page { padding: 0; }
+.info-page .page-section + .page-section { border-top: 1px solid var(--hair); }
+.info-page p { max-width: 68ch; }
+.info-page p:first-of-type { margin-top: 0; }
+.info-page p:last-child { margin-bottom: 0; }
+.info-page code { overflow-wrap: anywhere; }
+.info-page .page-section-title { margin-bottom: var(--space-3); }
+
+/* the hero: the words on the left, the page's drawing on the right; one column on a narrow screen */
+.info-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--space-10);
+  align-items: center;
+  padding-block: var(--space-6) var(--space-2);
+}
+.info-hero-title {
+  margin: 0 0 var(--space-4);
+  font-size: clamp(2.5rem, 4.4vw, 3.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.info-hero .page-section-lead { margin-bottom: 0; }
+.info-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+}
+.info-kicker::before { content: ""; width: 8px; height: 8px; border-radius: var(--radius-round); background: var(--chain); }
+
+/* the marks: a node as the graph draws it, a quiet link, the lit chain */
+.pg-link { fill: none; stroke: var(--link); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.pg-chain { fill: none; stroke: var(--chain); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pg-node-body { fill: var(--art-ground, var(--p1)); stroke: var(--node-company); stroke-width: 1.6; }
+.pg-person .pg-node-body { fill: var(--node); stroke: none; }
+.pg-holding .pg-node-body { stroke: var(--node-holding); }
+.pg-node-dot { fill: var(--node-holding); }
+.pg-node.is-lit .pg-node-body { stroke: var(--chain); stroke-width: 2; }
+.pg-person.is-lit .pg-node-body { fill: var(--chain); stroke: none; }
+.pg-node.is-lit .pg-node-dot { fill: var(--chain); }
+.pg-corner { fill: none; stroke: var(--faint); stroke-width: 1; }
+.pg-border, .pg-ghost { fill: none; stroke: var(--faint); stroke-width: 1.5; stroke-dasharray: 3 4; stroke-linecap: round; }
+.pg-sheet { fill: var(--art-ground, var(--p1)); stroke: var(--node-company); stroke-width: 1.5; stroke-linejoin: round; }
+
+/* the world: a drawing sheet with the Explore canvas's dotted grid */
+.about-world {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-panel);
+  background-color: var(--p1);
+  background-image: radial-gradient(var(--grid) 1px, transparent 1px);
+  background-size: 16px 16px;
+  box-shadow: var(--elev-1), inset 0 0 0 1px var(--hair);
+}
+/* what is true of the world, four short lines, each on the chain's own dot */
+.about-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3) var(--space-8); margin: var(--space-8) 0 0; padding: 0; list-style: none; }
+.about-facts li { position: relative; padding-left: var(--space-5); color: var(--text); }
+.about-facts li::before { content: ""; position: absolute; left: 0; top: .5em; width: 8px; height: 8px; border-radius: var(--radius-round); box-shadow: inset 0 0 0 2px var(--chain); }
+
+/* the counts */
+.info-tiles, .info-downloads { margin: 0; padding: 0; list-style: none; }
+.info-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+.info-tiles li { display: grid; gap: var(--space-1); padding: var(--space-5); border-radius: var(--radius-card); background: var(--p1); box-shadow: inset 0 0 0 1px var(--hair); }
+.about-tile-mark { width: 32px; height: 32px; margin-bottom: var(--space-3); overflow: visible; }
+.info-tile-value, .info-tile-label { display: block; }
+.info-tile-value {
+  font-family: var(--font-display);
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1);
+  font-weight: 700;
+  letter-spacing: var(--font-display-tracking);
+  font-variant-numeric: tabular-nums;
+}
+.info-tile-label { color: var(--muted); }
+
+/* the patterns: one drawn motif each */
+.about-patterns { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-4); margin: var(--space-6) 0 0; }
+.about-pattern { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4); border-radius: var(--radius-card); background: var(--p1); box-shadow: inset 0 0 0 1px var(--hair); }
+.about-pattern dt { display: flex; flex-direction: column; gap: var(--space-3); font-weight: 600; }
+.about-pattern dd { margin: 0; color: var(--muted); font-size: var(--fs-meta); line-height: var(--lh-body); }
+.about-motif { display: block; width: 100%; height: auto; border-radius: var(--radius-xs); background: var(--p2); --art-ground: var(--p2); }
+.info-page .about-more { margin-top: var(--space-5); }
+
+/* the file: a card that downloads it, its fingerprint, and the command that opens it */
+.about-download { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--space-8); align-items: start; margin-top: var(--space-5); }
+.about-download-file, .about-download-run { display: grid; gap: var(--space-4); min-width: 0; }
+.about-file {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 32px;
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  background: var(--p1);
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: var(--elev-1), inset 0 0 0 1px var(--hair);
+  transition: transform var(--dur-fast) var(--ease-settle);
+}
+.about-file:hover { box-shadow: var(--elev-2), inset 0 0 0 1px var(--live); }
+.about-file:hover .about-file-name { color: var(--live-text); }
+.about-file:active { transform: translateY(1px) scale(var(--build-scale)); }
+.about-file:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+.about-file-icon { flex: none; width: 40px; height: 48px; }
+.about-file-text { display: grid; gap: 2px; min-width: 0; }
+.about-file-name { font-size: var(--fs-lg); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.about-file-size { color: var(--muted); font-size: var(--fs-meta); }
+.about-sha { display: grid; gap: var(--space-1); margin: 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-card); background: var(--p2); box-shadow: inset 0 0 0 1px var(--hair); }
+.about-sha-label { color: var(--muted); font-size: var(--fs-meta); font-weight: 600; }
+.about-sha code { font-size: var(--fs-meta); line-height: var(--lh-body); }
+
+/* bring your own data */
+.about-byod-head { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--space-8); align-items: center; }
+.about-schema { display: block; width: 100%; max-width: 20rem; height: auto; justify-self: end; border-radius: var(--radius-card); background: var(--p2); --art-ground: var(--p2); box-shadow: inset 0 0 0 1px var(--hair); }
+.info-downloads { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin-block: var(--space-5); }
+.info-schema-list { display: grid; gap: var(--space-4); grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.info-schema { border-collapse: collapse; width: 100%; text-align: left; border-radius: var(--radius-card); background: var(--p1); box-shadow: inset 0 0 0 1px var(--hair); }
+.info-schema caption { text-align: left; font-weight: 600; padding: var(--space-3) var(--space-4) var(--space-2); }
+.info-schema th, .info-schema td { border-top: 1px solid var(--hair); padding: var(--space-2) var(--space-4); vertical-align: top; }
+.info-schema th { width: 7rem; color: var(--muted); font-weight: 600; font-size: var(--fs-meta); }
+.about-own { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-8); align-items: start; margin-top: var(--space-8); }
+.about-own-copy p { color: var(--muted); }
+
+/* how it was built */
+.about-built { display: flex; align-items: flex-start; gap: var(--space-6); margin-top: var(--space-4); }
+.about-docs { flex: none; width: 72px; height: 48px; }
+
+@media (max-width: 64rem) {
+  .about-patterns { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 56rem) {
+  .info-hero, .about-download, .about-byod-head, .about-own { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+  .about-schema { justify-self: start; }
+}
+@media (max-width: 40rem) {
+  .info-tiles, .about-patterns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+  .info-tiles li { padding: var(--space-4); }
+  .about-facts, .info-schema-list { grid-template-columns: minmax(0, 1fr); }
+  .about-built { flex-direction: column; gap: var(--space-4); }
+  .info-schema th { width: 5.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .about-file { transition: none; } }
+@media (forced-colors: active) {
+  .info-tiles li, .about-pattern, .about-file, .about-sha, .info-schema, .about-world { border: 1px solid CanvasText; }
+}
+@media (pointer: coarse) {
+  .about-file { min-height: 44px; }
+  .info-page .page-link { display: inline-flex; align-items: center; min-height: 44px; }
+}

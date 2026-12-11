@@ -1,0 +1,44 @@
+/* The legend of the three node kinds in the graph controls (owner ruling A item 3, kinds.ts). Each glyph is drawn the way the node program
+   draws its kind: a solid disc (Person), a ring round the stage colour (Company), a ring with a centre dot (Holding), in the kind's own colour
+   token (set on the item as --gc-kind). Tokens only. */
+.gc-legend {
+  order: 1;
+  align-self: center;
+  display: grid;
+  grid-auto-rows: 13px;
+  row-gap: 1px;
+  box-sizing: border-box;
+  max-height: 44px;
+  margin: 0;
+  padding: 1px var(--space-3);
+  list-style: none;
+  border-radius: var(--radius-control);
+  background: var(--p1);
+  box-shadow: var(--elev-1);
+  color: var(--muted);
+  font: 500 var(--fs-meta) / 13px var(--font-ui);
+  white-space: nowrap;
+}
+.gc-legend-item { display: flex; align-items: center; gap: var(--space-1); }
+.gc-glyph { flex: none; width: 10px; height: 10px; }
+.gc-glyph-disc { fill: var(--gc-kind); }
+.gc-glyph-ring { fill: var(--well); stroke: var(--gc-kind); stroke-width: 1.9; }
+.gc-glyph-dot { fill: var(--gc-kind); }
+
+/* a phone: the controls dissolve into the panel (graph.css); the legend is one row in the flow, above the size bar */
+@media (max-width: 40rem) {
+  .gc-legend {
+    order: 0;
+    display: flex;
+    flex-direction: row;
+    flex: 0 0 auto;
+    justify-content: center;
+    gap: var(--space-4);
+    max-height: none;
+    margin: var(--space-2) var(--space-3) 0;
+    padding: var(--space-1) var(--space-3);
+    align-self: center;
+    box-shadow: none;
+    background: none;
+  }
+}

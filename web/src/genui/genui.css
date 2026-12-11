@@ -1,0 +1,2193 @@
+/*
+ * Generative UI cards. Reads the theme tokens only: no raw colour, time or curve here (theme.test.ts checks the times and
+ * curves). Every animation starts from a "from" frame and ends on the ordinary state, so reduced motion (which switches
+ * animation off in motion.css) shows the calm final state with nothing extra to do. Only opacity, transform and
+ * stroke-dashoffset move. Depth: a card is --p2 with --elev-1, on a --p1 panel; a card never sits on a card.
+ */
+
+.gu-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.gu-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- build in: the shell, then the parts one step apart. --card and --part are set in the markup. ---- */
+.gu-card,
+.gu-notice {
+  --lead: calc(var(--card, 0) * var(--stagger-card));
+  animation: gu-shell var(--dur-build) var(--ease-out) backwards;
+  animation-delay: var(--lead);
+}
+
+.gu-part {
+  --start: calc(var(--lead) + var(--part, 0) * var(--stagger-step));
+  animation: gu-part var(--dur-build) var(--ease-out) backwards;
+  animation-delay: var(--start);
+}
+
+@keyframes gu-shell {
+  from {
+    opacity: 0;
+    transform: scale(var(--build-scale));
+  }
+}
+
+@keyframes gu-part {
+  from {
+    opacity: 0;
+    transform: translateY(var(--build-rise));
+  }
+}
+
+@keyframes gu-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes gu-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes gu-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes gu-light {
+  from {
+    opacity: .3;
+    transform: scale(.6);
+  }
+}
+
+@keyframes gu-comet {
+  from {
+    opacity: 1;
+    stroke-dashoffset: .22;
+  }
+  80% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    stroke-dashoffset: -1;
+  }
+}
+
+@keyframes gu-settle {
+  from {
+    opacity: 0;
+    transform: translate(calc(var(--sx) * (1 - var(--settle-offset))), calc(var(--sy) * (1 - var(--settle-offset))));
+  }
+}
+
+/* ---- the card ---- */
+.gu-card {
+  position: relative;
+  padding: var(--space-4);
+  background: var(--p2);
+  color: var(--text);
+  border-radius: var(--radius-card);
+  box-shadow: var(--elev-1);
+  min-width: 0;
+}
+
+.gu-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.gu-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-stretch: var(--font-display-stretch);
+  font-size: var(--fs-lg);
+  line-height: var(--lh-title);
+  font-weight: 700;
+  letter-spacing: var(--font-display-tracking);
+}
+
+.gu-card-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.gu-source,
+.gu-cut {
+  margin: var(--space-3) 0 0;
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--faint);
+  overflow-wrap: anywhere;
+}
+
+/* ---- tactile controls: tint overlay fades in, press sinks a pixel ---- */
+.gu-btn {
+  position: relative;
+  min-height: 32px;
+  padding: 5px var(--space-3);
+  font: inherit;
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  line-height: var(--lh-meta);
+  color: var(--text);
+  background: var(--p1);
+  border: 0;
+  border-radius: var(--radius-control);
+  box-shadow: var(--elev-1);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform var(--dur-fast) var(--ease-settle);
+}
+
+.gu-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--live-soft);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease-standard);
+}
+
+.gu-btn-label {
+  position: relative;
+}
+
+.gu-btn:hover::before {
+  opacity: 1;
+}
+
+.gu-btn:active {
+  transform: translateY(1px) scale(var(--build-scale));
+}
+
+.gu-btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.gu-btn:disabled::before {
+  opacity: 0;
+}
+
+.gu-btn-quiet {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--hair);
+}
+
+/* the copy icon: a square quiet button with one icon, the same tint, press and ring as the text buttons */
+.gu-icon-btn {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-control);
+  box-shadow: inset 0 0 0 1px var(--hair);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-settle);
+}
+
+.gu-icon-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--live-soft);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease-standard);
+}
+
+.gu-icon-btn:hover::before,
+.gu-icon-btn:focus-visible::before {
+  opacity: 1;
+}
+
+.gu-icon-btn:active {
+  transform: translateY(1px) scale(var(--build-scale));
+}
+
+.gu-icon-btn .gu-icon {
+  position: relative;
+  display: block;
+  pointer-events: none;
+}
+
+.gu-icon-btn.is-copied {
+  color: var(--live-text);
+  box-shadow: inset 0 0 0 1px var(--live-text);
+}
+
+.gu-icon-btn.is-failed {
+  color: var(--danger);
+  box-shadow: inset 0 0 0 1px var(--danger);
+}
+
+.gu-btn.is-copied {
+  color: var(--live-text);
+  box-shadow: inset 0 0 0 1px var(--live-text);
+}
+
+.gu-btn.is-failed {
+  color: var(--danger);
+  box-shadow: inset 0 0 0 1px var(--danger);
+}
+
+.gu-btn:focus-visible,
+.gu-icon-btn:focus-visible,
+.gu-hop-hit:focus-visible,
+.gu-bar-hit:focus-visible,
+.gu-row-hit:focus-visible,
+.gu-sort:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+
+@media (pointer: coarse) {
+  .gu-btn,
+  .gu-hop-hit,
+  .gu-sort {
+    min-height: 44px;
+  }
+
+  .gu-icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* ---- small shared marks ---- */
+.gu-chip,
+.gu-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 1px var(--space-2);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  border-radius: var(--radius-xs);
+  white-space: nowrap;
+}
+
+.gu-chip {
+  color: var(--muted);
+  background: var(--p3);
+}
+
+.gu-badge {
+  font-weight: 600;
+  color: var(--live-text);
+  background: var(--live-soft);
+}
+
+/* A node's mark is the graph legend's glyph (graph/KindGlyph.tsx, legend.css): its shape, its thin ring and its kind colour come from there.
+   Here it only gets its size, and a ring is empty in the middle (the card shows through, not the graph's stage colour). */
+svg.gu-dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+
+.gu-dot .gc-glyph-ring,
+.gu-mnode .gc-glyph-ring {
+  fill: none;
+}
+
+.gu-count {
+  font-variant-numeric: tabular-nums;
+}
+
+.gu-count-live {
+  display: inline-block;
+  text-align: right;
+}
+
+/* ---- range track (RV43): solid from 0 to the band's lower bound, the rest of the band in a lighter tint of the same purple, then empty track ---- */
+.gu-range {
+  position: relative;
+  display: block;
+  height: 6px;
+  min-width: 48px;
+  overflow: hidden;
+  background: var(--p3);
+  border-radius: var(--radius-xs);
+}
+
+.gu-range-lg {
+  height: 8px;
+}
+
+.gu-range-sm {
+  height: 4px;
+  min-width: 40px;
+}
+
+.gu-range-solid,
+.gu-range-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  transform-origin: left center;
+  animation: gu-grow var(--dur-draw) var(--ease-out) backwards;
+  animation-delay: calc(var(--start, 0ms) + var(--bar, var(--row, 0)) * var(--stagger-step));
+}
+
+/* what is certain: from 0 to the lower bound */
+.gu-range-solid {
+  left: 0;
+  background: var(--chain);
+  border-radius: var(--radius-xs) 0 0 var(--radius-xs);
+}
+
+.gu-range-solid:last-child {
+  border-radius: var(--radius-xs);
+}
+
+/* what is uncertain: the band itself, lower to upper bound */
+.gu-range-fill {
+  min-width: 3px;
+  background: color-mix(in srgb, var(--chain) 42%, var(--p3));
+  border-radius: var(--radius-xs);
+}
+
+.gu-range-solid + .gu-range-fill {
+  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+}
+
+@media (prefers-contrast: more) {
+  .gu-range-fill {
+    box-shadow: inset 0 0 0 1px var(--chain);
+  }
+}
+
+/* ---- chain card ---- */
+.gu-kicker {
+  margin: 0 0 var(--space-2);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  font-weight: 600;
+  color: var(--live-text);
+}
+
+.gu-kicker.is-connected,
+.gu-reason {
+  color: var(--muted);
+}
+
+.gu-reason {
+  margin: 0 0 var(--space-2);
+}
+
+.gu-chain {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gu-hop {
+  position: relative;
+}
+
+.gu-hop-hit {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: 6px var(--space-2);
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+.gu-hop-hit:not([data-static])::before,
+.gu-bar-hit::before,
+.gu-row::after,
+.gu-claim::after {
+  z-index: -1;
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-control);
+  background: var(--live-soft);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease-standard);
+}
+
+.gu-hop-hit:not([data-static]):hover::before,
+.gu-hop-hit:focus-visible::before,
+.gu-bar-hit:hover::before,
+.gu-bar-hit:focus-visible::before,
+.gu-row:hover::after,
+.gu-row:focus-within::after,
+.gu-claim:hover::after {
+  opacity: .7;
+}
+
+/* a hop with no graph behind it (the Landing) is plain text: default cursor, no hover wash, no focus stop */
+.gu-hop-hit[data-static] {
+  cursor: default;
+}
+
+.gu-hop-hit > *,
+.gu-bar-hit > * {
+  position: relative;
+}
+
+.gu-hop .gu-dot {
+  animation: gu-light var(--dur-light) var(--ease-settle) backwards;
+  animation-delay: calc(var(--start) + var(--hop, 0) * var(--stagger-hop));
+}
+
+.gu-hop-text {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px var(--space-2);
+  min-width: 0;
+}
+
+.gu-hop-name,
+.gu-cell-name {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.gu-hop-sub,
+.gu-cell-sub {
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--muted);
+}
+
+.gu-link {
+  display: flex;
+  gap: var(--space-3);
+  margin-left: calc(var(--space-2) + 1px);
+}
+
+.gu-link-line {
+  flex: none;
+  width: 10px;
+  height: 28px;
+  overflow: visible;
+}
+
+.gu-link-line path {
+  fill: none;
+  stroke: var(--chain);
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: gu-draw var(--dur-draw) var(--ease-out) backwards;
+  animation-delay: calc(var(--start) + var(--link, 0) * var(--stagger-hop));
+}
+
+/* the comet that rides the front of the stroke: invisible at rest, so reduced motion never shows it */
+.gu-link-line path.gu-comet {
+  stroke: var(--live);
+  stroke-width: 3px;
+  stroke-dasharray: .22 1.22;
+  stroke-dashoffset: -1;
+  opacity: 0;
+  animation: gu-comet var(--dur-pulse) var(--ease-out) backwards;
+  animation-delay: calc(var(--start) + var(--link, 0) * var(--stagger-hop) + var(--dur-draw) * .4);
+}
+
+.gu-link-body {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+  align-content: center;
+  min-width: 0;
+  padding: 2px 0;
+  animation: gu-fade var(--dur-base) var(--ease-standard) backwards;
+  animation-delay: calc(var(--start) + var(--link, 0) * var(--stagger-hop) + var(--dur-draw) * .5);
+}
+
+.gu-link-text {
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--muted);
+}
+
+.gu-effective-wrap {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--hair);
+}
+
+.gu-chain-meta {
+  margin: 0 0 var(--space-2);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--muted);
+}
+
+.gu-effective {
+  display: grid;
+  gap: 6px;
+}
+
+.gu-effective-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.gu-effective-label {
+  font-size: var(--fs-meta);
+  color: var(--muted);
+}
+
+.gu-effective-text {
+  font-weight: 700;
+}
+
+.gu-effective .range-note {
+  margin: 0;
+}
+
+/* ---- band chart ---- */
+.gu-bars {
+  /* the card's own width, not the window, decides the form (see the container query below): a narrow card in the chat thread puts the text under the bar */
+  container: gu-bars / inline-size;
+  display: grid;
+  /* label: 34% as always, but never under 8.5rem while that leaves the bar half the list, so a company name is not a word per line in a narrow card.
+     text: auto, not max-content, so it can never push the list wider than its card */
+  grid-template-columns: minmax(84px, max(34%, min(8.5rem, 50%))) minmax(48px, 1fr) auto;
+  column-gap: var(--space-3);
+  row-gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gu-bar {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+/* one set of columns for every bar, so the tracks line up whatever the label says */
+.gu-bar-hit {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  column-gap: var(--space-3);
+  width: 100%;
+  padding: 7px var(--space-2);
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+.gu-bar-hit.is-plain {
+  cursor: default;
+}
+
+.gu-bar-label {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.gu-bar-text {
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--muted);
+  text-align: right;
+}
+
+/* RV26: a narrow card (the chat thread at 1024 to 1240) has no room for label, bar and text on one line: the text takes its own row
+   under the bar, left aligned with it. A wide card keeps the one-line bars. */
+@container gu-bars (max-width: 29.9375rem) {
+  .gu-bar-hit {
+    row-gap: var(--space-1);
+  }
+
+  .gu-bar-text {
+    grid-column: 2 / -1;
+    grid-row: 2;
+    text-align: left;
+  }
+}
+
+.gu-range-count .gu-range-fill {
+  background: var(--node);
+  box-shadow: none;
+}
+
+/* ---- table ---- */
+.gu-table-wrap {
+  /* the panel the table sits in, not the window, decides its form (see the container query below): a narrow panel on a wide screen is stacked too */
+  container: gu-table / inline-size;
+  /* the padding gives a focus ring room inside the scroll box, which would otherwise clip it */
+  margin: -6px;
+  padding: 6px;
+  overflow-x: auto;
+}
+
+.gu-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-body);
+}
+
+.gu-th {
+  padding: 0 var(--space-2) var(--space-2);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap; /* a column's name is one or two words: it never breaks into a word per line */
+  color: var(--muted);
+  border-bottom: 1px solid var(--hair);
+}
+
+.gu-th-rank {
+  width: 1%;
+}
+
+.gu-th-label {
+  display: inline-block;
+  padding: 4px 0;
+}
+
+.gu-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+  margin: -4px -6px;
+  padding: 4px 6px;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+}
+
+.gu-sort:hover {
+  color: var(--text);
+}
+
+.gu-th[aria-sort] .gu-sort {
+  color: var(--text);
+}
+
+.gu-sort-arrow {
+  width: 10px;
+  height: 10px;
+  fill: currentColor;
+  transition: opacity var(--dur-fast) var(--ease-standard), transform var(--dur-move) var(--ease-settle);
+}
+
+.gu-sort-arrow[data-dir="none"] {
+  opacity: .35;
+}
+
+.gu-sort:hover .gu-sort-arrow[data-dir="none"] {
+  opacity: .7;
+}
+
+.gu-sort-arrow[data-dir="desc"] {
+  transform: rotate(180deg);
+}
+
+.gu-row {
+  position: relative;
+  isolation: isolate;
+  animation: gu-part var(--dur-build) var(--ease-out) backwards;
+  animation-delay: calc(var(--start) + var(--row, 0) * var(--stagger-step));
+}
+
+.is-resorted .gu-row {
+  animation-delay: calc(var(--row, 0) * var(--stagger-step));
+}
+
+.gu-td {
+  position: relative;
+  padding: 7px var(--space-2);
+  vertical-align: middle;
+  border-bottom: 1px solid var(--hair);
+}
+
+.gu-row:last-child .gu-td {
+  border-bottom: 0;
+}
+
+.gu-row-hit {
+  display: block;
+  width: 100%;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.gu-cell-node {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  justify-items: start;
+  gap: 2px var(--space-2);
+}
+
+.gu-cell-node > :nth-child(n + 3) {
+  grid-column: 2;
+}
+
+.gu-cell-band {
+  display: grid;
+  gap: 4px;
+}
+
+.gu-cell-band-text {
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+}
+
+.gu-rank {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  color: var(--on-live);
+  background: var(--live);
+  border-radius: var(--radius-round);
+}
+
+.gu-td-int {
+  font-weight: 600;
+  text-align: right;
+}
+
+.gu-row[data-supported="false"] .gu-cell-text,
+.gu-row[data-supported="false"] .gu-cell-name {
+  color: var(--muted);
+}
+
+.gu-empty {
+  margin: var(--space-3) 0 0;
+  color: var(--muted);
+}
+
+/* the pieces of a person's name cell: in a table they read as one run ("Jane D. of Hollow Oak Group Ltd"); stacked, the name and "of company" part */
+.gu-cell-first,
+.gu-cell-of {
+  overflow-wrap: normal;
+}
+
+.gu-cell-label {
+  display: none;
+}
+
+/*
+ * RV19, the stacked form. A table with a Who column, a stake and a count needs about 38rem; narrower than that, in its own panel (a container
+ * query, so a narrow panel on a wide screen counts as narrow; a window width would not know), each row becomes three lines:
+ *   1  rank, name
+ *   2  "of company", nationality
+ *   3  stake bar, companies
+ * Nothing breaks inside a word and no column is squeezed. The table roles are written in the markup, so the reading order and the names a
+ * screen reader gives are the same in both forms. (OWNER-963: the lean copy of this block, for Trace's question form, went with that form.)
+ */
+@keyframes gu-strip-more {
+  0%, 85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@container gu-table (max-width: 37.9375rem) {
+  .gu-table-wrap .gu-table,
+  .gu-table-wrap .gu-table tbody,
+  .gu-table-wrap .gu-table thead {
+    display: block;
+  }
+
+  /* only sort buttons stay drawn, as a row of small buttons above the rows; a table with none draws no head, and a screen reader still has it */
+  .gu-table-wrap .gu-table:not(.has-sort) thead,
+  .gu-table-wrap .gu-table .gu-th.is-plain {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* RV19b: the sort buttons are one compact strip, never two lines. Where the card is too narrow for all of them the strip scrolls sideways
+     and a fade at its end says there is more. Each button keeps its box inside the strip (the strip clips) and draws its focus ring inside. */
+  .gu-table-wrap .gu-table thead {
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--hair);
+  }
+
+  .gu-table-wrap .gu-table thead tr {
+    display: flex;
+    flex-wrap: nowrap;
+    margin: -4px -3px;
+    padding: 4px 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .gu-table-wrap .gu-table thead tr::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* the fade takes no room (its margin gives its width back) and shows only while the strip can still scroll right (a scroll timeline) */
+  .gu-table-wrap .gu-table thead tr::after {
+    content: "";
+    position: sticky;
+    right: 0;
+    flex: 0 0 20px;
+    margin: -4px 0 -4px -20px;
+    background: linear-gradient(to right, transparent, var(--p2) 70%);
+    pointer-events: none;
+    opacity: 0;
+    animation: gu-strip-more linear both;
+    animation-timeline: scroll(nearest inline);
+  }
+
+  .gu-table-wrap .gu-table thead .gu-sort {
+    margin: -4px 0;
+    padding: 4px 3px;
+  }
+
+  .gu-table-wrap .gu-table thead .gu-sort:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .gu-table-wrap .gu-table .gu-th {
+    display: block;
+    flex: none;
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .gu-table-wrap .gu-table .gu-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 3px var(--space-2);
+    padding: 8px 0;
+    border-bottom: 1px solid var(--hair);
+  }
+
+  .gu-table-wrap .gu-table .gu-row:last-child {
+    border-bottom: 0;
+  }
+
+  /* every cell after the name starts under the name (the rank and its gap are 32px); the one that wraps keeps that indent */
+  .gu-table-wrap .gu-table .gu-row .gu-td {
+    display: block;
+    flex: 1 0 calc(100% - 32px);
+    width: auto;
+    min-width: 0;
+    margin-left: 32px;
+    padding: 0;
+    text-align: left;
+    white-space: normal;
+    border: 0;
+  }
+
+  /* line 1: the rank, then the lead cell (the name) */
+  .gu-table-wrap .gu-table .gu-row .gu-td-rank {
+    flex: 0 0 24px;
+    margin-left: 0;
+    align-self: flex-start;
+  }
+
+  .gu-table-wrap .gu-table .gu-row .gu-td[data-lead] {
+    flex: 1 0 calc(100% - 34px);
+    margin-left: 0;
+  }
+
+  /* the name cell: name on line 1, then "of company" and the nationality (or the number) on line 2; the dot hangs in the margin */
+  .gu-table-wrap .gu-table .gu-cell-node {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 1px var(--space-2);
+    padding-left: calc(12px + var(--space-2));
+  }
+
+  .gu-table-wrap .gu-table .gu-cell-node > .gu-dot {
+    position: absolute;
+    left: 0;
+    top: .35em;
+  }
+
+  .gu-table-wrap .gu-table .gu-cell-name {
+    display: contents;
+  }
+
+  .gu-table-wrap .gu-table .gu-cell-first {
+    flex: 1 0 100%;
+    font-weight: 500;
+  }
+
+  .gu-table-wrap .gu-table .gu-cell-of,
+  .gu-table-wrap .gu-table .gu-cell-sub {
+    display: inline;
+    flex: 0 1 auto;
+    font-size: var(--fs-meta);
+    line-height: var(--lh-meta);
+  }
+
+  .gu-table-wrap .gu-table .gu-cell-of {
+    font-weight: 400;
+    color: var(--text);
+  }
+
+  .gu-table-wrap .gu-table .gu-cell-sub {
+    color: var(--muted);
+  }
+
+  /* the cells after the name carry their column's name; the stake is a bar and its words, so its bar leads */
+  .gu-table-wrap .gu-table .gu-cell-label {
+    display: inline;
+    margin-right: 6px;
+    font-size: var(--fs-meta);
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  .gu-table-facts .gu-table-wrap .gu-table .gu-cell-label {
+    display: none;
+  }
+
+  .gu-table-wrap .gu-table .gu-cell-band {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .gu-table-wrap .gu-table .gu-cell-band .gu-range-sm {
+    display: block;
+    flex: 0 0 56px;
+    order: -1;
+    min-width: 56px;
+    height: 6px;
+  }
+
+  .gu-table-wrap .gu-table .gu-cell-band-text {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  /* line 3 of a ranked row: the stake (bar and words) takes the room, the count sits at the end of the line; with no room it drops under the stake */
+  .gu-table-ranked .gu-table-wrap .gu-table .gu-row .gu-td-band {
+    flex: 1 1 auto;
+  }
+
+  .gu-table-ranked .gu-table-wrap .gu-table .gu-row .gu-td-band ~ .gu-td {
+    flex: 0 0 auto;
+    margin-left: auto;
+    white-space: nowrap;
+  }
+
+  .gu-table-wrap .gu-table .gu-row .gu-td-int {
+    font-weight: 600;
+  }
+}
+
+/* ---- mini graph ---- */
+.gu-mini-wrap {
+  position: relative;
+}
+
+.gu-mini {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.gu-medge path {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: var(--link-width);
+  stroke-linecap: round;
+}
+
+.gu-medge {
+  animation: gu-fade var(--dur-base) var(--ease-standard) backwards;
+  animation-delay: calc(var(--start) + 6 * var(--stagger-step));
+  transition: opacity var(--dur-fast) var(--ease-standard);
+}
+
+.gu-medge.is-officer path {
+  stroke-dasharray: 5 4;
+}
+
+.gu-medge.is-on path {
+  stroke: var(--chain);
+  stroke-width: 1.8px;
+}
+
+.gu-medge.is-dim,
+.gu-mnode.is-dim {
+  opacity: .25;
+}
+
+.gu-arrow {
+  fill: var(--edge);
+}
+
+.gu-mnode {
+  cursor: pointer;
+  outline: none;
+  animation: gu-settle var(--dur-settle) var(--ease-settle) backwards;
+  animation-delay: calc(var(--start) + var(--order, 0) * var(--stagger-step));
+  transition: opacity var(--dur-fast) var(--ease-standard);
+}
+
+/* the node's marks are the legend glyph's circles (graph/KindGlyph.tsx), in the kind colour the node sets as --gc-kind; they scale as one on hover */
+.gu-mnode-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--dur-fast) var(--ease-settle);
+}
+
+/* a transparent target round the marks, so an empty ring is as easy to hit as a disc */
+.gu-mnode-hit {
+  fill: none;
+  pointer-events: all;
+}
+
+.gu-mnode-halo {
+  fill: var(--glow);
+  opacity: var(--glow-alpha-target);
+}
+
+.gu-mnode:hover .gu-mnode-dot {
+  transform: scale(1.25);
+}
+
+/* the focus ring is its own circle, so it reads on a disc, a ring and a ring with a dot alike */
+.gu-mnode-ring {
+  fill: none;
+  stroke: var(--focus);
+  stroke-width: var(--focus-width);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gu-mnode:focus-visible {
+  outline: none; /* the ring circle below is the indicator: the page's box outline would draw a rectangle round the label */
+}
+
+.gu-mnode:focus-visible .gu-mnode-ring {
+  stroke: var(--focus);
+  stroke-width: var(--focus-width);
+  opacity: 1;
+}
+
+.gu-mnode-label {
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: 500;
+  fill: var(--muted);
+  pointer-events: none;
+  paint-order: stroke;
+  stroke: var(--p2);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.gu-mnode.is-focus .gu-mnode-label {
+  fill: var(--text);
+  font-weight: 500;
+}
+
+/* ---- Cypher ---- */
+.gu-relate {
+  margin: 0 0 var(--space-3);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.gu-queries {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.gu-query-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: 6px;
+}
+
+.gu-query-name {
+  font-weight: 600;
+}
+
+.gu-query-count {
+  font-size: var(--fs-meta);
+  color: var(--muted);
+}
+
+.gu-code {
+  margin: 0;
+  padding: var(--space-3);
+  color: var(--text);
+  /* The Cypher is always shown and never scrolls inside its box (owner E8, ruling G6): it wraps, and the block grows. Indentation stays. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow: visible;
+  background: var(--well);
+  border-radius: var(--radius-control);
+  box-shadow: inset 0 1px 2px var(--sh-1);
+}
+
+.cy-keyword {
+  font-weight: 600;
+  color: var(--live-text);
+}
+
+.cy-param {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cy-string {
+  color: var(--muted);
+}
+
+.cy-comment {
+  color: var(--faint);
+}
+
+.gu-params {
+  display: grid;
+  gap: 2px;
+  margin: var(--space-2) 0 0;
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--muted);
+}
+
+.gu-param {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.gu-param dt {
+  font-weight: 600;
+}
+
+.gu-param dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.gu-param-cut {
+  margin-left: var(--space-2);
+  color: var(--faint);
+}
+
+.gu-none,
+.gu-shaping {
+  margin: 0;
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--muted);
+}
+
+/* ---- answer ---- */
+.gu-answer-lead {
+  margin: 0;
+}
+
+.gu-card .range-note {
+  margin: var(--space-2) 0 0;
+}
+
+.gu-claims {
+  display: grid;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gu-claim {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 4px var(--space-3);
+  padding: var(--space-3) var(--space-2);
+  border-top: 1px solid var(--hair);
+  border-radius: var(--radius-control);
+}
+
+.gu-claim > * {
+  position: relative;
+}
+
+.gu-claim > .gu-verdict,
+.gu-claim > .gu-claim-text,
+.gu-claim > .gu-claim-source {
+  grid-column: 1;
+}
+
+.gu-claim > .gu-proof {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  align-self: center;
+}
+
+.gu-claim-text {
+  margin: 0;
+  font-size: var(--fs-body);
+}
+
+.gu-claim-text.is-unsupported {
+  padding-left: var(--space-2);
+  color: var(--muted);
+  border-left: 2px dashed var(--edge);
+}
+
+.gu-claim-source {
+  margin: 0;
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--faint);
+  overflow-wrap: anywhere;
+}
+
+/* The verdict chip carries its meaning in shape as well as colour: a filled dot, a dashed ring, a square. */
+.gu-verdict {
+  justify-self: start;
+  font-weight: 600;
+}
+
+.gu-verdict::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  box-sizing: border-box;
+  background: var(--text);
+  border-radius: var(--radius-round);
+}
+
+.gu-verdict.is-supported {
+  color: var(--text);
+  background: var(--live-soft);
+}
+
+.gu-verdict.is-unsupported,
+.gu-chip.is-unsupported {
+  color: var(--muted);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+.gu-verdict.is-unsupported::before {
+  background: transparent;
+  border: 1.5px dashed var(--muted);
+}
+
+.gu-verdict.is-invalid {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.gu-verdict.is-invalid::before {
+  background: var(--danger);
+  border-radius: 1px;
+}
+
+/* ---- notices: a refusal is a plain answer, an error is the only alarm ---- */
+.gu-notice {
+  position: relative;
+  padding: var(--space-3) var(--space-4);
+  color: var(--text);
+  background: var(--p2);
+  border-radius: var(--radius-card);
+  box-shadow: var(--elev-1);
+}
+
+.gu-notice.is-refused {
+  background: var(--refusal-surface);
+}
+
+.gu-notice.is-error {
+  background: var(--danger-soft);
+  box-shadow: inset 3px 0 0 var(--danger), var(--elev-1);
+}
+
+.gu-notice-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.gu-notice-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  color: var(--ground);
+  background: var(--muted);
+  border-radius: var(--radius-round);
+}
+
+.gu-notice.is-error .gu-notice-mark {
+  background: var(--danger);
+}
+
+.gu-notice-text {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.gu-notice .refusal-line + .gu-notice-text {
+  color: var(--muted);
+}
+
+@media (forced-colors: active) {
+  .gu-card,
+  .gu-notice,
+  .gu-btn,
+  .gu-icon-btn {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+
+  .gu-range-solid,
+  .gu-range-count .gu-range-fill {
+    background: Highlight;
+  }
+
+  .gu-range-fill {
+    background: Canvas;
+    box-shadow: none;
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+
+  /* the sort strip's fade is a colour wash: the system colours draw the strip plainly */
+  .gu-table-wrap .gu-table thead tr::after {
+    display: none;
+  }
+
+  /* the dots and the verdict shapes carry meaning (disc, ring, ring with a dot; dot, dashed ring, square): keep them drawn */
+  .gu-dot {
+    forced-color-adjust: none;
+  }
+
+  .gu-dot .gc-glyph-disc,
+  .gu-dot .gc-glyph-dot {
+    fill: CanvasText;
+  }
+
+  .gu-dot .gc-glyph-ring {
+    stroke: CanvasText;
+  }
+
+  .gu-verdict {
+    forced-color-adjust: none;
+    border: 1px solid CanvasText;
+    color: CanvasText;
+  }
+
+  .gu-verdict::before {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+    background-color: CanvasText;
+  }
+
+  .gu-verdict.is-unsupported::before {
+    background-color: transparent;
+  }
+}
+
+/* ---- the composed view (B5b, drawn again in OWNER-1041): flat blocks on the page ground, tokens only ----
+   .gu-cv is its own container, so the narrow forms follow the width of the panel, not the window. Four sizes (13 meta, 15 body, 15 at 600, 28 for
+   numbers) and two weights (400, 600). Space is grouped on the 4 px grid: 8 inside a section, 24 between sections. Logical properties only, so a
+   right-to-left card mirrors. */
+.gu-cv {
+  container: gu-cv / inline-size;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--text);
+}
+
+.gu-cv-lead,
+.gu-cv-more,
+.gu-cv-scope,
+.gu-cv-note,
+.gu-cv-footer,
+.gu-cv-caveat,
+.gu-cv-heading,
+.gu-cv-group-title,
+.gu-cv-label,
+.gu-cv-number,
+.gu-cv-next-title,
+.gu-cv-flag-title,
+.gu-cv-flag-reason {
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.gu-cv-more {
+  color: var(--muted);
+}
+
+.gu-cv-scope,
+.gu-cv-note,
+.gu-cv-footer,
+.gu-cv-caveat,
+.gu-cv-label,
+.gu-cv-flag-reason,
+.gu-cv-next-title {
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+}
+
+.gu-cv-footer,
+.gu-cv-caveat {
+  color: var(--faint);
+}
+
+/* a section is a station: a quiet title with a faint number in front, set apart by space only (no rule, no box) */
+.gu-cv-group-title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  line-height: var(--lh-meta);
+}
+
+.gu-cv-station {
+  flex: none;
+  color: var(--faint);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.gu-cv-block,
+.gu-cv-group,
+.gu-cv-sec {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.gu-cv-block > .gu-cv-group + .gu-cv-group {
+  margin-block-start: var(--space-4);
+}
+
+/* tiles: a number over its words, on a quiet surface with a 1 px edge. A run of two or more sits in one grid. */
+.gu-cv-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+  gap: var(--space-2);
+}
+
+.gu-cv-stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--p2);
+  box-shadow: inset 0 0 0 1px var(--hair);
+}
+
+.gu-cv > .gu-cv-stat {
+  align-self: flex-start;
+  min-inline-size: 6.5rem;
+}
+
+.gu-cv-number {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lh-h2);
+}
+
+/* the rows of a list */
+.gu-cv-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gu-cv-item {
+  display: block;
+  min-width: 0;
+}
+
+.gu-cv-hit {
+  display: grid;
+  grid-template-columns: 2ch minmax(0, 1fr) minmax(0, 8ch) minmax(0, 6rem) auto;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.gu-cv-hit:hover {
+  background: var(--p3);
+}
+
+.gu-cv-hit:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+
+.gu-cv-rank,
+.gu-cv-kind {
+  color: var(--faint);
+  font-size: var(--fs-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+.gu-cv-name {
+  overflow-wrap: break-word;
+  unicode-bidi: isolate;
+}
+
+.gu-cv-bar {
+  display: block;
+  direction: ltr;
+  height: 6px;
+  border-radius: var(--radius-xs);
+  background: var(--p3);
+}
+
+.gu-cv-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-xs);
+  background: var(--live-strong);
+}
+
+.gu-cv-figure {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+  unicode-bidi: isolate;
+}
+
+/* a row with no bar has no bar columns: rank, name and kind only, and its words on their own line under the name, the whole width (OWNER-1036 C) */
+.gu-cv-hit.is-plain {
+  grid-template-columns: 2ch minmax(0, 1fr) minmax(0, 8ch);
+}
+
+.gu-cv-figure.is-text {
+  grid-column: 2 / -1;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  text-align: start;
+}
+
+.gu-cv-figure:empty {
+  display: none;
+}
+
+/* facts: a label, then its value. One side: two columns, and a long value takes the whole row under its label. Two sides: the label on its own
+   line over two equal columns, the two names above as the heads. */
+.gu-cv-facts {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--p2);
+  box-shadow: inset 0 0 0 1px var(--hair);
+}
+
+.gu-cv-fact-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+}
+
+.gu-cv-fact {
+  display: grid;
+  grid-template-columns: minmax(9ch, 38%) minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  min-width: 0;
+}
+
+.gu-cv-fact.is-long {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.gu-cv-fact-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  overflow-wrap: break-word;
+}
+
+.gu-cv-fact-value {
+  margin: 0;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+  unicode-bidi: isolate;
+}
+
+.gu-cv-fact-value .gu-row-hit,
+.gu-cv-table .gu-row-hit {
+  display: inline;
+  width: auto;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  overflow-wrap: break-word;
+}
+
+.gu-cv-facts.is-compare .gu-cv-fact {
+  grid-template-columns: repeat(2, minmax(8.75rem, 1fr));
+}
+
+.gu-cv-facts.is-compare .gu-cv-fact-label {
+  grid-column: 1 / -1;
+}
+
+.gu-cv-sides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(8.75rem, 1fr));
+  gap: var(--space-3);
+}
+
+.gu-cv-side {
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-align: start;
+  overflow-wrap: break-word;
+  unicode-bidi: isolate;
+  cursor: pointer;
+}
+
+.gu-cv-side:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+
+/* the side's name travels with each value: read aloud always, shown when the sides stack */
+.gu-cv-fact-side {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* flags: one group per flag. The state is said in words and in the edge pattern, never in a colour. */
+.gu-cv-flags {
+  gap: var(--space-4);
+}
+
+.gu-cv-flag {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  padding-inline-start: var(--space-3);
+  border-inline-start: 2px solid var(--edge);
+}
+
+.gu-cv-flag.is-weak {
+  border-inline-start-style: dashed;
+}
+
+.gu-cv-flag-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.gu-cv-flag-title {
+  font-family: var(--font-ui);
+  font-size: var(--fs-body-strong);
+  font-weight: 600;
+  line-height: var(--lh-body);
+}
+
+.gu-cv-tag {
+  padding: 0 var(--space-2);
+  border: 1px dashed var(--edge);
+  border-radius: var(--radius-xs);
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  white-space: nowrap;
+}
+
+/* next questions: the card's one call to act, neutral so the violet stays on data */
+.gu-cv-next-title {
+  font-weight: 600;
+}
+
+.gu-cv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gu-cv-chips > li {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.gu-cv-chips.is-plain {
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.gu-cv-chip-plain {
+  color: var(--muted);
+  overflow-wrap: break-word;
+}
+
+.gu-cv-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 36px;
+  padding: var(--space-1) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--p2);
+  box-shadow: inset 0 0 0 1px var(--hair);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  text-align: start;
+  cursor: pointer;
+}
+
+.gu-cv-chip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--p3);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease-standard);
+}
+
+.gu-cv-chip:hover::before {
+  opacity: 1;
+}
+
+.gu-cv-chip:active {
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+.gu-cv-chip:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+
+.gu-cv-chip-text {
+  position: relative;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  unicode-bidi: isolate;
+}
+
+/* a composed table */
+.gu-cv-scroll {
+  overflow-x: auto;
+}
+
+.gu-cv-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.gu-cv-table th,
+.gu-cv-table td {
+  padding: var(--space-2);
+  text-align: start;
+  overflow-wrap: break-word;
+}
+
+.gu-cv-table th {
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+}
+
+/* the flow: lead to the first part 16, between parts 16, between sections 24, the footer set apart (after every base rule, so these margins win) */
+.gu-cv > * + * {
+  margin-block-start: var(--space-4);
+}
+
+.gu-cv > .gu-cv-lead + .gu-cv-more {
+  margin-block-start: var(--space-1);
+}
+
+.gu-cv > .gu-cv-sec {
+  margin-block-start: var(--space-6);
+}
+
+.gu-cv > .gu-cv-lead + .gu-cv-sec,
+.gu-cv > .gu-cv-more + .gu-cv-sec {
+  margin-block-start: var(--space-4);
+}
+
+.gu-cv > .gu-cv-tiles + .gu-cv-scope {
+  margin-block-start: var(--space-2);
+}
+
+.gu-cv > .gu-cv-footer {
+  margin-block-start: var(--space-6);
+}
+
+/* a bar chart of groups (OWNER-1041 pass 2, design 7.6): a quiet caption, then one row per bar of label, bar and figure, from one grid so every bar
+   starts and ends together and every figure ends on one line. The scale starts at zero (the width is a share of the longest bar). One brand hue: the
+   fill is the live colour, and Others is the soft tint with a 1.5 px edge in the live colour, so it is told apart by pattern and word. Nothing moves. */
+.gu-cv-bars {
+  margin: 0;
+}
+
+.gu-cv-bars-cap {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  line-height: var(--lh-meta);
+}
+
+.gu-cv-bars-list {
+  display: grid;
+  grid-template-columns: minmax(7rem, 44%) minmax(4rem, 1fr) minmax(3ch, max-content);
+  column-gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gu-cv-bars-row {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.gu-cv-bars-hit {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.gu-cv-bars-hit.is-plain {
+  cursor: default;
+}
+
+.gu-cv-bars-hit:hover {
+  background: var(--p2);
+}
+
+.gu-cv-bars-hit.is-plain:hover {
+  background: transparent;
+}
+
+.gu-cv-bars-hit:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+
+.gu-cv-bars-label {
+  min-width: 0;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  unicode-bidi: isolate;
+}
+
+/* the track has no background (as the Insights bars); the fill is the shared .gu-cv-fill, at least 3 px long, rounded at its end only */
+.gu-cv-bars-track {
+  display: block;
+  direction: ltr;
+  height: 20px;
+  min-width: 0;
+}
+
+.gu-cv-bars.is-few .gu-cv-bars-track {
+  height: 26px;
+}
+
+.gu-cv-bars .gu-cv-fill {
+  min-inline-size: 3px;
+  border-radius: 0;
+  border-start-end-radius: 3px;
+  border-end-end-radius: 3px;
+}
+
+.gu-cv-bars .gu-cv-fill.is-others {
+  background: var(--live-soft);
+  box-shadow: inset 0 0 0 1.5px var(--live-strong);
+}
+
+.gu-cv-bars-fig {
+  color: var(--text);
+  font-size: var(--fs-meta);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: var(--lh-meta);
+  text-align: end;
+  overflow-wrap: break-word;
+  unicode-bidi: isolate;
+}
+
+/* narrow: the card is 600 px or less wide. The row keeps its name and figure on one line and the stake bar under the name; the kind of a bar row goes. */
+@container gu-cv (max-width: 37.5rem) {
+  .gu-cv-hit {
+    grid-template-columns: 2ch minmax(0, 1fr) auto;
+  }
+
+  .gu-cv-hit.is-plain {
+    grid-template-columns: 2ch minmax(0, 1fr) auto;
+  }
+
+  .gu-cv-hit:not(.is-plain) .gu-cv-kind {
+    display: none;
+  }
+
+  .gu-cv-hit:not(.is-plain) .gu-cv-rank {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .gu-cv-hit:not(.is-plain) .gu-cv-name {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .gu-cv-hit:not(.is-plain) .gu-cv-figure {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .gu-cv-bar {
+    grid-column: 2 / -1;
+    grid-row: 2;
+  }
+}
+
+/* narrower than a phone panel: each side stacks under its own name */
+@container gu-cv (max-width: 21rem) {
+  .gu-cv-sides {
+    display: none;
+  }
+
+  .gu-cv-facts.is-compare .gu-cv-fact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gu-cv-fact-side {
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    color: var(--faint);
+    font-size: var(--fs-meta);
+    line-height: var(--lh-meta);
+    white-space: normal;
+  }
+}
+
+/* a card 20 rem wide or less: the label takes its own line across the row, with the bar and the figure under it */
+@container gu-cv (max-width: 20rem) {
+  .gu-cv-bars-list {
+    grid-template-columns: minmax(0, 1fr) minmax(3ch, max-content);
+  }
+
+  .gu-cv-bars-hit {
+    row-gap: var(--space-1);
+  }
+
+  .gu-cv-bars-label {
+    grid-column: 1 / -1;
+  }
+}
+
+/* a table of more than 2 columns becomes label and value rows (each cell carries its column's name in data-label) */
+@container gu-cv (max-width: 30rem) {
+  .gu-cv-table.is-wide thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .gu-cv-table.is-wide,
+  .gu-cv-table.is-wide tbody,
+  .gu-cv-table.is-wide tr,
+  .gu-cv-table.is-wide td {
+    display: block;
+  }
+
+  .gu-cv-table.is-wide tr + tr {
+    margin-block-start: var(--space-3);
+  }
+
+  .gu-cv-table.is-wide td {
+    padding: var(--space-1) var(--space-2);
+  }
+
+  .gu-cv-table.is-wide td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--muted);
+    font-size: var(--fs-meta);
+    line-height: var(--lh-meta);
+  }
+}
+
+/* forced colours drop box shadows: keep the edge the inset ring gives */
+@media (forced-colors: active) {
+  .gu-cv-stat,
+  .gu-cv-facts,
+  .gu-cv-chip {
+    border: 1px solid CanvasText;
+  }
+
+  .gu-cv-tag {
+    border-color: CanvasText;
+  }
+
+  .gu-cv-bars .gu-cv-fill {
+    background: Highlight;
+  }
+
+  .gu-cv-bars .gu-cv-fill.is-others {
+    background: Canvas;
+    border: 1.5px solid CanvasText;
+  }
+}

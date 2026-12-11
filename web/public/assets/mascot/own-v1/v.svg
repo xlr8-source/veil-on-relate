@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="vm" viewBox="0 -6 160 160" role="img" aria-labelledby="vm-title">
+<title id="vm-title">V</title>
+<!-- The V, chat mascot. Own art, hand-built for this project. One rig, seven states plus the foot tap variant.
+     Inline use: set data-state (and data-variant="foot_tap") on the svg element. File use: v.svg#state picks the state with :target.
+     Colours read the theme's vm tokens, timings read the theme's motion tokens. See ART.md. -->
+<style>
+/* 1. Tokens. The only place with fallback values. A page theme overrides them by setting the outer names. */
+.vm{
+  --vmd-body:#9247cc;--vmd-ink:#16141b;--vmd-pupil:#16141b;--vmd-hand:#ffffff;
+  --vmc-body:var(--vm-body,var(--vmd-body));--vmc-edge:var(--vm-edge,var(--vmd-body));--vmc-edge-w:var(--vm-edge-w,0px);
+  --vmc-round:var(--vm-round,7px);--vmc-ink:var(--vm-ink,var(--vmd-ink));--vmc-white:var(--vm-white,#ffffff);
+  --vmc-pupil:var(--vm-pupil,var(--vmd-pupil));--vmc-hand:var(--vm-hand,var(--vmd-hand));--vmc-limb-w:var(--vm-limb-w,4.4px);
+  --vmt-fast:var(--dur-fast,150ms);--vmt-base:var(--dur-base,200ms);--vmt-move:var(--dur-move,240ms);--vmt-slow:var(--dur-slow,400ms);
+  --vmt-calm:var(--cycle-calm,2400ms);--vmt-breathe:var(--cycle-breathe,6400ms);
+  --vme-standard:var(--ease-standard,cubic-bezier(.2,0,0,1));--vme-out:var(--ease-out,cubic-bezier(.16,1,.3,1));--vme-linear:var(--ease-linear,linear);
+  display:block;overflow:visible;
+}
+@media (prefers-color-scheme:dark){.vm{--vmd-body:#cf8ff5;--vmd-ink:#ecebf0;--vmd-pupil:#141219;--vmd-hand:#16151b}}
+
+/* 2. The rig. Every pose is a set of joint angles and switches on .vm-stage. Default is the awake, neutral pose. */
+.vm-stage{
+  --sl:22deg;--el:-12deg;--sr:-22deg;--er:12deg;--hl:10deg;--kl:-10deg;--hr:-10deg;--kr:10deg;--fr:0deg;
+  --a1:0;--a2:0;--l1:0;--l2:0;--limbs:1;--hands:1;--feet:1;--finger:0;
+  --eyes:1;--open:1;--px:0px;--py:0px;--lids:0;--smile:0;--brow:0;--bow:0deg;
+  --fx-pulse:0;--fx-scratch:0;--fx-tap:0;--fx-aim:0;--fx-wave:0;
+}
+.vm-edge{fill:var(--vmc-edge);stroke:var(--vmc-edge);stroke-width:calc(2*var(--vmc-round) + 2*var(--vmc-edge-w));stroke-linejoin:round}
+.vm-fill{fill:var(--vmc-body);stroke:var(--vmc-body);stroke-width:calc(2*var(--vmc-round));stroke-linejoin:round}
+.vm-seg,.vm-foot,.vm-finger,.vm-fx path{fill:none;stroke:var(--vmc-ink);stroke-width:var(--vmc-limb-w);stroke-linecap:round;stroke-linejoin:round}
+.vm-fx path{stroke-width:calc(var(--vmc-limb-w)*.62)}
+.vm-lid,.vm-smile,.vm-brow{fill:none;stroke:var(--vmc-pupil);stroke-width:calc(var(--vmc-limb-w)*.62);stroke-linecap:round}
+.vm-seg{stroke-dasharray:1 2;transition:stroke-dashoffset var(--vmt-move) var(--vme-standard)}
+.vm-a1{stroke-dashoffset:var(--a1)}.vm-a2{stroke-dashoffset:var(--a2)}.vm-l1{stroke-dashoffset:var(--l1)}.vm-l2{stroke-dashoffset:var(--l2)}
+.vm-legs,.vm-arms{opacity:var(--limbs)}
+.vm-foot{opacity:var(--feet)}
+.vm-hand{opacity:var(--hands)}
+.vm-hand circle{fill:var(--vmc-hand);stroke:var(--vmc-ink);stroke-width:calc(var(--vmc-limb-w)*.72)}
+.vm-finger{opacity:var(--finger)}
+.vm-eye{opacity:var(--eyes);transform:scaleY(var(--open))}
+.vm-white{fill:var(--vmc-white)}
+.vm-pupil{fill:var(--vmc-pupil);transform:translate(var(--px),var(--py))}
+.vm-lid{opacity:var(--lids)}.vm-smile{opacity:var(--smile)}.vm-brow{opacity:var(--brow)}
+.vm-fx-pulse{opacity:var(--fx-pulse)}.vm-fx-scratch{opacity:var(--fx-scratch)}.vm-fx-tap{opacity:var(--fx-tap)}
+.vm-fx-aim{opacity:var(--fx-aim)}.vm-fx-wave{opacity:var(--fx-wave)}
+.vm-sl{transform:rotate(var(--sl))}.vm-el{transform:rotate(var(--el))}.vm-sr{transform:rotate(var(--sr))}.vm-er{transform:rotate(var(--er))}
+.vm-hl{transform:rotate(var(--hl))}.vm-kl{transform:rotate(var(--kl))}.vm-hr{transform:rotate(var(--hr))}.vm-kr{transform:rotate(var(--kr))}
+.vm-fr{transform:rotate(var(--fr))}
+.vm-ax-l{transform:translate(calc(54.5px - var(--vmc-round)),63px)}.vm-ax-r{transform:translate(calc(105.5px + var(--vmc-round)),63px)}
+.vm-body{transform-origin:80px 119px}
+.vm-root{transform-origin:80px 122px;transform:rotate(var(--bow))}
+/* Moves between poses. One short move each, never a loop. */
+.vm-j,.vm-root{transition:transform var(--vmt-move) var(--vme-out)}
+.vm-eye{transition:transform var(--vmt-base) var(--vme-standard),opacity var(--vmt-fast) var(--vme-linear)}
+.vm-pupil{transition:transform var(--vmt-base) var(--vme-standard)}
+.vm-legs,.vm-arms,.vm-foot,.vm-hand,.vm-finger,.vm-lid,.vm-smile,.vm-brow,.vm-fx>g,.vm-fx-aim{transition:opacity var(--vmt-fast) var(--vme-linear)}
+
+/* 3. States. Each block is also the still frame of that state. */
+:is(.vm[data-state="asleep"] .vm-stage,#asleep:target~.vm-stage){--a1:1;--a2:1;--l1:1;--l2:1;--limbs:0;--hands:0;--feet:0;--eyes:0;--open:.06;--lids:1}
+:is(.vm[data-state="waking"] .vm-stage,#waking:target~.vm-stage){--open:.45;--py:1.4px;--sl:34deg;--el:-10deg;--sr:-34deg;--er:10deg;--a1:.2;--a2:1;--l2:.55;--hands:0;--feet:0}
+:is(.vm[data-state="listening"] .vm-stage,#listening:target~.vm-stage){--sr:-110deg;--er:-70deg;--px:1.8px;--fx-pulse:1}
+:is(.vm[data-state="thinking"] .vm-stage,#thinking:target~.vm-stage){--sl:115deg;--el:77deg;--sr:-35deg;--er:75deg;--px:-1.2px;--py:-2.2px;--fx-scratch:1}
+:is(.vm[data-state="thinking"][data-variant="foot_tap"] .vm-stage,#thinking-foot-tap:target~.vm-stage){--sl:35deg;--el:-75deg;--sr:-35deg;--er:75deg;--hr:-18deg;--kr:10deg;--fr:-24deg;--px:1.2px;--py:-2.2px;--fx-scratch:0;--fx-tap:1}
+/* Pointing at the graph. Rest pose: arm, finger and sparks 45 degrees below level, down and to the left. --vm-aim is an offset
+   from that: +45 is level left, -45 is straight down. It is clamped here too. The eyes follow the arm. */
+:is(.vm[data-state="highlighting"] .vm-stage,#highlighting:target~.vm-stage){--aim:clamp(-45deg,var(--vm-aim,0deg),45deg);--sl:calc(48.2deg + var(--aim));--el:-5deg;--sr:-35deg;--er:75deg;--px:calc(-2.3px*cos(45deg - var(--aim)));--py:calc(2.3px*sin(45deg - var(--aim)));--finger:1;--fx-aim:1}
+:is(.vm[data-state="done"] .vm-stage,#done:target~.vm-stage){--sl:118deg;--el:32deg;--sr:-118deg;--er:-32deg;--eyes:0;--smile:1;--fx-wave:1}
+/* Could not answer: sorry, not cross. Open hands held low, eyes down, soft brows, a small bow. No red, no mark above the head. */
+:is(.vm[data-state="error"] .vm-stage,#error:target~.vm-stage){--sl:48deg;--el:52deg;--sr:-48deg;--er:-52deg;--py:2.2px;--open:.84;--brow:1;--bow:-4deg}
+/* Point down and to the right instead: the whole figure mirrors. */
+.vm[data-state="highlighting"][data-point="right"] .vm-stage{transform:scaleX(-1);transform-origin:80px 0}
+
+/* 4. Motion. Loops take a full cycle token (2400 ms or 6400 ms): one short move, then rest. */
+:is(.vm[data-state="asleep"] .vm-stage,#asleep:target~.vm-stage) .vm-body{animation:vm-breathe var(--vmt-breathe) var(--vme-standard) infinite}
+:is(.vm[data-state="waking"] .vm-stage,#waking:target~.vm-stage) .vm-seg{animation:vm-draw var(--vmt-move) var(--vme-out) both}
+:is(.vm[data-state="waking"] .vm-stage,#waking:target~.vm-stage) :is(.vm-a2,.vm-l2){animation-delay:var(--vmt-fast)}
+:is(.vm[data-state="waking"] .vm-stage,#waking:target~.vm-stage) :is(.vm-hand,.vm-foot){animation:vm-pop var(--vmt-fast) var(--vme-linear) var(--vmt-move) both}
+:is(.vm[data-state="waking"] .vm-stage,#waking:target~.vm-stage) .vm-eye{animation:vm-open var(--vmt-base) var(--vme-standard) var(--vmt-fast) both}
+:is(.vm[data-state="listening"] .vm-stage,#listening:target~.vm-stage) .vm-fx-pulse path{animation:vm-pulse var(--vmt-calm) var(--vme-standard) infinite}
+:is(.vm[data-state="listening"] .vm-stage,#listening:target~.vm-stage) .vm-fx-pulse path+path{animation-delay:var(--vmt-fast)}
+:is(.vm[data-state="thinking"]:not([data-variant="foot_tap"]) .vm-stage,#thinking:target~.vm-stage) .vm-el{animation:vm-scratch var(--vmt-calm) var(--vme-standard) infinite}
+:is(.vm[data-state="thinking"][data-variant="foot_tap"] .vm-stage,#thinking-foot-tap:target~.vm-stage) .vm-fr{animation:vm-tap var(--vmt-calm) var(--vme-standard) infinite}
+:is(.vm[data-state="highlighting"] .vm-stage,#highlighting:target~.vm-stage) .vm-fx-aim{animation:vm-spark var(--vmt-fast) var(--vme-linear) var(--vmt-move) both}
+:is(.vm[data-state="done"] .vm-stage,#done:target~.vm-stage) :is(.vm-el,.vm-er){animation:vm-wave var(--vmt-slow) var(--vme-standard) var(--vmt-base) 2 alternate}
+@keyframes vm-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+@keyframes vm-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes vm-pop{from{opacity:0}to{opacity:1}}
+@keyframes vm-open{from{transform:scaleY(.06)}to{transform:scaleY(1)}}
+@keyframes vm-pulse{0%{opacity:0;transform:translateX(-3px)}10%,30%{opacity:1;transform:translateX(0)}45%,100%{opacity:0;transform:translateX(3px)}}
+@keyframes vm-scratch{0%,20%,40%,100%{transform:rotate(var(--el))}10%,30%{transform:rotate(calc(var(--el) - 13deg))}}
+@keyframes vm-tap{0%,20%,40%,100%{transform:rotate(var(--fr))}10%,30%{transform:rotate(0deg)}}
+@keyframes vm-spark{from{opacity:0}to{opacity:1}}
+@keyframes vm-wave{to{transform:rotate(0deg)}}
+
+/* 5. Still frames. The user's setting, or data-motion="off" set by the page, stops every loop and every move. */
+@media (prefers-reduced-motion:reduce){.vm *{animation:none!important;transition:none!important}}
+.vm[data-motion="off"] *{animation:none!important;transition:none!important}
+@media (forced-colors:active){
+  .vm{--vmc-body:CanvasText;--vmc-edge:CanvasText;--vmc-ink:CanvasText;--vmc-white:Canvas;--vmc-pupil:CanvasText;--vmc-hand:Canvas}
+  .vm-lid,.vm-smile,.vm-brow{stroke:Canvas}
+}
+</style>
+<g id="asleep" class="vm-mark"/><g id="waking" class="vm-mark"/><g id="listening" class="vm-mark"/><g id="thinking" class="vm-mark"/><g id="thinking-foot-tap" class="vm-mark"/><g id="highlighting" class="vm-mark"/><g id="done" class="vm-mark"/><g id="error" class="vm-mark"/>
+<g class="vm-stage">
+  <g class="vm-root">
+    <g class="vm-legs">
+      <g transform="translate(75.5 106)"><g class="vm-j vm-hl"><path class="vm-seg vm-l1" pathLength="1" d="M0 0Q-1.6 8.5 0 17"/><g transform="translate(0 17)"><g class="vm-j vm-kl"><path class="vm-seg vm-l2" pathLength="1" d="M0 0Q1.6 7.5 0 15"/><g transform="translate(0 15)"><g class="vm-j vm-fl"><path class="vm-foot" d="M0 0Q-4.5 -1.6 -9 .4"/></g></g></g></g></g></g>
+      <g transform="translate(84.5 106)"><g class="vm-j vm-hr"><path class="vm-seg vm-l1" pathLength="1" d="M0 0Q1.6 8.5 0 17"/><g transform="translate(0 17)"><g class="vm-j vm-kr"><path class="vm-seg vm-l2" pathLength="1" d="M0 0Q-1.6 7.5 0 15"/><g transform="translate(0 15)"><g class="vm-j vm-fr"><path class="vm-foot" d="M0 0Q4.5 -1.6 9 .4"/></g></g></g></g></g></g>
+    </g>
+    <g class="vm-body">
+      <path class="vm-edge" d="M39 32H61L80 71.5L99 32H121L80 119.5Z"/>
+      <path class="vm-fill" d="M39 32H61L80 71.5L99 32H121L80 119.5Z"/>
+    </g>
+    <g class="vm-face">
+      <g transform="translate(56 46.5)"><g class="vm-eye"><ellipse class="vm-white" rx="7.4" ry="8.4"/><circle class="vm-pupil" r="3.5"/></g><path class="vm-lid" d="M-6 -.5Q0 5 6 -.5"/><path class="vm-smile" d="M-6.5 2.6Q0 -6.5 6.5 2.6"/><path class="vm-brow" d="M-7.6 -9.4Q-1.5 -12.6 5.8 -14.8"/></g>
+      <g transform="translate(104 46.5)"><g class="vm-eye"><ellipse class="vm-white" rx="7.4" ry="8.4"/><circle class="vm-pupil" r="3.5"/></g><path class="vm-lid" d="M-6 -.5Q0 5 6 -.5"/><path class="vm-smile" d="M-6.5 2.6Q0 -6.5 6.5 2.6"/><path class="vm-brow" d="M7.6 -9.4Q1.5 -12.6 -5.8 -14.8"/></g>
+    </g>
+    <g class="vm-arms">
+      <g class="vm-ax-l"><g class="vm-j vm-sl"><path class="vm-seg vm-a1" pathLength="1" d="M0 0Q2.4 8 0 16"/><g transform="translate(0 16)"><g class="vm-j vm-el"><path class="vm-seg vm-a2" pathLength="1" d="M0 0Q-2 7.5 0 15"/><g transform="translate(0 15)" class="vm-hand"><g class="vm-fx-aim vm-fx"><path d="M-5.5 9.5L-8.5 13.5"/><path d="M5.5 9.5L8.5 13.5"/></g><path class="vm-finger" d="M0 3L0 11"/><circle r="4.2" cy="3.2"/></g></g></g></g></g>
+      <g class="vm-ax-r"><g class="vm-j vm-sr"><path class="vm-seg vm-a1" pathLength="1" d="M0 0Q-2.4 8 0 16"/><g transform="translate(0 16)"><g class="vm-j vm-er"><path class="vm-seg vm-a2" pathLength="1" d="M0 0Q2 7.5 0 15"/><g transform="translate(0 15)" class="vm-hand"><circle r="4.2" cy="3.2"/></g></g></g></g></g>
+    </g>
+    <g class="vm-fx">
+      <g class="vm-fx-pulse"><path d="M131 30q5.5 9 0 18"/><path d="M138 25q9 14 0 28"/></g>
+      <g class="vm-fx-scratch"><path d="M32.5 31.5l-4.5-3"/><path d="M38 25.5l-2-5"/><path d="M30.5 38.5h-5.5"/></g>
+      <g class="vm-fx-wave"><path d="M131 22.5q4.5 .5 7 4.5"/><path d="M142.5 33q2.5 4 1.5 8.5"/><path d="M29 22.5q-4.5 .5 -7 4.5"/><path d="M17.5 33q-2.5 4 -1.5 8.5"/></g>
+      <g class="vm-fx-tap"><path d="M105 131.5l4.5-2.5"/><path d="M106 138h5.5"/></g>
+    </g>
+  </g>
+</g>
+</svg>

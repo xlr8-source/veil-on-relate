@@ -1,0 +1,407 @@
+{
+ "format": "ubograph-templates-golden/1",
+ "world": "web/src/fixtures/graph.json",
+ "note": "rows: owners and outside = the owners named; path = the nodes in order from a to b; loops and group = the other companies; all others sorted. nodes and edges = exactly what the page lights (sorted); empty when nothing matches.",
+ "cases": [
+  {
+   "id": "owners-brindle-8",
+   "template": "owners",
+   "args": {
+    "company": "c:ZZ000501",
+    "n": 8
+   },
+   "rows": [
+    "e:E501",
+    "p:P501",
+    "p:P502"
+   ],
+   "nodes": [
+    "c:ZZ000501",
+    "c:ZZ000502",
+    "e:E501",
+    "p:P501",
+    "p:P502"
+   ],
+   "edges": [
+    "r:501",
+    "r:502",
+    "r:503",
+    "r:504"
+   ]
+  },
+  {
+   "id": "owners-brindle-1",
+   "template": "owners",
+   "args": {
+    "company": "c:ZZ000501",
+    "n": 1
+   },
+   "rows": [
+    "c:ZZ000502",
+    "p:P502"
+   ],
+   "nodes": [
+    "c:ZZ000501",
+    "c:ZZ000502",
+    "p:P502"
+   ],
+   "edges": [
+    "r:503",
+    "r:504"
+   ]
+  },
+  {
+   "id": "owners-hollow-8",
+   "template": "owners",
+   "args": {
+    "company": "c:ZZ000502",
+    "n": 8
+   },
+   "rows": [
+    "e:E501",
+    "p:P501"
+   ],
+   "nodes": [
+    "c:ZZ000502",
+    "e:E501",
+    "p:P501"
+   ],
+   "edges": [
+    "r:501",
+    "r:502"
+   ]
+  },
+  {
+   "id": "owners-fennel-8",
+   "template": "owners",
+   "args": {
+    "company": "c:ZZ000503",
+    "n": 8
+   },
+   "rows": [
+    "e:E501",
+    "p:P501"
+   ],
+   "nodes": [
+    "c:ZZ000502",
+    "c:ZZ000503",
+    "e:E501",
+    "p:P501"
+   ],
+   "edges": [
+    "r:501",
+    "r:502",
+    "r:505"
+   ]
+  },
+  {
+   "id": "owners-amber-8-loop",
+   "template": "owners",
+   "args": {
+    "company": "c:ZZ000511",
+    "n": 8
+   },
+   "rows": [
+    "c:ZZ000512"
+   ],
+   "nodes": [
+    "c:ZZ000511",
+    "c:ZZ000512",
+    "c:ZZ000513"
+   ],
+   "edges": [
+    "r:512",
+    "r:513"
+   ]
+  },
+  {
+   "id": "owners-amber-1",
+   "template": "owners",
+   "args": {
+    "company": "c:ZZ000511",
+    "n": 1
+   },
+   "rows": [
+    "c:ZZ000513"
+   ],
+   "nodes": [
+    "c:ZZ000511",
+    "c:ZZ000513"
+   ],
+   "edges": [
+    "r:513"
+   ]
+  },
+  {
+   "id": "path-brindle-fennel",
+   "template": "path",
+   "args": {
+    "a": "c:ZZ000501",
+    "b": "c:ZZ000503"
+   },
+   "rows": [
+    "c:ZZ000501",
+    "c:ZZ000502",
+    "c:ZZ000503"
+   ],
+   "nodes": [
+    "c:ZZ000501",
+    "c:ZZ000502",
+    "c:ZZ000503"
+   ],
+   "edges": [
+    "r:503",
+    "r:505"
+   ]
+  },
+  {
+   "id": "path-fennel-brindle",
+   "template": "path",
+   "args": {
+    "a": "c:ZZ000503",
+    "b": "c:ZZ000501"
+   },
+   "rows": [
+    "c:ZZ000503",
+    "c:ZZ000502",
+    "c:ZZ000501"
+   ],
+   "nodes": [
+    "c:ZZ000501",
+    "c:ZZ000502",
+    "c:ZZ000503"
+   ],
+   "edges": [
+    "r:503",
+    "r:505"
+   ]
+  },
+  {
+   "id": "path-hollow-brindle",
+   "template": "path",
+   "args": {
+    "a": "c:ZZ000502",
+    "b": "c:ZZ000501"
+   },
+   "rows": [
+    "c:ZZ000502",
+    "c:ZZ000501"
+   ],
+   "nodes": [
+    "c:ZZ000501",
+    "c:ZZ000502"
+   ],
+   "edges": [
+    "r:503"
+   ]
+  },
+  {
+   "id": "path-amber-cobalt",
+   "template": "path",
+   "args": {
+    "a": "c:ZZ000511",
+    "b": "c:ZZ000513"
+   },
+   "rows": [
+    "c:ZZ000511",
+    "c:ZZ000513"
+   ],
+   "nodes": [
+    "c:ZZ000511",
+    "c:ZZ000513"
+   ],
+   "edges": [
+    "r:513"
+   ]
+  },
+  {
+   "id": "path-none",
+   "template": "path",
+   "args": {
+    "a": "c:ZZ000501",
+    "b": "c:ZZ000511"
+   },
+   "rows": [],
+   "nodes": [],
+   "edges": []
+  },
+  {
+   "id": "loops-amber",
+   "template": "loops",
+   "args": {
+    "company": "c:ZZ000511"
+   },
+   "rows": [
+    "c:ZZ000512",
+    "c:ZZ000513"
+   ],
+   "nodes": [
+    "c:ZZ000511",
+    "c:ZZ000512",
+    "c:ZZ000513"
+   ],
+   "edges": [
+    "r:511",
+    "r:512",
+    "r:513"
+   ]
+  },
+  {
+   "id": "loops-birch",
+   "template": "loops",
+   "args": {
+    "company": "c:ZZ000512"
+   },
+   "rows": [
+    "c:ZZ000511",
+    "c:ZZ000513"
+   ],
+   "nodes": [
+    "c:ZZ000511",
+    "c:ZZ000512",
+    "c:ZZ000513"
+   ],
+   "edges": [
+    "r:511",
+    "r:512",
+    "r:513"
+   ]
+  },
+  {
+   "id": "loops-none",
+   "template": "loops",
+   "args": {
+    "company": "c:ZZ000501"
+   },
+   "rows": [],
+   "nodes": [],
+   "edges": []
+  },
+  {
+   "id": "outside-brindle",
+   "template": "outside",
+   "args": {
+    "company": "c:ZZ000501"
+   },
+   "rows": [
+    "e:E501"
+   ],
+   "nodes": [
+    "c:ZZ000501",
+    "c:ZZ000502",
+    "e:E501"
+   ],
+   "edges": [
+    "r:502",
+    "r:503"
+   ]
+  },
+  {
+   "id": "outside-hollow",
+   "template": "outside",
+   "args": {
+    "company": "c:ZZ000502"
+   },
+   "rows": [
+    "e:E501"
+   ],
+   "nodes": [
+    "c:ZZ000502",
+    "e:E501"
+   ],
+   "edges": [
+    "r:502"
+   ]
+  },
+  {
+   "id": "outside-fennel",
+   "template": "outside",
+   "args": {
+    "company": "c:ZZ000503"
+   },
+   "rows": [
+    "e:E501"
+   ],
+   "nodes": [
+    "c:ZZ000502",
+    "c:ZZ000503",
+    "e:E501"
+   ],
+   "edges": [
+    "r:502",
+    "r:505"
+   ]
+  },
+  {
+   "id": "outside-none",
+   "template": "outside",
+   "args": {
+    "company": "c:ZZ000511"
+   },
+   "rows": [],
+   "nodes": [],
+   "edges": []
+  },
+  {
+   "id": "group-brindle",
+   "template": "group",
+   "args": {
+    "company": "c:ZZ000501"
+   },
+   "rows": [
+    "c:ZZ000502",
+    "c:ZZ000503"
+   ],
+   "nodes": [
+    "c:ZZ000501",
+    "c:ZZ000502",
+    "c:ZZ000503"
+   ],
+   "edges": [
+    "r:503",
+    "r:505"
+   ]
+  },
+  {
+   "id": "group-fennel",
+   "template": "group",
+   "args": {
+    "company": "c:ZZ000503"
+   },
+   "rows": [
+    "c:ZZ000501",
+    "c:ZZ000502"
+   ],
+   "nodes": [
+    "c:ZZ000501",
+    "c:ZZ000502",
+    "c:ZZ000503"
+   ],
+   "edges": [
+    "r:503",
+    "r:505"
+   ]
+  },
+  {
+   "id": "group-amber",
+   "template": "group",
+   "args": {
+    "company": "c:ZZ000511"
+   },
+   "rows": [
+    "c:ZZ000512",
+    "c:ZZ000513"
+   ],
+   "nodes": [
+    "c:ZZ000511",
+    "c:ZZ000512",
+    "c:ZZ000513"
+   ],
+   "edges": [
+    "r:511",
+    "r:512",
+    "r:513"
+   ]
+  }
+ ]
+}

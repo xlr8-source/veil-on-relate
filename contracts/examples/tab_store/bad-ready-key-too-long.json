@@ -1,0 +1,36 @@
+{
+  "target": "from_worker",
+  "why": "the store key is 65 characters, over the 64 limit of the OPFS name rule",
+  "schema_rejects": true,
+  "data": {
+    "v": 1,
+    "id": 1,
+    "op": "ready",
+    "store": {
+      "dataset": "demo",
+      "mode": "ro_built",
+      "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "relate": "1.0.1",
+      "counts": {
+        "nodes": {
+          "Company": 34,
+          "Entity": 5,
+          "Person": 6
+        },
+        "rels": {
+          "CONTROLS": 34,
+          "MAYBE_SAME": 1,
+          "OFFICER_OF": 6
+        }
+      },
+      "manifest_sha256": "823dbc0c88d29bcf9ce63e2aea504392fc07d157cfb76efc65f3840865213cb1"
+    },
+    "ms": {
+      "wasm": 48.5,
+      "fetch": 83,
+      "build": 3295,
+      "open": 678,
+      "total": 4100
+    }
+  }
+}

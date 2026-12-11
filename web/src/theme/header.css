@@ -1,0 +1,179 @@
+/* The brand banner and the footer credit of the shell. Reads the tokens only.
+   S1: the banner is full width, continuous, edge to edge, with square corners (every other box keeps its 8/10/12 radius). It grows
+   (min-height, never a fixed height) when its parts wrap between 481 and 900 px.
+   RV27: it stays at the top while the page scrolls, on every page and on the phone. Sticky, not fixed: it keeps its place in the flow, so
+   nothing jumps when it sticks and the hero still starts right under it. Solid panel background (no content shows through), the hairline
+   under it, and a z-index above the graph canvases and the hero but below the phone sheet and its scrim (29, 30). */
+.brand-bar {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  width: 100%;
+  min-height: 56px;
+  margin: 0;
+  padding: 0 var(--space-4);
+  background: var(--p1);
+  border-radius: 0;
+  /* a real border, so forced colours keep the edge when it drops shadows */
+  border-bottom: 1px solid var(--hair);
+  outline: 1px solid transparent;
+}
+
+/* RV27: anchors, focus moves and hash routes scroll the target clear of the sticky bar: the bar plus 8 px of air. The bar is one 56/57 px row
+   on every width except about 481 to 610 px, where the nav and the tools wrap to two rows (97 px measured); the phone bar is one row again. */
+:root { --header-room: 64px; }
+@media (min-width: 481px) and (max-width: 640px) { :root { --header-room: 105px; } }
+html { scroll-padding-top: var(--header-room); }
+
+/* S2: the VEIL split lockup is the brand link (the credit beside it is a separate piece). The full brand line is the link's accessible name. */
+.brand-home {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--muted);
+  text-decoration: none;
+  border-radius: var(--radius-control);
+}
+
+/* Both lockups sit in the page; the other theme's one is hidden, so a theme switch shows no image flash. */
+.lockup { display: block; height: 22px; width: auto; }
+.lockup-dark { display: none; }
+[data-theme="dark"] .lockup-light { display: none; }
+[data-theme="dark"] .lockup-dark { display: block; }
+
+.brand-divider {
+  width: 1px;
+  height: 20px;
+  margin: 0 var(--space-3);
+  background: var(--hair);
+}
+
+/* The menu holds the nav, the two switches and the GitHub link. Wide: it dissolves into the bar (the parts are the bar's own items, ordered by `order`),
+   and its button is hidden. Phone (480 px and under): a disclosure, see the media block below. */
+.brand-menu { display: contents; }
+.brand-menu-btn { display: none; }
+.brand-nav { order: 1; margin-right: auto; }
+.brand-tools { order: 2; }
+
+.brand-nav { display: flex; align-items: center; gap: 2px; }
+
+.brand-nav a {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 var(--space-3);
+  color: var(--muted);
+  font-size: var(--fs-body);
+  text-decoration: none;
+  border-radius: var(--radius-control);
+}
+
+.brand-nav a[aria-current="page"] {
+  color: var(--text);
+  background: var(--p3);
+  font-weight: 600;
+}
+
+/* The footer (#667), top to bottom: the source line, then "About the data · Download the database" with the Relate logo at the end of that row, then the
+   trademark line in small muted text. The source block (.page-footer) dissolves into this flex row so its lines and the credit share one grid. */
+.brand-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-2);
+  row-gap: var(--space-1);
+  padding: var(--space-4);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+}
+.brand-footer .page-footer { display: contents; }
+.brand-footer [data-footer="data-label"], .brand-footer [data-footer="corrections"], .credit-trademark { flex-basis: 100%; max-width: none; }
+.brand-footer p:has(> a[download])::before { content: "\00b7"; margin-inline-end: var(--space-2); }
+
+.credit {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  margin-inline-start: auto;
+  color: var(--muted);
+  text-decoration: underline;
+}
+
+.credit-trademark { margin: 0; color: var(--muted); }
+/* The official lockup (fill currentColor) as a mask of a box painted in the theme's text colour: light text on dark, dark text on light, no plate behind it, and the
+   file itself is not touched. Its size is --relate-w by --relate-h (set by RelateLogo.tsx); a spot that wants another size says so with a rule of higher specificity. Forced colours would repaint the background
+   as Canvas and the logo would vanish, so the box opts out and keeps currentColor (the system text colour there). */
+.relate-logo {
+  display: block;
+  width: var(--relate-w);
+  height: var(--relate-h);
+  aspect-ratio: 258.53 / 33.2;
+  color: var(--text);
+  background-color: currentColor;
+  -webkit-mask-image: var(--relate-src);
+  mask-image: var(--relate-src);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  forced-color-adjust: none;
+}
+
+/* Phone: ONE row (the lockup and a 44 px menu button), then the menu when it is open. The nav, the switches and the GitHub link live in the
+   menu. RV29: no demo band under the row; the footer line says the data is fictional. */
+@media (max-width: 480px) {
+   .brand-bar { flex-wrap: wrap; }
+  .brand-divider { display: none; }
+  .lockup { height: 18px; }
+  .brand-home { min-height: 44px; }
+  .brand-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    order: 1;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    margin-right: calc(-1 * var(--space-3));
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .brand-menu-btn:hover { background: var(--p3); }
+  .brand-menu-btn:active { transform: translateY(1px); }
+  .brand-menu-btn:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+  .brand-menu { display: none; }
+  .brand-menu[data-open="true"] {
+    order: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    flex-basis: calc(100% + 2 * var(--space-4));
+    margin-inline: calc(-1 * var(--space-4));
+    padding: var(--space-2) var(--space-4) var(--space-3);
+    border-top: 1px solid var(--hair);
+  }
+  .brand-nav { flex-direction: column; align-items: stretch; margin-right: 0; }
+  .brand-nav a { height: 44px; }
+  .credit { min-height: 44px; }
+}
+
+/* Forced colours: images are not recoloured, so the lockup follows the palette (Chromium reports its scheme), not only data-theme. */
+@media (forced-colors: active) and (prefers-color-scheme: dark) {
+  [data-theme] .lockup-light { display: none; }
+  [data-theme] .lockup-dark { display: block; }
+}
+
+@media (forced-colors: active) and (prefers-color-scheme: light) {
+  [data-theme] .lockup-dark { display: none; }
+  [data-theme] .lockup-light { display: block; }
+}

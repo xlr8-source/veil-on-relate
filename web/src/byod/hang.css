@@ -1,0 +1,44 @@
+/* A box that hangs from its button (OWNER-987, owner #987, for the "?" box; shared since OWNER-1001, owner #1001, with the Save case name box and the Saved cases menu). The wrapper (.hang)
+   is a positioned box exactly the button's size, so the box is anchored to its own button and not to the group it sits in. The box is 12 px under the button with its start edge on the
+   button's start edge (data-align="end": its end edge on the button's end edge, chosen in hang.ts where the start one would pass the edge of what clips it; --hang-shift nudges it back
+   inside on a phone). A small pointer, a square turned 45 degrees filled like the box, sits on the box's top edge at the middle of the button and joins the two. The box is drawn here, once:
+   the page's own tokens, so light and dark follow; each box adds only its size and its contents. Gaps are 4 px steps. */
+.hang { position: relative; display: inline-flex; }
+.hang-box {
+  position: absolute;
+  z-index: 6;
+  top: calc(100% + var(--space-3));
+  left: 0;
+  margin-left: var(--hang-shift, 0px);
+  box-sizing: border-box;
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-card);
+  background: var(--p1);
+  color: var(--text);
+  box-shadow: var(--elev-2);
+  /* where the box sits is a layout decision, never a move: under reduced motion theme/motion.css gives every property a 0.01 ms transition, and the margin that nudges the box back inside
+     (--hang-shift, set as the box opens) would then stay at its old value until the next frame, drawing the box one frame off screen on a phone */
+  transition: none;
+}
+.hang-box[data-align="end"] { left: auto; right: 0; margin-left: 0; margin-right: calc(-1 * var(--hang-shift, 0px)); }
+.hang-box[hidden] { display: none; }
+.hang-box:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: calc(-1 * var(--focus-width)); }
+/* centred on the box's top edge (12 px under the button): half of the turned square shows above it, 7 px of the box's own padding lies under the rest */
+.hang-tip {
+  position: absolute;
+  z-index: 7;
+  left: 50%;
+  top: calc(100% + var(--space-3));
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border: 1px solid var(--hair);
+  border-right-color: transparent;
+  border-bottom-color: transparent;
+  background: var(--p1);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.hang-tip[hidden] { display: none; }
+@media (forced-colors: active) { .hang-box { border-color: CanvasText; } .hang-tip { border-color: CanvasText; border-right-color: transparent; border-bottom-color: transparent; } }

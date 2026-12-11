@@ -1,0 +1,70 @@
+/* The same file button and disclosure live in the Explore toolbar and the Insights header. They are one group (OWNER-985): the file button with its disclosure, and beside it the
+   button to the other source, Back to the demo while a file is open or Back to the kept file while the demo is shown. Both are Save case buttons (.explore-save-btn). */
+.open-data-group { flex: none; display: inline-flex; align-items: center; gap: var(--space-2); }
+.open-data-control { position: relative; display: inline-flex; }
+.open-data-control [data-control="file-menu"] .explore-save-label, .open-data-group [data-control="back-to-file"] .explore-save-label { max-width: 9rem; overflow: hidden; text-overflow: ellipsis; }
+/* The second button costs the bar its room (measured: the Explore bar with every label needs 915 px of content width with it, 865 without), so it folds to its icon first, before Saved cases
+   (52 rem) and Upload (46 rem) do; its name stays for screen readers and as its tooltip. The Insights header does the same on a phone, where its row is the title and this group. */
+@container (max-width: 57.5rem) {
+  .explore-stage-head .open-data-group > .explore-save-btn { width: 32px; padding: 0; }
+  .explore-stage-head .open-data-group > .explore-save-btn .explore-save-label { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-width: 40rem) {
+  .ins-head-act .open-data-group > .explore-save-btn { width: 44px; padding: 0; }
+  .ins-head-act .open-data-group > .explore-save-btn .explore-save-label { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ins-head-act .open-data-control [data-control="file-menu"] .explore-save-label { max-width: 6rem; }
+}
+@media (max-width: 23.5rem) {
+  .ins-head-act .open-data-group:has(> .explore-save-btn) [data-control="open-data"] { width: 44px; padding: 0; }
+  .ins-head-act .open-data-group:has(> .explore-save-btn) [data-control="open-data"] .explore-save-label { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+.open-data-menu {
+  position: absolute;
+  z-index: 7;
+  inset: calc(100% + var(--space-2)) 0 auto auto;
+  display: grid;
+  width: max-content;
+  padding: var(--space-1);
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-control);
+  background: var(--p1);
+  color: var(--text);
+  box-shadow: var(--elev-2);
+}
+.open-data-menu button {
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--fs-meta);
+  text-align: start;
+  cursor: pointer;
+}
+.open-data-menu button:hover:not(:disabled), .open-data-menu button:active:not(:disabled) { background: var(--live-soft); }
+.open-data-menu button:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: calc(-1 * var(--focus-width)); }
+.open-data-menu button:disabled { opacity: .5; cursor: not-allowed; }
+@media (pointer: coarse), (max-width: 40rem) { .open-data-menu button { min-height: 44px; } }
+
+.open-data { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); min-width: 0; }
+.open-data:empty { display: none; }
+.open-data p { margin: 0; }
+.open-data-button {
+  flex: none; min-height: 44px; min-width: 44px; padding: 0 var(--space-4); border: 1px solid var(--hair); border-radius: 999px;
+  background: var(--surface, transparent); color: var(--ink, inherit); font: inherit; font-size: var(--fs-meta); font-weight: 600; cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+}
+.open-data-button:hover:not(:disabled) { border-color: var(--muted); }
+.open-data-button:active:not(:disabled) { border-color: var(--ink, currentColor); }
+.open-data-button:focus-visible { outline: 2px solid var(--ink, currentColor); outline-offset: 2px; }
+.open-data-button:disabled { opacity: 0.6; cursor: default; }
+.open-data-status { color: var(--muted); font-size: var(--fs-meta); line-height: var(--lh-meta); }
+/* A refusal: what is wrong and the one fix, on its own full-width line under the row. The mark is a dot, not a colour, so it reads without hue. */
+.open-data-problem { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); min-width: 0; padding: var(--space-3) var(--space-4); border: 1px solid var(--hair); border-radius: var(--radius-control); }
+.open-data-error { flex: 1 1 24ch; min-width: 0; color: var(--ink, inherit); font-size: var(--fs-meta); line-height: var(--lh-body); font-weight: 600; overflow-wrap: anywhere; }
+.open-data-error::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: var(--space-2); border-radius: 50%; background: currentColor; }
+.open-data-code { padding: 2px var(--space-1); border: 1px solid var(--hair); border-radius: var(--radius-xs); font-family: var(--font-code); font-size: var(--fs-meta); font-weight: 500; overflow-wrap: anywhere; user-select: all; }
+@media (prefers-reduced-motion: reduce) { .open-data-button { transition: none; } }
+@media (forced-colors: active) { .open-data-button, .open-data-problem { border-color: ButtonText; } }

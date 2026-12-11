@@ -1,0 +1,32 @@
+/* OWNER-1025: the handle of the side panel is its left edge, with no icon or grip. A 14 px zone over the 16 px gap and the panel's own border (10 px out, 4 px in); the cursor says col-resize,
+   and a 2 px accent line, centred on the border, shows only under the pointer, with keyboard focus, and while a drag runs. Only above the stacked layout (900 px): there the edge is not drawn. */
+@media (min-width: 901px) {
+  .explore-chat { position: relative; }
+}
+.explore-edge {
+  position: absolute;
+  z-index: 5;
+  inset-block: 0;
+  inset-inline-start: -11px;
+  width: 14px;
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.explore-edge::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 9px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--live-strong);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-standard);
+}
+.explore-edge:hover::after, .explore-edge:focus-visible::after, .explore[data-resizing] .explore-edge::after { opacity: 1; }
+/* while dragging, the whole page keeps the resize cursor and nothing gets selected */
+.explore[data-resizing] { cursor: col-resize; user-select: none; -webkit-user-select: none; }
+@media (prefers-reduced-motion: reduce) { .explore-edge::after { transition: none; } }
+@media (forced-colors: active) { .explore-edge::after { background: Highlight; } }

@@ -1,0 +1,471 @@
+{
+  "replay": {
+    "format": "ubograph-replay/1",
+    "run_id": "demo-owners-1",
+    "question": "Who controls Brindle Property Ltd?",
+    "arm": "graph",
+    "model": null,
+    "provider": null,
+    "door": "repo",
+    "prompt_version": null,
+    "created_at": "2026-11-16T00:00:00Z",
+    "store": {
+      "snapshot_name": "demo",
+      "manifest_sha256": "455b31ee8698d1eaa6c2314a2befea0ee9760d905b232c1fe77ea9ba1ce68eaf"
+    },
+    "tool_schema": null,
+    "steps": [
+      {
+        "i": 0,
+        "type": "assistant_text",
+        "text": "Ostrel B. holds control of Brindle Property Ltd through Brindle Group Plc."
+      }
+    ],
+    "answer": {
+      "text": "Ostrel B. holds control of Brindle Property Ltd through Brindle Group Plc."
+    },
+    "check": null,
+    "end": "answered",
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_read_tokens": 0
+    }
+  },
+  "check": null,
+  "ui": {
+    "format": "ubograph-ui/1",
+    "source": {
+      "kind": "tool",
+      "tools": [
+        "owners_of"
+      ],
+      "digests": []
+    },
+    "caption": null,
+    "components": [
+      {
+        "key": "c0",
+        "title": "Answer",
+        "refs": {
+          "nodes": [
+            "c:ZZ030008",
+            "c:ZZ030010",
+            "p:W0001",
+            "p:W0002"
+          ],
+          "edges": [
+            "r:00010",
+            "r:00012",
+            "r:00013"
+          ]
+        },
+        "truncated": false,
+        "kind": "answer",
+        "text": "Ostrel B. holds control of Brindle Property Ltd through Brindle Group Plc.",
+        "measure_text": null,
+        "claims": []
+      },
+      {
+        "key": "c1",
+        "title": "Who controls it",
+        "refs": {
+          "nodes": [
+            "p:W0001",
+            "c:ZZ030008",
+            "c:ZZ030010"
+          ],
+          "edges": [
+            "r:00010",
+            "r:00012"
+          ]
+        },
+        "truncated": false,
+        "kind": "chain_card",
+        "variant": "owners",
+        "reason": null,
+        "layers": 2,
+        "hops": [
+          {
+            "node": {
+              "id": "p:W0001",
+              "label": "Person",
+              "text": "Ostrel B.",
+              "sub": null,
+              "badge": null
+            },
+            "edge": {
+              "id": "r:00010",
+              "type": "CONTROLS",
+              "src": "p:W0001",
+              "dst": "c:ZZ030008",
+              "lo": 7500,
+              "hi": 10000,
+              "text": "75 percent or more"
+            }
+          },
+          {
+            "node": {
+              "id": "c:ZZ030008",
+              "label": "Company",
+              "text": "Brindle Group Plc",
+              "sub": "ZZ030008",
+              "badge": null
+            },
+            "edge": {
+              "id": "r:00012",
+              "type": "CONTROLS",
+              "src": "c:ZZ030008",
+              "dst": "c:ZZ030010",
+              "lo": 7500,
+              "hi": 10000,
+              "text": "75 percent or more"
+            }
+          },
+          {
+            "node": {
+              "id": "c:ZZ030010",
+              "label": "Company",
+              "text": "Brindle Property Ltd",
+              "sub": "ZZ030010",
+              "badge": null
+            },
+            "edge": null
+          }
+        ],
+        "effective": {
+          "lo": 7500,
+          "hi": 10000,
+          "text": "Each link: 75 percent or more; between 75 and 100 percent worked out through all 2 links"
+        }
+      },
+      {
+        "key": "c2",
+        "title": "Ranked by effective control",
+        "refs": {
+          "nodes": [
+            "c:ZZ030008",
+            "c:ZZ030010",
+            "p:W0001",
+            "p:W0002"
+          ],
+          "edges": [
+            "r:00010",
+            "r:00012",
+            "r:00013"
+          ]
+        },
+        "truncated": false,
+        "kind": "table",
+        "variant": "ranked",
+        "columns": [
+          {
+            "key": "rank",
+            "label": "Rank",
+            "type": "rank",
+            "sortable": false
+          },
+          {
+            "key": "who",
+            "label": "Who",
+            "type": "node",
+            "sortable": false
+          },
+          {
+            "key": "stake",
+            "label": "Own stake",
+            "type": "text",
+            "sortable": false
+          },
+          {
+            "key": "through",
+            "label": "Worked out through the chain",
+            "type": "band",
+            "sortable": false
+          },
+          {
+            "key": "test",
+            "label": "Register's test",
+            "type": "text",
+            "sortable": false
+          },
+          {
+            "key": "layers",
+            "label": "Layers",
+            "type": "int",
+            "sortable": false
+          }
+        ],
+        "rows": [
+          {
+            "key": "p0",
+            "node": "p:W0001",
+            "cells": {
+              "rank": 1,
+              "who": {
+                "id": "p:W0001",
+                "label": "Person",
+                "text": "Ostrel B.",
+                "sub": null,
+                "badge": null
+              },
+              "stake": "Each link: 75 percent or more",
+              "through": {
+                "lo": 7500,
+                "hi": 10000,
+                "text": "between 75 and 100 percent"
+              },
+              "test": "beneficial owner (by the register's test)",
+              "layers": 2
+            },
+            "on_click": {
+              "do": "zoom",
+              "node": "p:W0001"
+            },
+            "on_hover": {
+              "do": "highlight",
+              "nodes": [
+                "p:W0001",
+                "c:ZZ030008",
+                "c:ZZ030010"
+              ],
+              "edges": [
+                "r:00010",
+                "r:00012"
+              ]
+            }
+          },
+          {
+            "key": "p1",
+            "node": "p:W0002",
+            "cells": {
+              "rank": 2,
+              "who": {
+                "id": "p:W0002",
+                "label": "Person",
+                "text": "Kesvik C.",
+                "sub": null,
+                "badge": null
+              },
+              "stake": "significant influence",
+              "through": "Influence, no share in this data",
+              "test": "beneficial owner (by the register's test)",
+              "layers": 1
+            },
+            "on_click": {
+              "do": "zoom",
+              "node": "p:W0002"
+            },
+            "on_hover": {
+              "do": "highlight",
+              "nodes": [
+                "p:W0002",
+                "c:ZZ030010"
+              ],
+              "edges": [
+                "r:00013"
+              ]
+            }
+          }
+        ],
+        "sort": {
+          "key": "through",
+          "order": "desc"
+        },
+        "total": 2
+      },
+      {
+        "key": "c3",
+        "title": "Direct controllers",
+        "refs": {
+          "nodes": [
+            "c:ZZ030010",
+            "c:ZZ030008",
+            "p:W0002"
+          ],
+          "edges": [
+            "r:00012",
+            "r:00013"
+          ]
+        },
+        "truncated": false,
+        "kind": "band_chart",
+        "mode": "band",
+        "scale_max": 10000,
+        "bars": [
+          {
+            "key": "b0",
+            "node": {
+              "id": "c:ZZ030008",
+              "label": "Company",
+              "text": "Brindle Group Plc",
+              "sub": "ZZ030008",
+              "badge": null
+            },
+            "label": "Brindle Group Plc",
+            "lo": 7500,
+            "hi": 10000,
+            "value": null,
+            "text": "75 percent or more",
+            "edge_ids": [
+              "r:00012"
+            ],
+            "on_click": {
+              "do": "zoom",
+              "node": "c:ZZ030008"
+            }
+          },
+          {
+            "key": "b1",
+            "node": {
+              "id": "p:W0002",
+              "label": "Person",
+              "text": "Kesvik C.",
+              "sub": null,
+              "badge": null
+            },
+            "label": "Kesvik C.",
+            "lo": 0,
+            "hi": 2500,
+            "value": null,
+            "text": "significant influence",
+            "edge_ids": [
+              "r:00013"
+            ],
+            "on_click": {
+              "do": "zoom",
+              "node": "p:W0002"
+            }
+          }
+        ]
+      },
+      {
+        "key": "c4",
+        "title": "Neighbourhood",
+        "refs": {
+          "nodes": [
+            "c:ZZ030008",
+            "c:ZZ030010",
+            "p:W0001",
+            "p:W0002"
+          ],
+          "edges": [
+            "r:00010",
+            "r:00012",
+            "r:00013"
+          ]
+        },
+        "truncated": false,
+        "kind": "mini_graph",
+        "layout": "force",
+        "nodes": [
+          {
+            "id": "c:ZZ030008",
+            "label": "Company",
+            "text": "Brindle Group Plc",
+            "sub": "ZZ030008",
+            "badge": null
+          },
+          {
+            "id": "c:ZZ030010",
+            "label": "Company",
+            "text": "Brindle Property Ltd",
+            "sub": "ZZ030010",
+            "badge": null
+          },
+          {
+            "id": "p:W0001",
+            "label": "Person",
+            "text": "Ostrel B.",
+            "sub": null,
+            "badge": null
+          },
+          {
+            "id": "p:W0002",
+            "label": "Person",
+            "text": "Kesvik C.",
+            "sub": null,
+            "badge": null
+          }
+        ],
+        "edges": [
+          {
+            "id": "r:00010",
+            "type": "CONTROLS",
+            "src": "p:W0001",
+            "dst": "c:ZZ030008",
+            "lo": 7500,
+            "hi": 10000,
+            "text": "75 percent or more"
+          },
+          {
+            "id": "r:00012",
+            "type": "CONTROLS",
+            "src": "c:ZZ030008",
+            "dst": "c:ZZ030010",
+            "lo": 7500,
+            "hi": 10000,
+            "text": "75 percent or more"
+          },
+          {
+            "id": "r:00013",
+            "type": "CONTROLS",
+            "src": "p:W0002",
+            "dst": "c:ZZ030010",
+            "lo": 0,
+            "hi": 2500,
+            "text": "significant influence"
+          }
+        ],
+        "focus": "c:ZZ030010",
+        "groups": null
+      },
+      {
+        "key": "c5",
+        "title": "Cypher",
+        "refs": {
+          "nodes": [],
+          "edges": []
+        },
+        "truncated": false,
+        "kind": "cypher_block",
+        "queries": [
+          {
+            "name": "owners_of",
+            "text": "MATCH p = (top)-[:CONTROLS*1..8]->(c:Company {id: $id})\nWHERE ALL(x IN nodes(p) WHERE single(y IN nodes(p) WHERE y = x))\n  AND (length(p) = 8 OR NOT EXISTS { MATCH (o)-[:CONTROLS]->(top) WHERE NOT o IN nodes(p) })\nRETURN [x IN nodes(p) | x.id] AS nodes, [r IN relationships(p) | r.id] AS edges",
+            "params": {
+              "id": "c:ZZ030010"
+            },
+            "params_cut": [],
+            "origin": "typed",
+            "count": 1
+          }
+        ],
+        "shaping": [
+          "Then the page kept the strongest chain to each owner."
+        ],
+        "copy_text": "// owners_of\n// params: {\"id\":\"c:ZZ030010\"}\nMATCH p = (top)-[:CONTROLS*1..8]->(c:Company {id: $id})\nWHERE ALL(x IN nodes(p) WHERE single(y IN nodes(p) WHERE y = x))\n  AND (length(p) = 8 OR NOT EXISTS { MATCH (o)-[:CONTROLS]->(top) WHERE NOT o IN nodes(p) })\nRETURN [x IN nodes(p) | x.id] AS nodes, [r IN relationships(p) | r.id] AS edges",
+        "none_reason": null
+      }
+    ],
+    "sync": {
+      "highlight": {
+        "nodes": [
+          "c:ZZ030008",
+          "c:ZZ030010",
+          "p:W0001",
+          "p:W0002"
+        ],
+        "edges": [
+          "r:00010",
+          "r:00012",
+          "r:00013"
+        ]
+      },
+      "glow": [],
+      "focus": "c:ZZ030010"
+    },
+    "mascot": null
+  },
+  "agent": "replay"
+}

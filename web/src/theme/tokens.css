@@ -1,0 +1,384 @@
+/*
+ * Colour, radius, spacing and shadow for the picked look (direction B, "Night studio"). Light is the default theme,
+ * dark is the demo theme, both are complete. Text-bearing surfaces are solid hex so theme.test.ts can compute contrast.
+ * Violet means the traced chain and the mic, nothing else. Depth comes from tone, layered soft shadows and light.
+ * A later change of look is a change to the theme files.
+ */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* surfaces, text, borders */
+  --ground: #f4f3f7;
+  --well: #eae8ef;
+  --p1: #ffffff;
+  --p2: #f5f4f8;
+  --p3: #eceaf1;
+  --text: #16141b;
+  --muted: #4f4c59;
+  --faint: #625f6d;
+  --hair: #dddbe4;
+  --edge: #7c7987;
+  --grid: rgba(22, 20, 27, .11);
+
+  /* accent: the live colour */
+  --live: #cf8ff5;
+  --live-strong: #852783;
+  --live-text: #7a2fb0;
+  --live-soft: #f0e3fb;
+  --on-live: #141219;
+  --on-live-strong: #ffffff;
+  --live-ring: rgba(22, 20, 27, .55);
+
+  /* focus ring */
+  --focus: #7a2fb0;
+  --focus-width: 2px;
+  --focus-offset: 2px;
+
+  /* graph: --node is a person (a solid disc), --node-company a company (a ring), --node-holding a holding (a ring with a centre dot) */
+  --node: #57546a;
+  --node-company: #16508f;
+  --node-holding: #a85400;
+  --node-dim: #858296;
+  --link: #77748a;
+  --link-dim: #807c8d;
+  --link-hover: #251825;
+  --link-width: 2px;
+  /* Decorative artwork uses its own lighter, thinner connections. */
+  --deco-link: #cbc8d4;
+  --deco-link-width: 1.1px;
+  --chain: var(--live-strong);
+  --glow: #9247cc;
+  --glow-alpha: .16;
+  --glow-alpha-target: .28;
+  --glow-width: 14px;
+  --glow-blur: 0px;
+
+  /* danger and refusal: a refusal is calm, never red */
+  --danger: #a3293d;
+  --danger-soft: #fbe9ec;
+  --refusal-text: var(--muted);
+  --refusal-mark: var(--muted);
+  --refusal-surface: var(--p3);
+
+  /* radius */
+  --radius-xs: 4px;
+  --radius-control: 8px;
+  --radius-card: 10px;
+  --radius-panel: 12px;
+  --radius-sheet: 16px;
+  --radius-round: 50%;
+
+  /* spacing, 4 px base */
+  --space: 8px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* shadow colours and the top light line (decoration only: they carry no meaning alone) */
+  --sh-d: rgba(50, 40, 80, .16);
+  --sh-l: rgba(255, 255, 255, .9);
+  --sh-1: rgba(50, 40, 80, .08);
+  --scrim: rgba(22, 20, 27, .24);
+  --sh-2: rgba(50, 40, 80, .12);
+  --sh-3: rgba(50, 40, 80, .18);
+  --sh-4: rgba(50, 40, 80, .24);
+  --light-top: rgba(255, 255, 255, .9);
+
+  /* elevation scale: a top light line, a tight contact shadow and a wide ambient one. Never animate box-shadow itself. */
+  --elev-0: none;
+  --elev-1: inset 0 1px 0 var(--light-top), 0 0 0 1px var(--hair), 0 1px 2px var(--sh-1), 0 3px 8px -3px var(--sh-2);
+  --elev-2: inset 0 1px 0 var(--light-top), 0 0 0 1px var(--hair), 0 2px 4px var(--sh-1), 0 8px 16px -6px var(--sh-2), 0 24px 48px -16px var(--sh-3);
+  --elev-3: inset 0 1px 0 var(--light-top), 0 0 0 1px var(--edge), 0 4px 8px var(--sh-2), 0 16px 32px -8px var(--sh-3), 0 32px 64px -16px var(--sh-4);
+  --shadow-float: var(--elev-2);
+  --shadow-popup: var(--elev-3);
+  --shadow-ring: inset 0 0 0 1px var(--edge);
+
+  /* light: a sheen on dark floating panels, and a static violet aura around the chat while a traced chain is shown */
+  --sheen: none;
+  --aura: rgba(146, 71, 204, .06);
+  --aura-size: 160px;
+
+  /* chat input, the picked look: round 2 option 2, true neumorphic. The field, the disabled field and the strip are one colour; the
+     field is pushed out of the strip by two soft shadows at rest and pressed in on focus. The edge at rest is shadow only (owner-accepted,
+     see docs/ACCESSIBILITY.md): --input-border-more is the 1 px edge with more contrast. */
+  --input-radius: 18px;
+  --input-height: 52px;
+  --input-btn: 36px;
+  --input-dock: #eceaf1;
+  --input-bg: #eceaf1;
+  --input-bg-off: #eceaf1;
+  --input-text: var(--text);
+  --input-placeholder: var(--faint);
+  --input-border: transparent;
+  --input-border-more: #77748a;
+  --input-shadow: -7px -7px 16px rgba(255, 255, 255, .95), 7px 7px 18px rgba(50, 40, 80, .26);
+  --input-shadow-focus: inset 4px 4px 10px rgba(50, 40, 80, .26), inset -4px -4px 10px rgba(255, 255, 255, .95);
+  --input-mic-ink: #7a2fb0;
+  --input-send-bg: #16141b;
+  --input-send-ink: #ffffff;
+  --input-idle-bg: #eceaf1;
+  --input-idle-ink: #4f4c59;
+  --input-btn-shadow: -3px -3px 7px rgba(255, 255, 255, .95), 3px 3px 8px rgba(50, 40, 80, .28);
+  --input-btn-press: inset 2px 2px 5px rgba(50, 40, 80, .30), inset -2px -2px 5px rgba(255, 255, 255, .95);
+  --input-btn-press-solid: inset 2px 2px 5px rgba(0, 0, 0, .7), inset -2px -2px 5px rgba(255, 255, 255, .14);
+
+  /* names the landing hero reads */
+  --base: var(--ground);
+  --redact: #16141b;
+  --redact-edge: #16141b;
+
+  /* the V in the chat */
+  --vm-body: #9247cc;
+  --vm-edge: #9247cc;
+  --vm-edge-w: 0px;
+  --vm-round: 7px;
+  --vm-ink: #16141b;
+  --vm-white: #ffffff;
+  --vm-pupil: #16141b;
+  --vm-hand: #ffffff;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --ground: #0c0b10;
+  --well: #08070b;
+  --p1: #16151b;
+  --p2: #1e1d25;
+  --p3: #292831;
+  --text: #ecebf0;
+  --muted: #b1aebb;
+  --faint: #9693a1;
+  --hair: #302e39;
+  --edge: #77748a;
+  --grid: rgba(236, 235, 240, .09);
+
+  --live: #cf8ff5;
+  --live-strong: #cf8ff5;
+  --live-text: #cf8ff5;
+  --live-soft: #32273c;
+  --on-live: #141219;
+  --on-live-strong: #141219;
+  --live-ring: transparent;
+
+  --focus: #cf8ff5;
+  --focus-width: 2px;
+  --focus-offset: 2px;
+
+  --node: #b1aebb;
+  --node-company: #2f86d8;
+  --node-holding: #e8a33a;
+  --node-dim: #65627b;
+  --link: #8a879b;
+  --link-dim: #716e81;
+  --link-hover: #fff4ff;
+  --link-width: 2px;
+  --deco-link: #35333f;
+  --deco-link-width: 1.1px;
+  --chain: var(--live-strong);
+  --glow: #cf8ff5;
+  --glow-alpha: .18;
+  --glow-alpha-target: .32;
+  --glow-width: 12px;
+  --glow-blur: 3px;
+
+  --danger: #f2909e;
+  --danger-soft: #35262d;
+  --refusal-text: var(--muted);
+  --refusal-mark: var(--muted);
+  --refusal-surface: var(--p3);
+
+  --radius-xs: 4px;
+  --radius-control: 8px;
+  --radius-card: 10px;
+  --radius-panel: 12px;
+  --radius-sheet: 16px;
+  --radius-round: 50%;
+
+  --space: 8px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --sh-d: rgba(0, 0, 0, .6);
+  --sh-l: rgba(255, 255, 255, .025);
+  --sh-1: rgba(0, 0, 0, .35);
+  --scrim: rgba(0, 0, 0, .24);
+  --sh-2: rgba(0, 0, 0, .45);
+  --sh-3: rgba(0, 0, 0, .6);
+  --sh-4: rgba(0, 0, 0, .7);
+  --light-top: rgba(255, 255, 255, .06);
+
+  --elev-0: none;
+  --elev-1: inset 0 1px 0 var(--light-top), 0 0 0 1px var(--hair), 0 1px 2px var(--sh-1), 0 3px 8px -3px var(--sh-2);
+  --elev-2: inset 0 1px 0 var(--light-top), 0 0 0 1px var(--hair), 0 2px 4px var(--sh-1), 0 8px 16px -6px var(--sh-2), 0 24px 48px -16px var(--sh-3);
+  --elev-3: inset 0 1px 0 var(--light-top), 0 0 0 1px var(--edge), 0 4px 8px var(--sh-2), 0 16px 32px -8px var(--sh-3), 0 32px 64px -16px var(--sh-4);
+  --shadow-float: var(--elev-2);
+  --shadow-popup: var(--elev-3);
+  --shadow-ring: inset 0 0 0 1px var(--edge);
+
+  /* never on --p2, --p3, --live-soft or --danger-soft: --faint there is already as low as 4.68 */
+  --sheen: linear-gradient(180deg, rgba(255, 255, 255, .04), transparent 120px);
+  --aura: rgba(207, 143, 245, .06);
+  --aura-size: 160px;
+
+  --input-radius: 18px;
+  --input-height: 52px;
+  --input-btn: 36px;
+  --input-dock: #24232c;
+  --input-bg: #24232c;
+  --input-bg-off: #24232c;
+  --input-text: var(--text);
+  --input-placeholder: var(--faint);
+  --input-border: transparent;
+  --input-border-more: #8a879b;
+  --input-shadow: -6px -6px 14px rgba(255, 255, 255, .07), 7px 7px 16px rgba(0, 0, 0, .62);
+  --input-shadow-focus: inset 4px 4px 10px rgba(0, 0, 0, .62), inset -4px -4px 10px rgba(255, 255, 255, .07);
+  --input-mic-ink: #cf8ff5;
+  --input-send-bg: #ecebf0;
+  --input-send-ink: #141219;
+  --input-idle-bg: #24232c;
+  --input-idle-ink: #b1aebb;
+  --input-btn-shadow: -3px -3px 7px rgba(255, 255, 255, .07), 3px 3px 8px rgba(0, 0, 0, .62);
+  --input-btn-press: inset 2px 2px 5px rgba(0, 0, 0, .62), inset -2px -2px 5px rgba(255, 255, 255, .07);
+  --input-btn-press-solid: inset 2px 2px 5px rgba(20, 18, 25, .45), inset -2px -2px 5px rgba(255, 255, 255, .8);
+
+  --base: var(--ground);
+  --redact: #77748a;
+  --redact-edge: #77748a;
+
+  --vm-body: #cf8ff5;
+  --vm-edge: #cf8ff5;
+  --vm-edge-w: 0px;
+  --vm-round: 7px;
+  --vm-ink: #ecebf0;
+  --vm-white: #ffffff;
+  --vm-pupil: #141219;
+  --vm-hand: #16151b;
+}
+
+@media (prefers-contrast: more) {
+  :root:not([data-theme="dark"]) {
+    --link: #77748a;
+    --node-dim: var(--node);
+    --hair: var(--edge);
+    --faint: var(--muted);
+    --live-strong: #7a2fb0;
+    --on-live-strong: #ffffff;
+    --glow-alpha: .26;
+    --grid: transparent;
+    --link-width: 2px;
+  }
+
+  :root[data-theme="dark"] {
+    --link: #8a879b;
+    --node-dim: var(--node);
+    --hair: var(--edge);
+    --faint: var(--muted);
+    --live-strong: #cf8ff5;
+    --on-live-strong: #141219;
+    --glow-alpha: .28;
+    --grid: transparent;
+    --link-width: 2px;
+  }
+}
+
+/* Forced colours: outlines use the system text colour, the chain uses the system highlight, halos are hidden. */
+@media (forced-colors: active) {
+  :root,
+  [data-theme="light"],
+  [data-theme="dark"] {
+    --focus: CanvasText;
+    --edge: CanvasText;
+    --hair: CanvasText;
+    --link: CanvasText;
+    --link-dim: CanvasText;
+    --link-hover: Highlight;
+    --live-strong: Highlight;
+    --chain: Highlight;
+    --glow-alpha: 0;
+    --glow-alpha-target: 0;
+    --elev-1: none;
+    --elev-2: none;
+    --elev-3: none;
+    --sheen: none;
+    --aura: transparent;
+  }
+}
+
+/* Never remove the outline without a replacement. Inputs inside a rounded wrapper put the ring on the wrapper. */
+:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+
+/*
+ * RELATE CUES (G1b landing, H3). Where the page talks about Relate it borrows Relate's visual cues, not its code: a cool aqua accent,
+ * a dark terminal window for Cypher with a periwinkle for parameters, crisp 1 px lines. VEIL's own violet stays on the chain and the cards.
+ * Values are VEIL's own picks. Every text pair is held to 4.5 to 1 in both themes by relateCues.test.ts. Decorative lines and the
+ * pulse are not text. The terminal is dark in both themes on purpose (it reads as "the engine room").
+ */
+:root,
+[data-theme="light"] {
+  --relate-ink: #0b5d7d;
+  --relate-soft: #e4f1f5;
+  --relate-line: #9ccbd9;
+  --relate-pulse: #1d8798;
+  --relate-term: #111519;
+  --relate-term-bar: #1a2026;
+  --relate-term-line: #2a323a;
+  --relate-term-ink: #dfe4e8;
+  --relate-term-dim: #8f9aa1;
+  --relate-term-kw: #86d9e0;
+  --relate-term-param: #aab4ff;
+  --relate-term-str: #ffa98c;
+}
+
+[data-theme="dark"] {
+  --relate-ink: #8adbe2;
+  --relate-soft: #0f2429;
+  --relate-line: #1f5660;
+  --relate-pulse: #5cc4cf;
+  --relate-term: #07090b;
+  --relate-term-bar: #12171b;
+  --relate-term-line: #232b31;
+  --relate-term-ink: #dfe4e8;
+  --relate-term-dim: #8f9aa1;
+  --relate-term-kw: #86d9e0;
+  --relate-term-param: #aab4ff;
+  --relate-term-str: #ffa98c;
+}
+
+@media (forced-colors: active) {
+  :root,
+  [data-theme="light"],
+  [data-theme="dark"] {
+    --relate-ink: CanvasText;
+    --relate-soft: Canvas;
+    --relate-line: CanvasText;
+    --relate-pulse: CanvasText;
+    --relate-term: Canvas;
+    --relate-term-bar: Canvas;
+    --relate-term-line: CanvasText;
+    --relate-term-ink: CanvasText;
+    --relate-term-dim: CanvasText;
+    --relate-term-kw: CanvasText;
+    --relate-term-param: CanvasText;
+    --relate-term-str: CanvasText;
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "target": "from_worker",
+  "why": "an op the page does not know",
+  "schema_rejects": true,
+  "data": {
+    "v": 1,
+    "id": 1,
+    "op": "explode"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "target": "pack_line",
+  "why": "a label the store does not have",
+  "schema_rejects": true,
+  "data": [
+    "Account",
+    {
+      "id": "c:ZZ000101"
+    }
+  ]
+}

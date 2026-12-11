@@ -1,0 +1,13 @@
+{
+  "target": "from_worker",
+  "why": "an error code outside the list",
+  "schema_rejects": true,
+  "data": {
+    "v": 1,
+    "id": 1,
+    "op": "error",
+    "code": "kaboom",
+    "refusal": null,
+    "message": "x"
+  }
+}

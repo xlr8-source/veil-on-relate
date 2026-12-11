@@ -1,0 +1,151 @@
+/*
+ * Fonts and sizes. Every file is self-hosted from /fonts (woff2, each family with its own licence text), with no
+ * network font and no import. The UI font is preloaded by the page; the others load when first used.
+ */
+@font-face {
+  font-family: "Figtree";
+  src: url("/fonts/figtree/Figtree-wght.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/bricolage-grotesque/BricolageGrotesque-opsz-wdth-wght.woff2") format("woff2");
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono/JetBrainsMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono/JetBrainsMono-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* The picked pair (owner, 15 Nov): Figtree for the interface and chat, Bricolage Grotesque for headings. */
+:root {
+  --font-ui: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
+  --font-display-stretch: 100%;
+  --font-display-tracking: -0.015em;
+
+  /* mono is for Cypher and code only. Counts and timings use the UI font with tabular figures. */
+  --font-code: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* the old names stay as aliases so nothing that reads them breaks */
+  --font-text: var(--font-ui);
+  --font-mono: var(--font-code);
+
+  /* nothing below 13 px */
+  --fs-meta: 13px;
+  --fs-body: 15px;
+  --fs-body-strong: 15px;
+  --fs-lg: 17px;
+  --fs-title: 20px;
+  --fs-h2: 28px;
+  --fs-h1: 40px;
+
+  --lh-meta: 1.35;
+  --lh-body: 1.5;
+  --lh-lg: 1.4;
+  --lh-title: 1.2;
+  --lh-h2: 1.15;
+  --lh-h1: 1.08;
+}
+
+/* On the phone size body goes to 16 px so inputs do not trigger zoom. */
+@media (max-width: 480px) {
+  :root {
+    --fs-body: 16px;
+    --fs-body-strong: 16px;
+    --fs-h1: 32px;
+  }
+}
+
+body {
+  font-family: var(--font-ui);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+.type-title {
+  font-family: var(--font-display);
+  font-stretch: var(--font-display-stretch);
+  font-weight: 700;
+  letter-spacing: var(--font-display-tracking);
+}
+
+h1,
+.type-h1 {
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1);
+}
+
+h2,
+.type-h2 {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+}
+
+.type-title {
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+}
+
+.type-meta {
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+}
+
+.type-body-strong {
+  font-size: var(--fs-body-strong);
+  font-weight: 600;
+}
+
+.type-lg {
+  font-size: var(--fs-lg);
+  line-height: var(--lh-lg);
+}
+
+/* Cypher, inline code and the key hint. Ligatures off, so -> and <> show as typed. */
+code,
+kbd,
+pre,
+samp,
+.type-code {
+  font-family: var(--font-code);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  letter-spacing: 0;
+  font-variant-ligatures: none;
+}
+
+/* The first sentence of a "cannot answer" reply (RV24). Same font and size as any answer: it sets neither, so it inherits them.
+   The one quiet cue is the muted text colour (--refusal-text), on the calm refusal chip. */
+.refusal-line {
+  color: var(--refusal-text);
+  margin: 0 0 6px;
+}
+
+/* One full-width line under the effective-range row: a range from the filed bands, not an exact figure. */
+.range-note {
+  font-family: var(--font-ui);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--faint);
+}

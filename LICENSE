@@ -1,0 +1,27 @@
+MIT License
+
+Copyright (c) 2026 xlr8-source
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Exception: the files in web/brand-neo4j/ are not covered by this licence. The Relate by Neo4j lockup and Archie, in two poses, are trademarks or works of Neo4j, Inc., used unmodified with the hackathon organiser's permission; beside them are the Apache-2.0 text of github.com/relatedb/relate-web, the site's repository (a copyright licence only, no trademark right), and this project's NOTICE.md about them.
+
+Exception: the logo files in web/src/pages/landing/logos/ (Python, TypeScript, Preact, sigma.js, D3, Vite, Vitest and pytest; the Neo4j logo is in the private working repo only, not in the public repo) are not covered by this licence. See web/src/pages/landing/logos/NOTICE.md.
+
+Exception: the files in web/public/brand/ (the two VEIL lockups, lockup-light.svg and lockup-dark.svg) are not covered by this licence; all rights reserved. The VEIL name and brand stay with the author.

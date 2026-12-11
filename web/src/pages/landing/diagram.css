@@ -1,0 +1,298 @@
+/* The ownership example: from 1100 px the first four steps in a row, the tall card (step 5) at their right, and under the four the aside
+   ("Your turn", RV5) in the room the card leaves; two columns of steps below 1100 px, one column on a phone (the steps, the card, the aside).
+   From 1100 px all five steps share the layout's rows by subgrid (the heads in row one, the pictures from row two), so the five pictures start on
+   one line whatever the captions wrap to, and the four small pictures are as tall as the tallest, so nothing is left empty under a short one (F4).
+   Tokens only; motion moves opacity and transform only, with the theme's motion tokens. The step motion runs at --dg-pace (owner HOW-PACE a:
+   the theme's durations times 1.4, the same factor as PACE in Diagram.tsx); the Replay button keeps the theme's own speed. The words of every
+   step stay at full contrast; only each step's picture waits dimmed: four boxes and the card as silhouettes (RV13), step 3 as the dim logo
+   with no box (STEP3-LOGO). While steps 1 to 4 play the card's silhouette is a loading skeleton with a soft shimmer (HOW-PACE b). The terminal
+   and the engine use the Relate cues (--relate-*); the chain, the lit nodes and the card stay VEIL violet. */
+.dg {
+  position: relative;
+  margin-top: 0;
+  --dg-pace: 1.4;
+  --dg-base: calc(var(--dur-base) * var(--dg-pace));
+  --dg-slow: calc(var(--dur-slow) * var(--dg-pace));
+  --dg-light: calc(var(--dur-light) * var(--dg-pace));
+  --dg-ring: calc(var(--dur-ring) * var(--dg-pace));
+  --dg-shine-dur: calc(var(--dur-slow) * 3.5);
+  --dg-shine: color-mix(in srgb, var(--p1) 85%, transparent);
+}
+[data-theme="dark"] .dg { --dg-shine: color-mix(in srgb, var(--text) 40%, transparent); }
+/* the top row: the section's heading block at the left, the label and Replay at the right, their words on the baseline of the title */
+.dg-top { display: flex; flex-wrap: wrap; align-items: last baseline; justify-content: space-between; gap: var(--space-3) var(--space-6); margin-bottom: var(--space-4); }
+.dg-top-head { min-width: 0; }
+.dg-bar { display: flex; align-items: center; gap: var(--space-4); margin-left: auto; }
+.dg-label { margin: 0; color: var(--muted); font-size: var(--fs-meta); line-height: var(--lh-meta); }
+.dg-replay {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 36px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--p2);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--edge);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-standard);
+}
+.dg-replay[hidden] { display: none; }
+.dg-replay-icon { transition: transform var(--dur-slow) var(--ease-out); }
+.dg-replay:hover .dg-replay-icon { transform: rotate(-150deg); }
+.dg-replay:active { transform: scale(.97); }
+.dg-replay:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+
+.dg-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 4.2fr) minmax(0, 1.5fr);
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-areas: "first last" "first last" "aside last" ". facts";
+  gap: var(--space-5);
+  align-items: start;
+}
+.dg-steps { list-style: none; margin: 0; padding: 0; display: grid; align-items: start; }
+/* Give the terminal room for its seven lines and keep the engine marks centred in their own column. */
+.dg-steps-first { grid-area: first; grid-template-columns: minmax(0, .9fr) minmax(0, 1.35fr) minmax(0, .97fr) minmax(0, .98fr); gap: var(--space-8) var(--space-5); }
+/* the card column stretches to the bottom of the aside, so the card and the panel end on one line whichever of the two is taller */
+.dg-steps-last { grid-area: last; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); align-self: stretch; align-items: stretch; }
+.dg-steps-last .dg-step-card { height: 100%; }
+/* the aside stretches over the room under the first four steps, so no empty area is left there */
+.dg-aside { grid-area: aside; align-self: stretch; display: flex; flex-direction: column; min-width: 0; }
+.dg-aside > * { flex: 1; }
+.dg-step { position: relative; min-width: 0; display: flex; flex-direction: column; gap: var(--space-3); }
+
+/* the track between the step numbers: a hairline that starts after the title and runs to the next number (the part in the step's own column,
+   .dg-track, then the part across the gap, the li's ::before and ::after), and over it the fill that runs on when the step is done */
+.dg-track { position: relative; align-self: center; height: 2px; margin-left: var(--space-3); border-radius: 1px; background: var(--hair); }
+.dg-track::after,
+.dg-step::before,
+.dg-step::after { content: ""; position: absolute; border-radius: 1px; transform-origin: left center; }
+.dg-track::after { inset: 0; background: var(--chain); transform: scaleX(0); transition: transform var(--dg-slow) var(--ease-out); }
+.dg-step::before, .dg-step::after { top: 13px; left: 100%; width: calc(var(--space-5) - 4px); height: 2px; }
+.dg-step::before { background: var(--hair); }
+.dg-step::after { background: var(--chain); transform: scaleX(0); transition: transform var(--dg-slow) var(--ease-out) var(--dg-slow); }
+.dg-step[data-step="cypher"] .dg-track::after, .dg-step[data-step="cypher"]::after,
+.dg-step[data-step="relate"] .dg-track::after, .dg-step[data-step="relate"]::after { background: var(--relate-pulse); }
+.dg-step[data-state="done"] .dg-track::after, .dg-step[data-state="done"]::after { transform: scaleX(1); }
+/* the card is the last step: no track after it (step 4 reaches the card across the gap) */
+.dg-steps-last .dg-step::before, .dg-steps-last .dg-step::after { display: none; }
+
+/* the number, the title and the track on one line, the words under them (the same for all five steps) */
+.dg-head { display: grid; grid-template-columns: 28px auto minmax(0, 1fr); column-gap: var(--space-2); row-gap: var(--space-2); align-items: center; }
+.dg-head .dg-n { grid-row: 1; grid-column: 1; }
+.dg-head .dg-title { grid-row: 1; grid-column: 2; }
+.dg-head .dg-track { grid-row: 1; grid-column: 3; }
+.dg-head .dg-body { grid-row: 2; grid-column: 1 / -1; }
+.dg-n {
+  position: relative;
+  z-index: 1;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-round);
+  display: grid;
+  place-items: center;
+  background: var(--p1);
+  box-shadow: inset 0 0 0 1.5px var(--edge);
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition: transform var(--dg-base) var(--ease-settle);
+}
+.dg-step[data-state="on"] .dg-n { background: var(--live-strong); color: var(--on-live-strong); box-shadow: none; transform: scale(1.14); }
+.dg-step[data-state="done"] .dg-n { background: var(--text); color: var(--p1); box-shadow: none; }
+.dg-step-relate[data-state="on"] .dg-n { background: var(--relate-ink); color: var(--p1); }
+.dg-title { margin: 0; color: var(--text); font-family: var(--font-ui); font-size: var(--fs-body); line-height: var(--lh-title); font-weight: 700; }
+.dg-body { margin: 0; color: var(--muted); font-size: var(--fs-meta); line-height: var(--lh-meta); }
+
+/* each step's picture waits as a dimmed silhouette of its box, then settles in when its step plays. One rule for all five boxes (the card too,
+   RV13, review F1): the same clear fill, no shadow and the same dashed edge in the edge tone, so no box waits as a solid plate or a dark slab.
+   Step 3 has no box (STEP3-LOGO): its picture is the logo alone, dimmed by the same rule. The words and the chain inside keep their own
+   colours, dimmed with the picture; the terminal and the card, which have no content yet, wait with a few placeholder bars in the same edge
+   tone. Pinned in landingCss.test.ts by the resolved look of each box. */
+.dg-art { min-width: 0; transition: opacity var(--dg-slow) var(--ease-standard), transform var(--dg-slow) var(--ease-out); }
+.dg-step[data-state="wait"] .dg-art { opacity: .34; transform: translateY(6px); }
+.dg-step[data-state="wait"] :is(.dg-ask, .dg-term, .dg-graph, .dg-card) { outline: 1px dashed var(--edge); background: transparent; box-shadow: none; }
+.dg-step[data-state="wait"] .dg-term-bar { background: transparent; border-bottom-color: var(--edge); color: var(--muted); }
+.dg-step[data-state="wait"] .dg-term-origin { color: var(--muted); box-shadow: inset 0 0 0 1px var(--edge); }
+.dg-step[data-state="wait"] .dg-code { background: linear-gradient(var(--edge), var(--edge)) var(--space-4) var(--space-3) / 58% 6px no-repeat, linear-gradient(var(--edge), var(--edge)) var(--space-4) 36px / 80% 6px no-repeat, linear-gradient(var(--edge), var(--edge)) var(--space-4) 60px / 44% 6px no-repeat, linear-gradient(var(--edge), var(--edge)) var(--space-4) 84px / 66% 6px no-repeat; }
+
+/* step 1: the question in a quiet ask field */
+.dg-ask {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 56px;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border-radius: var(--input-radius);
+  background: var(--input-bg);
+  box-shadow: var(--input-shadow);
+  outline: 1px solid transparent;
+}
+.dg-ask-field { flex: 1; min-width: 0; color: var(--input-text); font-size: var(--fs-body); line-height: 1.35; }
+.dg-ask-send { flex: none; width: 32px; height: 32px; border-radius: var(--radius-round); display: grid; place-items: center; background: var(--input-send-bg); color: var(--input-send-ink); }
+.dg-ask-send[data-sent] { animation: dg-press var(--dg-slow) var(--ease-settle); }
+@keyframes dg-press { 0% { transform: scale(1); } 40% { transform: scale(.84); } 100% { transform: scale(1); } }
+
+/* typed text: the part not yet typed is in the DOM but drawn clear, so the box never changes size */
+.dg-tok:not([data-typed]) { opacity: 0; }
+.dg-caret { display: inline-block; width: 2px; height: 1.15em; margin: 0 -1px; vertical-align: text-bottom; background: currentColor; animation: dg-blink calc(var(--dur-slow) * 2.5) var(--ease-linear) infinite; }
+@keyframes dg-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+/* step 2: the terminal, a Relate cue */
+.dg-term { border-radius: var(--radius-card); background: var(--relate-term); color: var(--relate-term-ink); box-shadow: var(--elev-2); overflow: hidden; outline: 1px solid transparent; }
+.dg-term-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding: var(--space-2) var(--space-3); background: var(--relate-term-bar); border-bottom: 1px solid var(--relate-term-line); color: var(--relate-term-dim); font-size: 12px; line-height: 1.3; }
+.dg-term-name { display: inline-flex; align-items: center; gap: var(--space-2); font-weight: 600; }
+.dg-term-name::before { content: ""; width: 6px; height: 6px; background: var(--relate-term-kw); }
+.dg-term-origin { padding: 1px var(--space-2); border-radius: var(--radius-xs); box-shadow: inset 0 0 0 1px var(--relate-term-line); color: var(--relate-term-ink); }
+.dg-code { margin: 0; min-height: 7.4em; padding: var(--space-3) var(--space-4) var(--space-4); font-family: var(--font-code); font-size: 12.5px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.dg-tok-keyword { color: var(--relate-term-kw); font-weight: 600; }
+.dg-tok-param { color: var(--relate-term-param); }
+.dg-tok-string, .dg-tok-number { color: var(--relate-term-str); }
+.dg-tok-comment { color: var(--relate-term-dim); }
+
+/* The graph engine's artwork takes its height from the marks and shares the other steps' row on desktop. */
+.dg-stage { display: flex; align-items: center; justify-content: center; padding: var(--space-2) 0; }
+.dg-logo { display: grid; justify-items: center; transform-origin: center; transition: transform var(--dg-slow) var(--ease-settle); }
+.dg-step-relate[data-state="wait"] .dg-logo { transform: scale(.92); }
+.dg-stage-name { color: var(--relate-ink); font-family: var(--font-display); font-size: 2rem; line-height: 1; font-weight: 700; letter-spacing: -.01em; }
+
+/* step 4: the graph result. The chain lights top owner first; the nodes around it stay faint */
+.dg-graph { padding: var(--space-2) var(--space-3); border-radius: var(--radius-card); background: var(--p1); box-shadow: var(--elev-1); outline: 1px solid transparent; }
+.dg-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.dg-edge-base { stroke: var(--link); stroke-width: 1.4; }
+.dg-edge[data-chain] .dg-edge-base { stroke: var(--node-dim); stroke-width: 1.6; }
+.dg-edge-lit { stroke: var(--chain); stroke-width: 2.6; stroke-linecap: round; opacity: 0; transition: opacity var(--dg-light) var(--ease-out); }
+.dg-edge[data-lit] .dg-edge-lit { opacity: 1; }
+.dg-dot-base { fill: var(--node-dim); }
+.dg-dot[data-chain] .dg-dot-base { fill: var(--p1); stroke: var(--node); stroke-width: 1.6; }
+.dg-dot-lit { fill: var(--chain); opacity: 0; transform: scale(.3); transform-box: fill-box; transform-origin: center; transition: opacity var(--dg-light) var(--ease-out), transform var(--dg-light) var(--ease-settle); }
+.dg-dot[data-lit] .dg-dot-lit { opacity: 1; transform: scale(1); }
+.dg-dot-ring { fill: none; stroke: var(--chain); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.dg-dot[data-lit] .dg-dot-ring { animation: dg-ring var(--dg-ring) var(--ease-out) both; }
+@keyframes dg-ring { from { opacity: .8; transform: scale(1); } to { opacity: 0; transform: scale(2.4); } }
+.dg-dot-label { fill: var(--muted); font-family: var(--font-ui); font-size: 12.5px; }
+.dg-dot[data-lit] .dg-dot-label { fill: var(--text); font-weight: 600; }
+
+/* step 5: the real chain card, built in by genui's own motion when its step plays. Its box waits like the other four (the wait rule above: clear
+   fill, the same dashed edge) with a loading skeleton behind the card in the card's own shape (.dg-skel: a title, a sub line, a small chain of
+   three nodes with name and range bars, a rule, the closing line), so before the step it is a silhouette, never blank. While steps 1 to 4
+   play (data-loading) a soft light runs across the bars, so it reads as loading, not as a broken box. The skeleton fades out as the card
+   builds in. */
+.dg-card { position: relative; flex: 1; display: flex; flex-direction: column; border-radius: var(--radius-card); outline: 1px solid transparent; }
+.dg-skel {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+  container-type: inline-size;
+  transition: opacity var(--dg-base) var(--ease-standard);
+}
+.dg-step[data-state="wait"] .dg-skel { opacity: 1; }
+.dg-skel-bar { position: relative; display: block; height: 8px; border-radius: var(--radius-xs); background: var(--edge); overflow: hidden; }
+.dg-skel-title { width: 52%; height: 12px; }
+.dg-skel-sub { width: 78%; }
+.dg-skel-name { width: 62%; height: 10px; }
+.dg-skel-range { width: 92%; height: 6px; }
+.dg-skel-close { width: 64%; margin-top: var(--space-2); }
+.dg-skel-graph { position: relative; display: flex; flex-direction: column; gap: var(--space-8); margin-top: var(--space-2); }
+.dg-skel-graph::before { content: ""; position: absolute; top: 6px; bottom: 6px; left: 5px; width: 2px; border-radius: 1px; background: var(--edge); }
+.dg-skel-node { position: relative; display: grid; grid-template-columns: 12px minmax(0, 1fr); column-gap: var(--space-3); align-items: start; }
+.dg-skel-dot { width: 12px; height: 12px; border-radius: var(--radius-round); background: var(--edge); }
+.dg-skel-lines { display: flex; flex-direction: column; gap: var(--space-2); padding-top: 1px; }
+.dg-skel-rule { display: block; height: 1px; margin-top: auto; background: var(--edge); } /* the closing block sits at the foot, as on the real card */
+/* the shimmer: one soft light band per bar, moved by transform only, all bars on the same beat (the band is sized in the skeleton's width) */
+.dg-skel-bar::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45cqw; background: linear-gradient(90deg, transparent, var(--dg-shine), transparent); transform: translateX(-45cqw); }
+.dg-card[data-loading] .dg-skel-bar::after { animation: dg-shine var(--dg-shine-dur) var(--ease-standard) infinite; }
+@keyframes dg-shine { from { transform: translateX(-45cqw); } to { transform: translateX(100cqw); } }
+.dg-card-in { position: relative; flex: 1; display: flex; flex-direction: column; transition: opacity var(--dg-base) var(--ease-standard); }
+.dg-card:not([data-card-on]) .dg-card-in { opacity: 0; }
+.dg-card .gu-stack, .dg-card .gu-card { min-width: 0; max-width: 100%; }
+.dg-card .gu-stack { flex: 1; }
+.dg-card .gu-card { flex: 1; }
+.dg-card .gu-card { padding: var(--space-3) var(--space-4); }
+.dg-card [data-control="show-on-graph"] { display: none; }
+/* the compact card (D-08 4, the section fits one laptop screen): three lines of the real card are kept for screen readers and not drawn here,
+   the link count, the range note and the source line. The label above the diagram and the kicker line keep saying it is the demo data. */
+.dg-card .gu-chain-meta, .dg-card .range-note, .dg-card .gu-source { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+/* the proofs moved out of the engine art (STEP3-LOGO): the sample-data counts and, in the local runtime store, its fingerprint, in one quiet line in its
+   own row under the card, so the card and "Your turn" still end on one line */
+.dg-facts { grid-area: facts; display: flex; flex-wrap: wrap; gap: 2px var(--space-3); margin: 0; color: var(--muted); font-size: var(--fs-meta); line-height: var(--lh-meta); }
+.dg-sha { color: var(--text); font-variant-numeric: tabular-nums; }
+
+/* calm: no motion at all, the final state is drawn at once */
+.dg[data-motion="calm"] *, .dg[data-motion="calm"] *::before, .dg[data-motion="calm"] *::after { animation: none; transition: none; }
+
+/* from 1100 px (F4): one set of rows for all five steps, when the browser has subgrid. Row one holds the five heads (the number, the title, the
+   caption: the tallest sets the line), rows two and three the pictures: the four small ones fill row two, the card spans rows two and three down to
+   the bottom of "Your turn". So the five pictures start on one top line whatever the captions wrap to, and no picture is left short with a hole
+   under it. Without subgrid the layout above still works (the same areas), only the tops may differ by a caption line. */
+@media (min-width: 1100px) {
+  @supports (grid-template-rows: subgrid) {
+    .dg-layout { row-gap: 0; }
+    .dg-steps-first, .dg-steps-last { grid-template-rows: subgrid; row-gap: 0; align-items: stretch; }
+    .dg-steps-first > .dg-step { grid-row: 1 / span 2; display: grid; grid-template-rows: subgrid; row-gap: 0; }
+    .dg-steps-last > .dg-step { grid-row: 1 / span 3; display: grid; grid-template-rows: subgrid; row-gap: 0; height: auto; }
+    .dg-steps-last .dg-art { grid-row: 2 / span 2; }
+    .dg-head { padding-bottom: var(--space-3); align-content: start; } /* a head stretched by a taller neighbour keeps its title and caption at the top, so the titles share one line too */
+    .dg-aside { margin-top: var(--space-3); }
+    .dg-facts { margin-top: var(--space-2); }
+    /* the question box is a small composer: the words at the top, the send button at the bottom right */
+    .dg-ask { flex-direction: column; align-items: stretch; justify-content: space-between; gap: var(--space-3); padding: var(--space-3); }
+    .dg-ask-send { align-self: flex-end; }
+    .dg-term { display: flex; flex-direction: column; }
+    .dg-code { flex: 1; }
+    .dg-graph { display: flex; align-items: center; }
+  }
+}
+@media (max-width: 1099px) {
+  .dg-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "first" "last" "facts" "aside"; row-gap: var(--space-6); }
+  .dg-facts { margin-top: calc(var(--space-2) - var(--space-6)); }
+  .dg-steps-first { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-6); }
+  .dg-steps-last { max-width: 32rem; }
+  .dg-track, .dg-step::before, .dg-step::after { display: none; }
+  .dg-head { grid-template-columns: 28px minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .dg-steps-first { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-6); }
+  .dg-steps-last { max-width: none; }
+  /* one column: the track runs down the left, from each number to the next (step 4 reaches the card across the layout gap, the same size as the row gap) */
+  .dg-track { display: none; }
+  .dg-step::before, .dg-step::after { display: block; top: 34px; bottom: calc(-1 * var(--space-6) + 6px); left: 13px; width: 2px; height: auto; transform-origin: center top; }
+  .dg-step::after { transform: scaleY(0); transition: transform var(--dg-slow) var(--ease-out); }
+  .dg-step[data-state="done"]::after { transform: scaleY(1); }
+  .dg-steps-last .dg-step::before, .dg-steps-last .dg-step::after { display: none; }
+  .dg-art, .dg-facts { margin-left: 36px; } /* the facts line under the card keeps the card's indent */
+  .dg-head { grid-template-columns: 28px minmax(0, 1fr); align-items: start; row-gap: var(--space-1); }
+  .dg-head .dg-n { grid-row: 1 / span 2; }
+  .dg-head .dg-body { grid-column: 2; }
+  .dg-title { padding-top: var(--space-1); }
+}
+
+/* no shimmer for reduced motion (the run is calm there anyway) and no skeleton at all in forced colours: the calm final state, as before */
+@media (prefers-reduced-motion: reduce) {
+  .dg-skel-bar::after { display: none; }
+}
+@media (forced-colors: active) {
+  .dg-skel { display: none; }
+  .dg-step[data-state] .dg-n { forced-color-adjust: none; background: Canvas; color: CanvasText; box-shadow: inset 0 0 0 1.5px CanvasText; }
+  .dg-svg { forced-color-adjust: none; }
+  .dg-dot-label, .dg-dot[data-lit] .dg-dot-label { fill: CanvasText; }
+  .dg-edge-base, .dg-edge[data-chain] .dg-edge-base { stroke: CanvasText; }
+  .dg-dot-base { fill: CanvasText; }
+  .dg-dot[data-chain] .dg-dot-base { fill: Canvas; stroke: CanvasText; }
+  .dg-edge-lit, .dg-dot-lit, .dg-dot-ring { stroke: Highlight; }
+  .dg-dot-lit { fill: Highlight; }
+}

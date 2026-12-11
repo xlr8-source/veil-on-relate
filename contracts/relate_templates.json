@@ -1,0 +1,82 @@
+{
+  "format": "ubograph-templates/1",
+  "items": [
+    {
+      "id": "owners",
+      "label": "Who controls it",
+      "sentence": ["Who controls ", { "field": "company" }, ", up to ", { "field": "n" }, " layers?"],
+      "fields": [
+        { "key": "company", "type": "company", "label": "Company", "required": true },
+        { "key": "n", "type": "int", "label": "Layers", "required": true, "min": 1, "max": 8, "default": 8 }
+      ],
+      "tool": "owners_of",
+      "args": { "id": "$company", "max_depth": "$n" },
+      "cypher": {
+        "name": "owners_of",
+        "text": "MATCH p = (top)-[:CONTROLS*1..$$max_depth$$]->(c:Company {id: $id})\nWHERE ALL(x IN nodes(p) WHERE single(y IN nodes(p) WHERE y = x))\n  AND (length(p) = $$max_depth$$ OR NOT EXISTS { MATCH (o)-[:CONTROLS]->(top) WHERE NOT o IN nodes(p) })\nRETURN [x IN nodes(p) | x.id] AS nodes, [r IN relationships(p) | r.id] AS edges",
+        "params": { "id": "$company" }
+      }
+    },
+    {
+      "id": "path",
+      "label": "How two companies are linked",
+      "sentence": ["How is ", { "field": "a" }, " linked to ", { "field": "b" }, "?"],
+      "fields": [
+        { "key": "a", "type": "company", "label": "First company", "required": true },
+        { "key": "b", "type": "company", "label": "Second company", "required": true }
+      ],
+      "tool": "path_between",
+      "args": { "a": "$a", "b": "$b", "max_depth": 8 },
+      "cypher": {
+        "name": "path_between",
+        "text": "MATCH p = ALL SHORTEST (a:Company {id: $a})-[:CONTROLS*1..$$max_depth$$]-(b:Company {id: $b})\nWITH p, [r IN relationships(p) | r.id] AS edges\nORDER BY edges\nLIMIT 1\nRETURN [x IN nodes(p) | x.id] AS nodes, edges",
+        "params": { "a": "$a", "b": "$b" }
+      }
+    },
+    {
+      "id": "loops",
+      "label": "Ownership loops",
+      "sentence": ["Is ", { "field": "company" }, " in an ownership loop?"],
+      "fields": [
+        { "key": "company", "type": "company", "label": "Company", "required": true }
+      ],
+      "tool": "cycles_of",
+      "args": { "id": "$company" },
+      "cypher": {
+        "name": "cycles_of",
+        "text": "MATCH p = (a:Company {id: $id})-[:CONTROLS*1..8]->(a)\nWHERE ALL(x IN nodes(p)[1..-1] WHERE x <> a AND single(y IN nodes(p)[1..-1] WHERE y = x))\nRETURN [x IN nodes(p) | x.id] AS nodes, [r IN relationships(p) | r.id] AS edges",
+        "params": { "id": "$company" }
+      }
+    },
+    {
+      "id": "outside",
+      "label": "Owners outside the UK",
+      "sentence": ["Who behind ", { "field": "company" }, " sits outside the UK?"],
+      "fields": [
+        { "key": "company", "type": "company", "label": "Company", "required": true }
+      ],
+      "tool": "outside_uk",
+      "args": { "id": "$company" },
+      "cypher": {
+        "name": "outside_uk",
+        "text": "MATCH p = (e:Entity)-[:CONTROLS*1..8]->(c:Company {id: $id})\nWHERE e.country_class IN ['cd_ot', 'foreign']\n  AND ALL(x IN nodes(p) WHERE single(y IN nodes(p) WHERE y = x))\nRETURN [x IN nodes(p) | x.id] AS nodes, [r IN relationships(p) | r.id] AS edges",
+        "params": { "id": "$company" }
+      }
+    },
+    {
+      "id": "group",
+      "label": "The company group",
+      "sentence": ["Which companies are in ", { "field": "company" }, "'s group?"],
+      "fields": [
+        { "key": "company", "type": "company", "label": "Company", "required": true }
+      ],
+      "tool": "group_of",
+      "args": { "id": "$company", "limit": 200 },
+      "cypher": {
+        "name": "group_of",
+        "text": "MATCH p = (a:Company {id: $id})-[:CONTROLS*1..8]-(g:Company)\nWHERE g <> a AND ALL(x IN nodes(p) WHERE x:Company)\nRETURN g.id AS id, min(length(p)) AS hops\nORDER BY hops, id\nLIMIT $limit",
+        "params": { "id": "$company", "limit": 200 }
+      }
+    }
+  ]
+}

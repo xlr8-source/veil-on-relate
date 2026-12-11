@@ -1,0 +1,219 @@
+{
+ "format": "ubograph-canonical-vectors/1",
+ "rules": "No whitespace. Non-ASCII written as is. Escape only quote, backslash and control characters below U+0020 (short forms for backspace, tab, newline, form feed, carriage return; \\u00XX otherwise). Object keys sorted by UTF-16 code unit. Integers only, within +/- 2^53-1. A lone surrogate is refused. sha256 is over the UTF-8 bytes.",
+ "cases": [
+  {
+   "name": "empty_object",
+   "input": {},
+   "canonical": "{}",
+   "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  },
+  {
+   "name": "empty_array",
+   "input": [],
+   "canonical": "[]",
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+   "name": "sorted_keys",
+   "input": {
+    "b": 1,
+    "a": 2,
+    "B": 3,
+    "_": 4
+   },
+   "canonical": "{\"B\":3,\"_\":4,\"a\":2,\"b\":1}",
+   "sha256": "f31bf910f7cd3c3712ac9fce564535874c70451a95f0e886c40b144e668eb232"
+  },
+  {
+   "name": "nested",
+   "input": {
+    "z": {
+     "y": [
+      1,
+      2,
+      {
+       "x": null
+      }
+     ],
+     "a": true
+    },
+    "m": false
+   },
+   "canonical": "{\"m\":false,\"z\":{\"a\":true,\"y\":[1,2,{\"x\":null}]}}",
+   "sha256": "03a9c3b85eb1f9aa6291f80ec17c747e57b58540408ef824e97b37d746840af4"
+  },
+  {
+   "name": "ascii_escapes",
+   "input": "quote\" backslash\\ slash/ tab\t",
+   "canonical": "\"quote\\\" backslash\\\\ slash/ tab\\t\"",
+   "sha256": "24a10c4674f23546cbd5f6fd1de9a3cd9f15af3003fc65fc7e1aed2c634cdf44"
+  },
+  {
+   "name": "control_chars",
+   "input": "\u0000\u0001\b\t\n\f\r\u001f ",
+   "canonical": "\"\\u0000\\u0001\\b\\t\\n\\f\\r\\u001f \"",
+   "sha256": "8d408a9ca2f5e8dcda11f90071a7c8c4cd1553af5467568cb10517723fdb6623"
+  },
+  {
+   "name": "del_and_c1",
+   "input": "\u007f\u0080\u009f",
+   "canonical": "\"\u007f\u0080\u009f\"",
+   "sha256": "43faccc09a28058e9904d408a0b85e01355376077cb98e46bc49dca19af747d5"
+  },
+  {
+   "name": "line_separators",
+   "input": "a\u2028b\u2029c",
+   "canonical": "\"a\u2028b\u2029c\"",
+   "sha256": "18c6bee2c10cadf5dec772e4b216f9060a21814a302ce989e183178afcf43e1a"
+  },
+  {
+   "name": "non_ascii",
+   "input": "M\u00fcller & S\u00f6hne Ltd \u2014 caf\u00e9 \u00df",
+   "canonical": "\"M\u00fcller & S\u00f6hne Ltd \u2014 caf\u00e9 \u00df\"",
+   "sha256": "14c59c4cf9ef453c4041fb54fc09a4b1fe40ca7d1f14e1563b1deb6ec5639e45"
+  },
+  {
+   "name": "cjk",
+   "input": "\u682a\u5f0f\u4f1a\u793e\u30c6\u30b9\u30c8",
+   "canonical": "\"\u682a\u5f0f\u4f1a\u793e\u30c6\u30b9\u30c8\"",
+   "sha256": "d1d80bc2dad440ca85217e112b12958931f14abbb9aef7e423b44b949c6fcf8d"
+  },
+  {
+   "name": "astral",
+   "input": "smile \ud83d\ude00 and \ud800\udc00 end",
+   "canonical": "\"smile \ud83d\ude00 and \ud800\udc00 end\"",
+   "sha256": "d2b717dc61c5d2d5b68881aaeaba5f348c70fc24fcb459ebe2aa0676dc398b32"
+  },
+  {
+   "name": "key_order_utf16_units",
+   "input": {
+    "\uffff": 1,
+    "\ud800\udc00": 2,
+    "a": 3
+   },
+   "canonical": "{\"a\":3,\"\ud800\udc00\":2,\"\uffff\":1}",
+   "sha256": "6c75323f2e1c8dcea926319a73fbb3ab58b0f063893b8d5b5e5c7c126290cb67"
+  },
+  {
+   "name": "key_order_non_ascii",
+   "input": {
+    "\u00e9": 1,
+    "e": 2,
+    "z": 3,
+    "Z": 4
+   },
+   "canonical": "{\"Z\":4,\"e\":2,\"z\":3,\"\u00e9\":1}",
+   "sha256": "050da33fc8e0f5ca65fb8a5dba731c87873087a1749b8b77afe8fc82cf835448"
+  },
+  {
+   "name": "integers",
+   "input": [
+    0,
+    -1,
+    9007199254740991,
+    -9007199254740991,
+    10,
+    100
+   ],
+   "canonical": "[0,-1,9007199254740991,-9007199254740991,10,100]",
+   "sha256": "b771daed315b4c801f52da421742a2c7f35109f4a5be23fa01dc9d155d8e6e35"
+  },
+  {
+   "name": "booleans_and_null",
+   "input": [
+    true,
+    false,
+    null,
+    0,
+    1
+   ],
+   "canonical": "[true,false,null,0,1]",
+   "sha256": "3a9eb311928d1f0a520595963fd5c5ce54a891773ffabc6c33784e7dd4d4383a"
+  },
+  {
+   "name": "empty_strings",
+   "input": {
+    "": "",
+    "a": ""
+   },
+   "canonical": "{\"\":\"\",\"a\":\"\"}",
+   "sha256": "fbe4e26703d240bae8a4a033fce3ad82957023b76c9dcde9989565dfdbec8dd8"
+  },
+  {
+   "name": "nested_lists",
+   "input": [
+    [],
+    [
+     []
+    ],
+    [
+     [],
+     [
+      1
+     ]
+    ]
+   ],
+   "canonical": "[[],[[]],[[],[1]]]",
+   "sha256": "79e53e2c45daabb5a1a068d400110c792c51a223ae6d9378fddfcaa14aa656c8"
+  },
+  {
+   "name": "digest_body",
+   "input": {
+    "tool": "owners_of",
+    "args": {
+     "id": "c:ZZ000101",
+     "max_depth": 8
+    },
+    "ok": true,
+    "data": {
+     "tops": []
+    },
+    "evidence": {
+     "nodes": [],
+     "edges": []
+    },
+    "truncated": false,
+    "error": null,
+    "cypher_names": [
+     "owners_paths"
+    ]
+   },
+   "canonical": "{\"args\":{\"id\":\"c:ZZ000101\",\"max_depth\":8},\"cypher_names\":[\"owners_paths\"],\"data\":{\"tops\":[]},\"error\":null,\"evidence\":{\"edges\":[],\"nodes\":[]},\"ok\":true,\"tool\":\"owners_of\",\"truncated\":false}",
+   "sha256": "287a6b112d8f604fba43096c207626aee4e95b2158870ce3634f92da1660a254"
+  },
+  {
+   "name": "escaped_keys",
+   "input": {
+    "a\"b": 1,
+    "c\nd": 2,
+    "e\\f": 3
+   },
+   "canonical": "{\"a\\\"b\":1,\"c\\nd\":2,\"e\\\\f\":3}",
+   "sha256": "d7c22a0a8c0f115d66862a65b219e53b41a3b5ca1e0ee6114eb17407e073d21e"
+  },
+  {
+   "name": "combining_not_normalised",
+   "input": [
+    "e\u0301",
+    "\u00e9"
+   ],
+   "canonical": "[\"e\u0301\",\"\u00e9\"]",
+   "sha256": "d056a09c651dab55ceb8f30b349ec21de471bdf5ce4a94db7f29dc9594f54ec3"
+  }
+ ],
+ "negative": [
+  {
+   "name": "float",
+   "input_json": "1.5"
+  },
+  {
+   "name": "integer_beyond_2_53",
+   "input_json": "9007199254740993"
+  },
+  {
+   "name": "lone_surrogate",
+   "input_json": "\"\\ud800\""
+  }
+ ]
+}

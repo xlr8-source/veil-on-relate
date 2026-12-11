@@ -1,0 +1,84 @@
+/*
+ * The ask box and its dock. Reads the --input-* tokens (the picked look,
+ * round 2 option 2, neumorphic; the per-option data-input switch is gone). The chat task
+ * (S3f) puts the real input inside .ask-box; this file only styles the field. The ring sits on the wrapper and fades in
+ * with opacity. Shadows and glows never animate: focus swaps the shadow set at once.
+ */
+.ask-dock {
+  padding: var(--space-3);
+  background: var(--input-dock);
+  border-radius: var(--radius-panel);
+}
+
+.ask-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 var(--space-4);
+  background: var(--input-bg);
+  color: var(--input-text);
+  border-radius: var(--radius-control);
+  box-shadow: var(--input-shadow);
+  /* forced colours drops shadows, and turns a transparent outline into a system-colour edge */
+  outline: 1px solid transparent;
+}
+
+.ask-box input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: var(--lh-body);
+}
+
+.ask-box input::placeholder {
+  color: var(--input-placeholder);
+  opacity: 1;
+}
+
+/* the wrapper shows the ring, so the bare field shows none */
+.ask-box input:focus-visible {
+  outline: none;
+}
+
+.ask-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease-linear);
+}
+
+.ask-box:focus-within {
+  box-shadow: var(--input-shadow-focus);
+}
+
+.ask-box:focus-within::after {
+  opacity: 1;
+  /* WCAG 1.4.11: the ring is at full strength the moment the field is focused. Fading in would leave a frame (or a screenshot) at a few percent,
+     where the 2 px accent line measures well under 3 to 1. Leaving the field still fades out (the base rule above). */
+  transition: none;
+}
+
+/* Daily cap reached: the border only, with the cap message in words beside it. No opacity. */
+.ask-box[aria-disabled="true"],
+.ask-box:has(input:disabled) {
+  box-shadow: inset 0 0 0 1px var(--input-border);
+}
+
+/* the phone size: 16 px so the field does not trigger zoom */
+@media (max-width: 480px) {
+  .ask-box input {
+    font-size: 16px;
+  }
+}

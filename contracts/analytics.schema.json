@@ -1,0 +1,1395 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ubograph.invalid/contracts/analytics.schema.json",
+  "title": "ubograph analytics contract (PAGES-P0): insights, facts, runs, the query list and the feature list",
+  "description": "The three per-dataset artefacts of the Insights, Company and Built on Relate pages, and the two contract lists that name what Relate runs. Integers and strings only: no float anywhere (a whole-valued 2.0 is a float too, so readers must parse with floats refused). Every object is closed. A reach key (k:...), a UK register path or an officer edge never appears. Cross-references (every id a block names has a chip) are checked by the readers: web/src/analytics/parse.ts and tests/test_analytics_contract.py.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Insights"
+    },
+    {
+      "$ref": "#/$defs/Facts"
+    },
+    {
+      "$ref": "#/$defs/Runs"
+    },
+    {
+      "$ref": "#/$defs/Queries"
+    },
+    {
+      "$ref": "#/$defs/Features"
+    }
+  ],
+  "$defs": {
+    "Text": {
+      "type": "string",
+      "maxLength": 240,
+      "not": {
+        "pattern": "k:[a-z2-7]{26}|/officers/|/persons-with-significant-control/"
+      },
+      "description": "Any visible string. A reach key or a UK register path never appears in one."
+    },
+    "Date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "Sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "NodeId": {
+      "type": "string",
+      "pattern": "^[cep]:[A-Za-z0-9]{1,32}$"
+    },
+    "CompanyId": {
+      "type": "string",
+      "pattern": "^c:[A-Za-z0-9]{1,32}$"
+    },
+    "PersonId": {
+      "type": "string",
+      "pattern": "^p:[A-Za-z0-9]{1,32}$"
+    },
+    "EntityId": {
+      "type": "string",
+      "pattern": "^e:[A-Za-z0-9]{1,32}$"
+    },
+    "EdgeId": {
+      "type": "string",
+      "pattern": "^r:[A-Za-z0-9]{1,32}$",
+      "description": "Control edges only: no officer or maybe-same edge reaches these pages."
+    },
+    "Capability": {
+      "enum": [
+        "path_query",
+        "shortest_path",
+        "one_hop",
+        "index_lookup",
+        "vector_search",
+        "fulltext_search",
+        "aggregation",
+        "geospatial",
+        "read_only_guard"
+      ]
+    },
+    "CompanyQueryId": {
+      "enum": [
+        "company_facts",
+        "holders",
+        "owners",
+        "loops",
+        "outside",
+        "group",
+        "similar_names"
+      ]
+    },
+    "DatasetQueryId": {
+      "enum": [
+        "ubo_paths",
+        "cycles_all",
+        "offshore_paths",
+        "company_links",
+        "no_controller",
+        "counts",
+        "path",
+        "search"
+      ]
+    },
+    "QueryId": {
+      "enum": [
+        "company_facts",
+        "holders",
+        "owners",
+        "loops",
+        "outside",
+        "group",
+        "similar_names",
+        "ubo_paths",
+        "cycles_all",
+        "offshore_paths",
+        "company_links",
+        "no_controller",
+        "counts",
+        "path",
+        "search",
+        "officers_of",
+        "siblings",
+        "co_officed",
+        "holds_person",
+        "controls_down_person",
+        "roles_of_person",
+        "co_officers_person",
+        "holds_entity",
+        "controls_down_entity",
+        "roles_of_entity",
+        "co_officers_entity",
+        "shares_with_person",
+        "held_facts",
+        "holders_up_entity",
+        "entity_facts",
+        "country_peers"
+      ]
+    },
+    "DatasetRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "manifest_sha256",
+        "slice_rule"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "demo"
+          ]
+        },
+        "kind": {
+          "const": "invented"
+        },
+        "manifest_sha256": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "slice_rule": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "BandValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lo",
+        "hi",
+        "text"
+      ],
+      "properties": {
+        "lo": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "hi": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "text": {
+          "$ref": "#/$defs/Text"
+        }
+      }
+    },
+    "NodeChip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "text",
+        "sub",
+        "badge"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/NodeId"
+        },
+        "label": {
+          "enum": [
+            "Company",
+            "Entity",
+            "Person"
+          ]
+        },
+        "text": {
+          "$ref": "#/$defs/Text"
+        },
+        "sub": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "badge": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "EdgeChip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "src",
+        "dst",
+        "lo",
+        "hi",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/EdgeId"
+        },
+        "type": {
+          "const": "CONTROLS"
+        },
+        "src": {
+          "$ref": "#/$defs/NodeId"
+        },
+        "dst": {
+          "type": "string",
+          "pattern": "^[ce]:[A-Za-z0-9]{1,32}$"
+        },
+        "lo": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "hi": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "text": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "InsightCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "companies",
+        "persons",
+        "entities",
+        "controls",
+        "loops",
+        "companies_in_loops",
+        "offshore_companies",
+        "groups",
+        "no_identified_controller"
+      ],
+      "properties": {
+        "companies": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "persons": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "entities": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "controls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "loops": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "companies_in_loops": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "offshore_companies": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "groups": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "no_identified_controller": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "UboRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rank",
+        "person",
+        "companies",
+        "majority",
+        "items_total",
+        "items"
+      ],
+      "properties": {
+        "rank": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "person": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "key",
+            "text",
+            "sub"
+          ],
+          "properties": {
+            "key": {
+              "type": "string",
+              "pattern": "^(g[0-9]+|p:[A-Za-z0-9]{1,32})$"
+            },
+            "text": {
+              "$ref": "#/$defs/Text"
+            },
+            "sub": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Text"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        "companies": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "majority": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "items_total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "company",
+              "band",
+              "layers",
+              "majority"
+            ],
+            "properties": {
+              "company": {
+                "$ref": "#/$defs/CompanyId"
+              },
+              "band": {
+                "$ref": "#/$defs/BandValue"
+              },
+              "layers": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8
+              },
+              "majority": {
+                "type": "boolean"
+              }
+            }
+          },
+          "maxItems": 20
+        }
+      }
+    },
+    "LoopRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "size",
+        "nodes",
+        "edges"
+      ],
+      "properties": {
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CompanyId"
+          },
+          "minItems": 2,
+          "maxItems": 9
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EdgeId"
+          },
+          "minItems": 1,
+          "maxItems": 8
+        }
+      }
+    },
+    "OffshoreView": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "by_country",
+        "longest"
+      ],
+      "properties": {
+        "by_country": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "country",
+              "class",
+              "companies",
+              "owners"
+            ],
+            "properties": {
+              "country": {
+                "$ref": "#/$defs/Text"
+              },
+              "class": {
+                "enum": [
+                  "cd_ot",
+                  "foreign",
+                  "other"
+                ]
+              },
+              "companies": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "owners": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "maxItems": 9
+        },
+        "longest": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "top",
+              "company",
+              "nodes",
+              "edges",
+              "layers"
+            ],
+            "properties": {
+              "top": {
+                "$ref": "#/$defs/EntityId"
+              },
+              "company": {
+                "$ref": "#/$defs/CompanyId"
+              },
+              "nodes": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/NodeId"
+                },
+                "minItems": 2,
+                "maxItems": 9
+              },
+              "edges": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/EdgeId"
+                },
+                "minItems": 1,
+                "maxItems": 8
+              },
+              "layers": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8
+              }
+            }
+          },
+          "maxItems": 5
+        }
+      }
+    },
+    "GroupRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "label",
+        "members",
+        "sample",
+        "cut_below"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^G[0-9]+$"
+        },
+        "label": {
+          "$ref": "#/$defs/CompanyId"
+        },
+        "members": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "sample": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CompanyId"
+          },
+          "maxItems": 8
+        },
+        "cut_below": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "StatementRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "companies"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]{1,120}$"
+        },
+        "companies": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "Insights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "dataset",
+        "counts",
+        "nodes",
+        "edges",
+        "blocks"
+      ],
+      "properties": {
+        "format": {
+          "const": "ubograph-insights/1"
+        },
+        "dataset": {
+          "$ref": "#/$defs/DatasetRef"
+        },
+        "counts": {
+          "$ref": "#/$defs/InsightCounts"
+        },
+        "nodes": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/NodeId"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/NodeChip"
+          }
+        },
+        "edges": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/EdgeId"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/EdgeChip"
+          }
+        },
+        "blocks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ubo_ranking",
+            "loops",
+            "offshore",
+            "groups",
+            "unidentified"
+          ],
+          "properties": {
+            "ubo_ranking": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "query",
+                "status",
+                "total",
+                "notes",
+                "items"
+              ],
+              "properties": {
+                "id": {
+                  "const": "ubo_ranking"
+                },
+                "query": {
+                  "const": "ubo_paths"
+                },
+                "status": {
+                  "enum": [
+                    "ok",
+                    "empty"
+                  ]
+                },
+                "total": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "notes": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/Text"
+                  }
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/UboRow"
+                  },
+                  "maxItems": 10
+                }
+              }
+            },
+            "loops": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "query",
+                "status",
+                "total",
+                "notes",
+                "items"
+              ],
+              "properties": {
+                "id": {
+                  "const": "loops"
+                },
+                "query": {
+                  "const": "cycles_all"
+                },
+                "status": {
+                  "enum": [
+                    "ok",
+                    "empty"
+                  ]
+                },
+                "total": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "notes": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/Text"
+                  }
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/LoopRow"
+                  },
+                  "maxItems": 200
+                }
+              }
+            },
+            "offshore": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "query",
+                "status",
+                "total",
+                "notes",
+                "items"
+              ],
+              "properties": {
+                "id": {
+                  "const": "offshore"
+                },
+                "query": {
+                  "const": "offshore_paths"
+                },
+                "status": {
+                  "enum": [
+                    "ok",
+                    "empty"
+                  ]
+                },
+                "total": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "notes": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/Text"
+                  }
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/OffshoreView"
+                  },
+                  "maxItems": 1
+                }
+              }
+            },
+            "groups": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "query",
+                "status",
+                "total",
+                "notes",
+                "items"
+              ],
+              "properties": {
+                "id": {
+                  "const": "groups"
+                },
+                "query": {
+                  "const": "company_links"
+                },
+                "status": {
+                  "enum": [
+                    "ok",
+                    "empty"
+                  ]
+                },
+                "total": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "notes": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/Text"
+                  }
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/GroupRow"
+                  },
+                  "maxItems": 8
+                }
+              }
+            },
+            "unidentified": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "query",
+                "status",
+                "total",
+                "notes",
+                "items"
+              ],
+              "properties": {
+                "id": {
+                  "const": "unidentified"
+                },
+                "query": {
+                  "const": "no_controller"
+                },
+                "status": {
+                  "enum": [
+                    "ok",
+                    "empty"
+                  ]
+                },
+                "total": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "notes": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/Text"
+                  }
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/StatementRow"
+                  },
+                  "maxItems": 40
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "CompanyFacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "category",
+        "incorporated",
+        "sic",
+        "statements",
+        "address_shared",
+        "origin"
+      ],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/Text"
+        },
+        "category": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "incorporated": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sic": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          }
+        },
+        "statements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Text"
+          }
+        },
+        "address_shared": {
+          "enum": [
+            "1",
+            "2-4",
+            "5-19",
+            "20+",
+            null
+          ]
+        },
+        "origin": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "loop": {
+          "const": 1
+        },
+        "group": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/Text"
+            },
+            {
+              "type": "integer",
+              "minimum": 2
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "similar": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "$ref": "#/$defs/NodeId"
+              },
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "cut_below": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "Facts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "dataset",
+        "companies",
+        "persons",
+        "entities",
+        "reach"
+      ],
+      "properties": {
+        "format": {
+          "const": "ubograph-facts/1"
+        },
+        "dataset": {
+          "$ref": "#/$defs/DatasetRef"
+        },
+        "companies": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/CompanyId"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/CompanyFacts"
+          }
+        },
+        "persons": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/PersonId"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [],
+            "properties": {
+              "reach": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "not_ranked": {
+                "const": 1
+              },
+              "protected": {
+                "const": 1
+              }
+            }
+          }
+        },
+        "entities": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/EntityId"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [],
+            "properties": {
+              "unnamed": {
+                "const": 1
+              }
+            }
+          }
+        },
+        "reach": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[0-9]+$"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/PersonId"
+            },
+            "minItems": 2,
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "Runs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "dataset",
+        "engine",
+        "relate",
+        "where",
+        "at",
+        "dataset_runs",
+        "company_order",
+        "company_runs"
+      ],
+      "properties": {
+        "format": {
+          "const": "ubograph-relate-runs/1"
+        },
+        "dataset": {
+          "$ref": "#/$defs/DatasetRef"
+        },
+        "engine": {
+          "const": "relate-db"
+        },
+        "relate": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "where": {
+          "const": "build"
+        },
+        "at": {
+          "$ref": "#/$defs/Date"
+        },
+        "dataset_runs": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/DatasetQueryId"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "rows",
+              "us"
+            ],
+            "properties": {
+              "rows": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "us": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "dataset_params": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/DatasetQueryId"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "$ref": "#/$defs/Text"
+                }
+              ]
+            }
+          },
+          "description": "The parameters of the recorded one-example runs (path: a and b, search: q). Added for Orbit PAGES-UX Q2."
+        },
+        "company_order": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "company_facts"
+            },
+            {
+              "const": "holders"
+            },
+            {
+              "const": "owners"
+            },
+            {
+              "const": "loops"
+            },
+            {
+              "const": "outside"
+            },
+            {
+              "const": "group"
+            },
+            {
+              "const": "similar_names"
+            }
+          ],
+          "items": false,
+          "minItems": 7,
+          "maxItems": 7
+        },
+        "company_runs": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/CompanyId"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              ]
+            },
+            "minItems": 7,
+            "maxItems": 7
+          }
+        }
+      }
+    },
+    "Queries": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "items"
+      ],
+      "properties": {
+        "format": {
+          "const": "ubograph-analytics-queries/1"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "scope",
+              "capability",
+              "params",
+              "shaping"
+            ],
+            "oneOf": [
+              {
+                "required": [
+                  "text"
+                ],
+                "properties": {
+                  "text": true
+                }
+              },
+              {
+                "required": [
+                  "ref"
+                ],
+                "properties": {
+                  "ref": true
+                }
+              }
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/QueryId"
+              },
+              "scope": {
+                "enum": [
+                  "dataset",
+                  "company",
+                  "node"
+                ]
+              },
+              "capability": {
+                "$ref": "#/$defs/Capability"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 20
+              },
+              "ref": {
+                "type": "string",
+                "pattern": "^relate_templates\\.json#[a-z]+$"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": {
+                  "oneOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "shaping": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "minItems": 15,
+          "maxItems": 31
+        }
+      }
+    },
+    "Features": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "items"
+      ],
+      "properties": {
+        "format": {
+          "const": "ubograph-relate-features/1"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "feature",
+              "capability",
+              "queries",
+              "runs",
+              "proof",
+              "status"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z_]+$"
+              },
+              "feature": {
+                "$ref": "#/$defs/Text"
+              },
+              "capability": {
+                "$ref": "#/$defs/Capability"
+              },
+              "queries": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/QueryId"
+                }
+              },
+              "runs": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "tests",
+                    "build",
+                    "local",
+                    "tab"
+                  ]
+                },
+                "uniqueItems": true
+              },
+              "proof": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "status": {
+                "enum": [
+                  "shipped",
+                  "not_built"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

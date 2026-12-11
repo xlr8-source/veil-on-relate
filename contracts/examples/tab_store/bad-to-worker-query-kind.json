@@ -1,0 +1,13 @@
+{
+  "target": "to_worker",
+  "why": "kind is neither fixed nor free",
+  "schema_rejects": true,
+  "data": {
+    "v": 1,
+    "id": 1,
+    "op": "query",
+    "kind": "raw",
+    "text": "RETURN 1",
+    "params": {}
+  }
+}

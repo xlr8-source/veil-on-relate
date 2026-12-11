@@ -1,0 +1,85 @@
+{
+  "format": "ubograph-snapshot/1",
+  "name": "demo",
+  "kind": "invented",
+  "preset": "demo",
+  "created_at": "2026-11-16T00:00:00Z",
+  "builder": {
+    "version": "0.1.0",
+    "git_commit": null
+  },
+  "source": null,
+  "privacy": {
+    "persons": "scoped"
+  },
+  "vector": {
+    "fn": "tri-fnv1a-signed/1",
+    "dim": 128
+  },
+  "officers": {
+    "source": "invented",
+    "fetched_from": null,
+    "fetched_to": null,
+    "companies": {
+      "fetched": 483,
+      "not_fetched": 5,
+      "failed": 0
+    }
+  },
+  "files": [
+    {
+      "path": "nodes/Company.jsonl",
+      "kind": "node",
+      "label": "Company",
+      "rows": 488,
+      "sha256": "03f98599cb847b61989d6689edcd85c7519ff5a6b9851130b1803784fa79f60c"
+    },
+    {
+      "path": "nodes/Entity.jsonl",
+      "kind": "node",
+      "label": "Entity",
+      "rows": 69,
+      "sha256": "67954f37ecdc56d2564a0428a0c1e4bdbac6a902d7b46da53a688255385cb114"
+    },
+    {
+      "path": "nodes/Person.jsonl",
+      "kind": "node",
+      "label": "Person",
+      "rows": 243,
+      "sha256": "c5822b5d6128b5c0136ff360c0012069b9a84e4769519b0c093c592ade08a7ff"
+    },
+    {
+      "path": "rels/CONTROLS.jsonl",
+      "kind": "rel",
+      "label": "CONTROLS",
+      "rows": 491,
+      "sha256": "ae74d9cfab6ff4104d127cbcda03233af9fe24d3c44ade4f7a7e74ab06191845"
+    },
+    {
+      "path": "rels/MAYBE_SAME.jsonl",
+      "kind": "rel",
+      "label": "MAYBE_SAME",
+      "rows": 17,
+      "sha256": "8c5ce1fddfeae33ead256b7e764635664b9c315fca691818c3a02c36b9152e37"
+    },
+    {
+      "path": "rels/OFFICER_OF.jsonl",
+      "kind": "rel",
+      "label": "OFFICER_OF",
+      "rows": 218,
+      "sha256": "73b3d1b7ba34bdc9479b64ff44d2ccd4dd475cb25ce9a74e1c55eca2f440417b"
+    }
+  ],
+  "counts": {
+    "nodes": {
+      "Company": 488,
+      "Entity": 69,
+      "Person": 243
+    },
+    "rels": {
+      "CONTROLS": 491,
+      "MAYBE_SAME": 17,
+      "OFFICER_OF": 218
+    }
+  }
+}

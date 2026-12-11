@@ -1,0 +1,387 @@
+{
+  "format": "ubograph-ui/1",
+  "source": {
+    "kind": "step",
+    "tools": [
+      "cycles_of",
+      "siblings",
+      "view_compare",
+      "view_neighbourhood"
+    ],
+    "digests": [
+      "3b5f6f6781650643f3da49a2fb41a97e4083d24e66083fa120298c38c6dc43e5",
+      "e2b00e7ffaa11b794c8fa21eb55d2e46e15ebb455feebecf31d61aefffdecb7c",
+      "c786dac9fa482cfa8ec8c698727df15262ab6295e99ec6d7cc149b4829830a01",
+      "1bb776af80bd0f8e5a4a9f2994cdc1fc21c948720dd8b6fb1b6f1db6b5e477a0"
+    ]
+  },
+  "caption": "Three companies own each other in a loop.",
+  "components": [
+    {
+      "kind": "mini_graph",
+      "key": "c0",
+      "title": "Ownership loop",
+      "refs": {
+        "nodes": [
+          "c:ZZ000511",
+          "c:ZZ000512",
+          "c:ZZ000513"
+        ],
+        "edges": [
+          "r:511",
+          "r:512",
+          "r:513"
+        ]
+      },
+      "truncated": false,
+      "layout": "loop",
+      "nodes": [
+        {
+          "id": "c:ZZ000511",
+          "label": "Company",
+          "text": "Amber Wharf Ltd",
+          "sub": "ZZ000511",
+          "badge": null
+        },
+        {
+          "id": "c:ZZ000512",
+          "label": "Company",
+          "text": "Birch Wharf Ltd",
+          "sub": "ZZ000512",
+          "badge": null
+        },
+        {
+          "id": "c:ZZ000513",
+          "label": "Company",
+          "text": "Cobalt Wharf Ltd",
+          "sub": "ZZ000513",
+          "badge": null
+        }
+      ],
+      "edges": [
+        {
+          "id": "r:511",
+          "type": "CONTROLS",
+          "src": "c:ZZ000511",
+          "dst": "c:ZZ000512",
+          "lo": 5001,
+          "hi": 7499,
+          "text": "more than 50 and under 75 percent"
+        },
+        {
+          "id": "r:512",
+          "type": "CONTROLS",
+          "src": "c:ZZ000512",
+          "dst": "c:ZZ000513",
+          "lo": 5001,
+          "hi": 7499,
+          "text": "more than 50 and under 75 percent"
+        },
+        {
+          "id": "r:513",
+          "type": "CONTROLS",
+          "src": "c:ZZ000513",
+          "dst": "c:ZZ000511",
+          "lo": 5001,
+          "hi": 7499,
+          "text": "more than 50 and under 75 percent"
+        }
+      ],
+      "focus": "c:ZZ000511",
+      "groups": null
+    },
+    {
+      "kind": "mini_graph",
+      "key": "c1",
+      "title": "Related companies",
+      "refs": {
+        "nodes": [
+          "c:ZZ000501",
+          "c:ZZ000502",
+          "c:ZZ000503"
+        ],
+        "edges": [
+          "r:503",
+          "r:505"
+        ]
+      },
+      "truncated": false,
+      "layout": "tree",
+      "nodes": [
+        {
+          "id": "c:ZZ000502",
+          "label": "Company",
+          "text": "Hollow Oak Group Ltd",
+          "sub": "ZZ000502",
+          "badge": null
+        },
+        {
+          "id": "c:ZZ000501",
+          "label": "Company",
+          "text": "Brindle Mill Foods Ltd",
+          "sub": "ZZ000501",
+          "badge": "You asked"
+        },
+        {
+          "id": "c:ZZ000503",
+          "label": "Company",
+          "text": "Fennel Quay Trading Ltd",
+          "sub": "ZZ000503",
+          "badge": null
+        }
+      ],
+      "edges": [
+        {
+          "id": "r:503",
+          "type": "CONTROLS",
+          "src": "c:ZZ000502",
+          "dst": "c:ZZ000501",
+          "lo": 5001,
+          "hi": 7499,
+          "text": "more than 50 and under 75 percent"
+        },
+        {
+          "id": "r:505",
+          "type": "CONTROLS",
+          "src": "c:ZZ000502",
+          "dst": "c:ZZ000503",
+          "lo": 2501,
+          "hi": 5000,
+          "text": "more than 25 up to 50 percent"
+        }
+      ],
+      "focus": "c:ZZ000502",
+      "groups": [
+        [
+          "c:ZZ000502",
+          [
+            "c:ZZ000501",
+            "c:ZZ000503"
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "mini_graph",
+      "key": "c2",
+      "title": "Side by side",
+      "refs": {
+        "nodes": [
+          "c:ZZ000501",
+          "c:ZZ000502",
+          "c:ZZ000503"
+        ],
+        "edges": [
+          "r:503",
+          "r:505"
+        ]
+      },
+      "truncated": false,
+      "layout": "columns",
+      "nodes": [
+        {
+          "id": "c:ZZ000501",
+          "label": "Company",
+          "text": "Brindle Mill Foods Ltd",
+          "sub": "ZZ000501",
+          "badge": "You asked"
+        },
+        {
+          "id": "c:ZZ000502",
+          "label": "Company",
+          "text": "Hollow Oak Group Ltd",
+          "sub": "ZZ000502",
+          "badge": null
+        },
+        {
+          "id": "c:ZZ000503",
+          "label": "Company",
+          "text": "Fennel Quay Trading Ltd",
+          "sub": "ZZ000503",
+          "badge": null
+        }
+      ],
+      "edges": [
+        {
+          "id": "r:503",
+          "type": "CONTROLS",
+          "src": "c:ZZ000502",
+          "dst": "c:ZZ000501",
+          "lo": 5001,
+          "hi": 7499,
+          "text": "more than 50 and under 75 percent"
+        },
+        {
+          "id": "r:505",
+          "type": "CONTROLS",
+          "src": "c:ZZ000502",
+          "dst": "c:ZZ000503",
+          "lo": 2501,
+          "hi": 5000,
+          "text": "more than 25 up to 50 percent"
+        }
+      ],
+      "focus": null,
+      "groups": null
+    },
+    {
+      "kind": "mini_graph",
+      "key": "c3",
+      "title": "Neighbourhood",
+      "refs": {
+        "nodes": [
+          "c:ZZ000501",
+          "c:ZZ000502",
+          "e:E501",
+          "p:P501",
+          "p:P502",
+          "p:P503"
+        ],
+        "edges": [
+          "o:501",
+          "r:501",
+          "r:502",
+          "r:503",
+          "r:504"
+        ]
+      },
+      "truncated": false,
+      "layout": "force",
+      "nodes": [
+        {
+          "id": "p:P501",
+          "label": "Person",
+          "text": "Jane D.",
+          "sub": "British, lives in Jersey",
+          "badge": "Top"
+        },
+        {
+          "id": "e:E501",
+          "label": "Entity",
+          "text": "Tamarisk Holdings Limited",
+          "sub": "Entity, Jersey",
+          "badge": "Outside the UK"
+        },
+        {
+          "id": "c:ZZ000502",
+          "label": "Company",
+          "text": "Hollow Oak Group Ltd",
+          "sub": "ZZ000502",
+          "badge": null
+        },
+        {
+          "id": "c:ZZ000501",
+          "label": "Company",
+          "text": "Brindle Mill Foods Ltd",
+          "sub": "ZZ000501",
+          "badge": "You asked"
+        },
+        {
+          "id": "p:P502",
+          "label": "Person",
+          "text": "Omar K.",
+          "sub": "Moroccan, lives in United Kingdom",
+          "badge": null
+        },
+        {
+          "id": "p:P503",
+          "label": "Person",
+          "text": "Lena V.",
+          "sub": "Dutch, lives in Netherlands",
+          "badge": null
+        }
+      ],
+      "edges": [
+        {
+          "id": "r:501",
+          "type": "CONTROLS",
+          "src": "p:P501",
+          "dst": "c:ZZ000502",
+          "lo": 5001,
+          "hi": 7499,
+          "text": "more than 50 and under 75 percent"
+        },
+        {
+          "id": "r:502",
+          "type": "CONTROLS",
+          "src": "e:E501",
+          "dst": "c:ZZ000502",
+          "lo": 2501,
+          "hi": 5000,
+          "text": "more than 25 up to 50 percent"
+        },
+        {
+          "id": "r:503",
+          "type": "CONTROLS",
+          "src": "c:ZZ000502",
+          "dst": "c:ZZ000501",
+          "lo": 5001,
+          "hi": 7499,
+          "text": "more than 50 and under 75 percent"
+        },
+        {
+          "id": "r:504",
+          "type": "CONTROLS",
+          "src": "p:P502",
+          "dst": "c:ZZ000501",
+          "lo": 2501,
+          "hi": 5000,
+          "text": "more than 25 up to 50 percent"
+        },
+        {
+          "id": "o:501",
+          "type": "OFFICER_OF",
+          "src": "p:P503",
+          "dst": "c:ZZ000501",
+          "lo": null,
+          "hi": null,
+          "text": null
+        }
+      ],
+      "focus": "c:ZZ000501",
+      "groups": null
+    },
+    {
+      "kind": "cypher_block",
+      "key": "c4",
+      "title": "Cypher",
+      "refs": {
+        "nodes": [],
+        "edges": []
+      },
+      "truncated": false,
+      "queries": [
+        {
+          "name": "cycles_of",
+          "text": "MATCH p = (c:Company {id: $id})-[:CONTROLS*2..6]->(c)\nRETURN p LIMIT 20",
+          "params": {
+            "id": "c:ZZ000511"
+          },
+          "params_cut": [],
+          "origin": "typed",
+          "count": 1
+        }
+      ],
+      "shaping": [],
+      "copy_text": "// cycles_of\n// params: {\"id\":\"c:ZZ000511\"}\nMATCH p = (c:Company {id: $id})-[:CONTROLS*2..6]->(c)\nRETURN p LIMIT 20",
+      "none_reason": null
+    }
+  ],
+  "sync": {
+    "highlight": {
+      "nodes": [
+        "c:ZZ000511",
+        "c:ZZ000512",
+        "c:ZZ000513"
+      ],
+      "edges": [
+        "r:511",
+        "r:512",
+        "r:513"
+      ]
+    },
+    "glow": [],
+    "focus": null
+  },
+  "mascot": null
+}

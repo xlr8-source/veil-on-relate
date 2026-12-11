@@ -1,0 +1,227 @@
+{
+  "envelope": {
+    "schema": "ubograph-envelope/1",
+    "tool": "owners_of",
+    "args": {
+      "company": "c:ZZ000501"
+    },
+    "ok": true,
+    "data": {
+      "company": "c:ZZ000501",
+      "owners": [
+        "c:ZZ000502",
+        "p:P502"
+      ]
+    },
+    "evidence": {
+      "nodes": [
+        {
+          "id": "c:ZZ000501",
+          "label": "Company",
+          "name": "Brindle Mill Foods Ltd",
+          "number": "ZZ000501",
+          "status": "active"
+        },
+        {
+          "id": "c:ZZ000502",
+          "label": "Company",
+          "name": "Hollow Oak Group Ltd",
+          "number": "ZZ000502",
+          "status": "active"
+        },
+        {
+          "id": "e:E501",
+          "label": "Entity",
+          "kind": "corporate",
+          "name": "Tamarisk Holdings Limited",
+          "country": "Jersey",
+          "country_class": "cd_ot",
+          "reg_number": null
+        },
+        {
+          "id": "p:P501",
+          "label": "Person",
+          "display": "Jane D.",
+          "kind": "individual"
+        },
+        {
+          "id": "p:P502",
+          "label": "Person",
+          "display": "Omar K.",
+          "kind": "individual"
+        }
+      ],
+      "edges": [
+        {
+          "id": "r:501",
+          "type": "CONTROLS",
+          "src": "p:P501",
+          "dst": "c:ZZ000502",
+          "strength": 3
+        },
+        {
+          "id": "r:502",
+          "type": "CONTROLS",
+          "src": "e:E501",
+          "dst": "c:ZZ000502",
+          "strength": 1
+        },
+        {
+          "id": "r:503",
+          "type": "CONTROLS",
+          "src": "c:ZZ000502",
+          "dst": "c:ZZ000501",
+          "strength": 3
+        },
+        {
+          "id": "r:504",
+          "type": "CONTROLS",
+          "src": "p:P502",
+          "dst": "c:ZZ000501",
+          "strength": 1
+        }
+      ]
+    },
+    "truncated": false,
+    "cypher": [
+      {
+        "name": "owners_of",
+        "text": "MATCH (s)-[r:CONTROLS]->(c:Company {number: $number})\nRETURN s, r",
+        "params": {
+          "number": "ZZ000501"
+        }
+      }
+    ],
+    "elapsed_ms": 5,
+    "error": null
+  },
+  "ui": {
+    "format": "ubograph-ui/1",
+    "source": {
+      "kind": "tool",
+      "tools": [
+        "owners_of"
+      ],
+      "digests": [
+        "2df70d13265c91ee13ee4757c8a96f2b2e2257ef455449ed1bc8dbd041dc7dad"
+      ]
+    },
+    "caption": "Who controls Brindle Mill Foods Ltd.",
+    "components": [
+      {
+        "kind": "chain_card",
+        "key": "c0",
+        "title": "Who controls it",
+        "refs": {
+          "nodes": [
+            "c:ZZ000501",
+            "c:ZZ000502",
+            "p:P501"
+          ],
+          "edges": [
+            "r:501",
+            "r:503"
+          ]
+        },
+        "truncated": false,
+        "variant": "owners",
+        "reason": null,
+        "layers": 2,
+        "hops": [
+          {
+            "node": {
+              "id": "p:P501",
+              "label": "Person",
+              "text": "Jane D.",
+              "sub": "British, lives in Jersey",
+              "badge": "Top"
+            },
+            "edge": {
+              "id": "r:501",
+              "type": "CONTROLS",
+              "src": "p:P501",
+              "dst": "c:ZZ000502",
+              "lo": 7500,
+              "hi": 10000,
+              "text": "75 percent or more"
+            }
+          },
+          {
+            "node": {
+              "id": "c:ZZ000502",
+              "label": "Company",
+              "text": "Hollow Oak Group Ltd",
+              "sub": "ZZ000502",
+              "badge": null
+            },
+            "edge": {
+              "id": "r:503",
+              "type": "CONTROLS",
+              "src": "c:ZZ000502",
+              "dst": "c:ZZ000501",
+              "lo": 7500,
+              "hi": 10000,
+              "text": "75 percent or more"
+            }
+          },
+          {
+            "node": {
+              "id": "c:ZZ000501",
+              "label": "Company",
+              "text": "Brindle Mill Foods Ltd",
+              "sub": "ZZ000501",
+              "badge": "You asked"
+            },
+            "edge": null
+          }
+        ],
+        "effective": {
+          "lo": 7500,
+          "hi": 10000,
+          "text": "between 75 and 100 percent"
+        }
+      },
+      {
+        "kind": "cypher_block",
+        "key": "c1",
+        "title": "Cypher",
+        "refs": {
+          "nodes": [],
+          "edges": []
+        },
+        "truncated": false,
+        "queries": [
+          {
+            "name": "owners_of",
+            "text": "MATCH (s)-[r:CONTROLS]->(c:Company {number: $number})\nRETURN s, r",
+            "params": {
+              "number": "ZZ000501"
+            },
+            "params_cut": [],
+            "origin": "typed",
+            "count": 1
+          }
+        ],
+        "shaping": [],
+        "copy_text": "// owners_of\n// params: {\"number\":\"ZZ000501\"}\nMATCH (s)-[r:CONTROLS]->(c:Company {number: $number})\nRETURN s, r",
+        "none_reason": null
+      }
+    ],
+    "sync": {
+      "highlight": {
+        "nodes": [
+          "c:ZZ000501",
+          "c:ZZ000502",
+          "p:P501"
+        ],
+        "edges": [
+          "r:501",
+          "r:503"
+        ]
+      },
+      "glow": [],
+      "focus": "c:ZZ000501"
+    },
+    "mascot": null
+  }
+}

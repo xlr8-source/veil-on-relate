@@ -1,0 +1,142 @@
+{
+ "format": "ubograph-views/1",
+ "views": {
+  "owners_of": { "detail": ["stake", "through", "test", "layers", "path"], "lead": "{total} owners trace to {subject}.", "lead_one": "One owner traces to {subject}.",
+    "lead_chain": "{owner} {verb} {subject} through {through}: {links} links, each {band}.",
+    "lead_direct": "{owner} {verb} {subject} directly, with {band}.",
+    "verb_controls": "controls", "verb_traces": "traces to" },
+  "path_between": { "lead": "An ownership path links them in {steps} steps.", "lead_one": "An ownership path links them." },
+  "cycles_of": { "lead": "{subject} sits in {total} ownership loops.", "lead_one": "{subject} sits in one ownership loop." },
+  "outside_uk": { "detail": ["country", "layers"], "lead": "{total} holders outside the UK trace to {subject}.", "lead_one": "One holder outside the UK traces to {subject}." },
+  "group_of": { "detail": ["hops"], "lead": "{total} companies share a holder with {subject}.", "lead_one": "One company shares a holder with {subject}." },
+  "top_owners": { "value": "held", "lead": "{first} holds the most companies directly, with {value}." },
+  "top_officers": { "lead": "{first} is an officer of the most companies, with {value}." },
+  "loops_anywhere": { "lead": "{total} ownership loops in this data.", "lead_one": "One ownership loop in this data." },
+  "held_outside_uk": { "lead": "{total} companies are held from outside the UK.", "lead_one": "One company is held from outside the UK." },
+  "suggest_companies": { "lead": "{total} companies to open first.", "lead_one": "One company to open first." },
+  "neighbours_of": { "lead": "{subject} has {total} links.", "lead_one": "{subject} has one link." },
+  "insight_flags": { "detail": ["findings", "flags"], "lead": "{total} results.", "lead_one": "One result." },
+  "owner_view": { "lead": "{subject} holds or serves {total} companies.", "lead_one": "{subject} holds or serves one company." },
+  "company_view": { "lead": "{subject} has {total} links in this data, counting holders, holdings, sister companies and officers together.", "lead_one": "{subject} has one link in this data: a holder, holding, sister company or officer." },
+  "dataset_stats": { "lead": "The facts of the data on this page." },
+  "find_anyone": { "lead": "{total} matches.", "lead_one": "One match: {first}." },
+  "read_cypher": { "lead": "The query found {total} results.", "lead_one": "The query found one result." }
+ },
+ "fallback": { "lead": "{total} results.", "lead_one": "One result." },
+ "owner_controllers": { "title": "Who holds these companies", "holds": "holds {company}" },
+ "profile": {
+  "chain": "Control chain", "owners_of": "Owners up the chain", "outside_uk": "Owners outside the UK", "cycles_of": "Ownership loops", "insight_flags": "Red flags",
+  "parts": {
+   "holders": { "link": "holds this one", "title": "Direct holders" },
+   "holdings": { "link": "is held by this one", "title": "Direct holdings" },
+   "officers": { "link": "is an officer of this one", "title": "Officers" },
+   "sisters": { "link": "is held by a holder of this one", "title": "Sister companies" }
+  },
+  "order": {
+   "overview": ["tiles", "facts", "chain", "owners", "holders", "holdings", "officers", "sisters", "outside", "loops", "flags", "next"],
+   "flags": ["flags", "loops", "outside", "chain", "owners", "next"]
+  },
+  "stats": {
+   "scope": "Counted in this data, within 8 layers.",
+   "items": [
+    { "part": "owners", "label": "owners up the chain" }, { "part": "holders", "label": "direct holders" },
+    { "part": "holdings", "label": "direct holdings" }, { "part": "officers", "label": "officers" }
+   ]
+  },
+  "flags_lead": {
+   "many": "{total} companies linked to {subject} carry Insights flags.",
+   "one": "One company linked to {subject} carries Insights flags.",
+   "none": "No Insights flags on companies linked to {subject}."
+  }
+ },
+ "summary": {
+  "company": { "is": "{name} is a company", "status": ", filed as {status}", "incorporated": ", incorporated in {year}", "sector": ", in the {sector} sector", "sectors": ", in these sectors: {sector}" },
+  "entity": { "is": "{name} is an entity", "country": " registered in {country}" },
+  "person": { "is": "{name} is a person" },
+  "company_links": {
+   "has": "{name} has {list}.", "none": "{name} has no holders, holdings, sister companies or officers in this data.", "it": "It",
+   "holders": ["{n} direct holder", "{n} direct holders"], "holdings": ["{n} direct holding", "{n} direct holdings"],
+   "sisters": ["{n} sister company", "{n} sister companies"], "officers": ["{n} officer", "{n} officers"]
+  },
+  "node_links": {
+   "has": "{name} {list}.", "none": "{name} has no holdings, offices or holders in this data.",
+   "holds": ["holds {n} company directly", "holds {n} companies directly"], "offices": ["is an officer of {n} company", "is an officer of {n} companies"],
+   "holders": ["is held by {n} owner", "is held by {n} owners"]
+  },
+  "at_least": "{n} or more",
+  "top_one": "Above it, the chain ends at {owner}, {reach}.",
+  "top_many": "The first of {n} listed owners is {owner}, {reach}.",
+  "reach_one": "one link up, with {band}",
+  "reach_many": "{links} links up, each {band}",
+  "reach_plain": "{links} links up",
+  "largest": "The largest stake is in {company}, with {band}.",
+  "flags": { "none": "It carries no Insights flags.", "one": "It carries one Insights flag.", "many": "It carries {n} Insights flags." },
+  "whole": {
+   "nodes": "This data holds {companies} companies, {people} people and {entities} entities; {control} ownership links and {officers} officer links join them.",
+   "hub_holder": "{holder} holds the most companies directly, {held}", "hub_officer": "{officer} is an officer of the most, {served}",
+   "loops": ["It has {n} ownership loop", "It has {n} ownership loops"],
+   "outside": ["{n} company is held from outside the UK", "{n} companies are held from outside the UK"], "loops_outside": "{loops}, and {outside}.",
+   "countries": ["Owners are registered in {n} country.", "Owners are registered in {n} countries."]
+  }
+ },
+ "facts": {
+  "labels": { "status": "Filed status", "incorporated": "Incorporated", "accounts": "Accounts", "activity": "Activity", "sic": "SIC code", "address_shared": "Companies at this address" }
+ },
+ "compare": {
+  "company_view": [
+   { "id": "owners", "label": "Owners up the chain" }, { "id": "holders", "label": "Direct holders" }, { "id": "holdings", "label": "Direct holdings" },
+   { "id": "officers", "label": "Officers" }, { "id": "sisters", "label": "Sister companies" }, { "id": "status", "label": "Filed status" }, { "id": "incorporated", "label": "Incorporated" }
+  ],
+  "owners_of": [{ "id": "owners", "label": "Owners up the chain" }],
+  "owner_view": [{ "id": "holdings", "label": "Holdings" }, { "id": "offices", "label": "Offices" }]
+ },
+ "next": {
+  "title": "Ask next", "try": "Try asking", "typo": "Did you mean",
+  "owner_holds": "What does {name} hold?", "sisters": "Which companies share a holder with {subject}?",
+  "loops": "Show the ownership loops of {subject}", "overview": "Tell me everything about {name}"
+ },
+ "breakdown": {
+  "no_tab": "Charts need the read-only Relate store in this tab.",
+  "unit": "companies",
+  "not_stated": "Not stated",
+  "others": "Others ({n} {groups})",
+  "decade": "{d}s",
+  "links": "{n} links",
+  "address": { "1": "Own address", "2-4": "2 to 4", "5-19": "5 to 19", "20+": "20 or more", "Missing": "Not stated" },
+  "by": {
+   "country": {
+    "title": "Companies held from outside the UK, by country", "column": "Country", "groups": "places",
+    "scope": "Companies reached through up to 8 control links by an owner outside the UK, counted in each country. A company held from two countries counts in each.",
+    "unknown": "{n} more companies have an owner outside the UK whose country is not stated.", "unknown_one": "One more company has an owner outside the UK whose country is not stated.",
+    "empty": "No owner outside the UK in this file."
+   },
+   "sector": {
+    "title": "Companies by sector", "column": "Sector", "groups": "sectors",
+    "scope": "Companies by the section of their SIC codes. A company with codes in two sections counts in each.",
+    "empty": "No companies in this file."
+   },
+   "status": {
+    "title": "Companies by filed status", "column": "Status", "groups": "statuses",
+    "scope": "All companies in this file, by their filed status.",
+    "empty": "No companies in this file."
+   },
+   "year": {
+    "title": "Companies by decade of incorporation", "column": "Decade", "groups": "decades",
+    "scope": "All companies in this file, by the decade they were incorporated. A company with no date is counted as Not stated.",
+    "empty": "No companies in this file."
+   },
+   "depth": {
+    "title": "Companies by longest control chain", "column": "Longest chain", "groups": "lengths",
+    "scope": "Companies with a chain of {min} links or more from a person, by the longest such chain.",
+    "empty": "No company in this file has a chain of {min} links or more from a person."
+   },
+   "address": {
+    "title": "Companies by shared registered address", "column": "Companies at the address", "groups": "groups",
+    "scope": "All companies in this file, by how many companies share their registered address.",
+    "empty": "No companies in this file."
+   }
+  }
+ },
+ "empty": "None in this data.",
+ "near": "Did you mean {names}?"
+}

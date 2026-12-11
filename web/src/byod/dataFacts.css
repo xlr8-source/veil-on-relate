@@ -1,0 +1,28 @@
+/* The "?" button and its box (OWNER-963). The button is drawn by saveCase.css (it is one of the Save case group's own buttons, icon only, 32 px, 44 px on touch and in the phone
+   sheet bar). OWNER-987 (owner #987): the box hangs from the "?" itself, not from the whole group; OWNER-1001 (owner #1001) lifted that into hang.css, shared with Save case and Saved cases:
+   the anchor wrapper (.hang), the box's place, border, fill and shadow, and the pointer. This sheet keeps what is the "?" box's own: its size and its contents. Gaps are 4 px steps. */
+.data-facts-btn { width: 32px; padding: 0; }
+.data-facts-btn[aria-expanded="true"] { background: var(--live-strong); color: var(--on-live-strong); }
+/* more specific than the group's hover wash (.explore-save-btn:hover::before), so the order of the two sheets does not matter */
+.explore-save-btn.data-facts-btn[aria-expanded="true"]::before { opacity: 0; }
+.data-facts-popover {
+  display: grid;
+  gap: var(--space-3);
+  width: min(19rem, calc(100vw - 2 * var(--space-3)));
+  max-height: min(24rem, 60dvh);
+  overflow-y: auto;
+  padding: var(--space-4);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  white-space: normal;
+}
+.data-facts-popover[hidden] { display: none; }
+.data-facts-popover p, .data-facts-popover dl { margin: 0; }
+.data-facts-name { min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.data-facts-tag { color: var(--muted); }
+.data-facts-list { display: grid; gap: var(--space-2); }
+.data-facts-row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); }
+.data-facts-row dt { color: var(--muted); }
+.data-facts-row dd { margin: 0; min-width: 0; font-variant-numeric: tabular-nums; text-align: right; overflow-wrap: anywhere; }
+.data-facts-privacy { padding-top: var(--space-3); border-top: 1px solid var(--hair); color: var(--muted); }
+@media (forced-colors: active) { .data-facts-btn[aria-expanded="true"] { background: Highlight; color: HighlightText; border-color: Highlight; forced-color-adjust: none; } }

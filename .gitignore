@@ -1,0 +1,40 @@
+# Factory run files stay local (private handles, briefs, references)
+.factory/
+.factory/research/*.html
+.factory/refs/
+.factory/spike/
+
+# Python
+/.venv
+__pycache__/
+.pytest_cache/
+*.egg-info/
+
+# Keys and local settings: never tracked
+.env
+.env.*
+!.env.example
+*.key
+ch-api-key*
+.dev.vars
+.wrangler/
+
+# Working data lives outside the repo ($UBOGRAPH_DATA_DIR, default ~/relate-data).
+# This line is only a safety net in case someone points the variable inside the repo.
+/data/
+
+# Real builds (invented demo and tiny stay tracked)
+/snapshots/real-*/
+/store/real-*/
+/store/.old-*/
+/store/.tmp-*/
+/runs/real/
+/eval/real/
+
+# Browser smoke tool
+/tools/wasm-smoke/node_modules/
+
+# Web app: installed packages and build output (the lockfile web/package-lock.json is tracked)
+/web/node_modules/
+/tools/deploy/node_modules/
+/web/dist*/

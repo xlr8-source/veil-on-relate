@@ -1,0 +1,17 @@
+{"basis":"name_trigram","dst":"c:ZZ030062","id":"m:001","score":1000,"src":"e:W0083"}
+{"basis":"name_trigram","dst":"c:ZZ030066","id":"m:002","score":856,"src":"e:W0084"}
+{"basis":"name_trigram","dst":"c:ZZ030070","id":"m:003","score":1000,"src":"e:W0085"}
+{"basis":"name_trigram","dst":"c:ZZ030074","id":"m:004","score":818,"src":"e:W0086"}
+{"basis":"name_trigram","dst":"c:ZZ030078","id":"m:005","score":857,"src":"e:W0087"}
+{"basis":"name_trigram","dst":"c:ZZ030082","id":"m:006","score":1000,"src":"e:W0088"}
+{"basis":"name_trigram","dst":"c:ZZ030094","id":"m:009","score":1000,"src":"e:W0091"}
+{"basis":"name_trigram","dst":"c:ZZ030062","id":"m:026","score":890,"src":"e:W0108"}
+{"basis":"name_trigram","dst":"c:ZZ030066","id":"m:027","score":1000,"src":"e:W0109"}
+{"basis":"name_trigram","dst":"c:ZZ030070","id":"m:028","score":910,"src":"e:W0110"}
+{"basis":"name_trigram","dst":"c:ZZ030074","id":"m:029","score":856,"src":"e:W0111"}
+{"basis":"name_trigram","dst":"c:ZZ030078","id":"m:030","score":1000,"src":"e:W0112"}
+{"basis":"name_trigram","dst":"c:ZZ030082","id":"m:031","score":810,"src":"e:W0113"}
+{"basis":"name_trigram","dst":"c:ZZ030094","id":"m:034","score":857,"src":"e:W0116"}
+{"basis":"number","dst":"c:ZZ030002","id":"m:036","score":1000,"src":"e:W0118"}
+{"basis":"number","dst":"c:ZZ031508","id":"m:040","score":1000,"src":"e:W0122"}
+{"basis":"number","dst":"c:ZZ030331","id":"m:041","score":1000,"src":"e:W0123"}

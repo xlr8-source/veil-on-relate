@@ -1,0 +1,466 @@
+{
+  "format": "ubograph-ui/1",
+  "source": {
+    "kind": "step",
+    "tools": [
+      "find_company",
+      "view_ubo",
+      "describe",
+      "signals",
+      "read_cypher"
+    ],
+    "digests": [
+      "8a9076e3659369b6751194cdca99f816b0a1cc9d706ee387303fafb402a07ad1",
+      "dcfd3d24ff2b46a33de6ea56ddd66e9eb55f6dc6aad4e691cbfe9688f26fb076",
+      "91501bf9d3eda71c98e5fc99f1b8e665770f234ec54a8b59ab670f9630fc8456",
+      "8aea22fd3aa59203fea11cdeda65d4338ea8695c4b00585dc23aad6f6fedc941",
+      "042f4a8216dedbcfcdd72095b867a66b86008767cdabe533b634062c1984fe22"
+    ]
+  },
+  "caption": "Jane D. ranks first in this view.",
+  "components": [
+    {
+      "kind": "table",
+      "key": "c0",
+      "title": "Matches",
+      "refs": {
+        "nodes": [
+          "c:ZZ000501",
+          "c:ZZ000503"
+        ],
+        "edges": []
+      },
+      "truncated": false,
+      "variant": "list",
+      "columns": [
+        {
+          "key": "rank",
+          "label": "Rank",
+          "type": "rank",
+          "sortable": false
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "node",
+          "sortable": true
+        },
+        {
+          "key": "number",
+          "label": "Number",
+          "type": "text",
+          "sortable": true
+        }
+      ],
+      "rows": [
+        {
+          "key": "m0",
+          "node": "c:ZZ000501",
+          "cells": {
+            "rank": 1,
+            "name": {
+              "id": "c:ZZ000501",
+              "label": "Company",
+              "text": "Brindle Mill Foods Ltd",
+              "sub": "ZZ000501",
+              "badge": "You asked"
+            },
+            "number": "ZZ000501"
+          },
+          "on_click": {
+            "do": "run",
+            "command": {
+              "op": "focus",
+              "node": {
+                "id": "c:ZZ000501"
+              }
+            }
+          },
+          "on_hover": null
+        },
+        {
+          "key": "m1",
+          "node": "c:ZZ000503",
+          "cells": {
+            "rank": 2,
+            "name": {
+              "id": "c:ZZ000503",
+              "label": "Company",
+              "text": "Fennel Quay Trading Ltd",
+              "sub": "ZZ000503",
+              "badge": null
+            },
+            "number": "ZZ000503"
+          },
+          "on_click": {
+            "do": "run",
+            "command": {
+              "op": "focus",
+              "node": {
+                "id": "c:ZZ000503"
+              }
+            }
+          },
+          "on_hover": null
+        }
+      ],
+      "sort": {
+        "key": "rank",
+        "order": "asc"
+      },
+      "total": 2
+    },
+    {
+      "kind": "table",
+      "key": "c1",
+      "title": "Ranked by effective control",
+      "refs": {
+        "nodes": [
+          "p:P501",
+          "p:P502"
+        ],
+        "edges": [
+          "r:501",
+          "r:504"
+        ]
+      },
+      "truncated": false,
+      "variant": "ranked",
+      "columns": [
+        {
+          "key": "rank",
+          "label": "Rank",
+          "type": "rank",
+          "sortable": true
+        },
+        {
+          "key": "who",
+          "label": "Who",
+          "type": "node",
+          "sortable": true
+        },
+        {
+          "key": "stake",
+          "label": "Own stake",
+          "type": "band",
+          "sortable": true
+        }
+      ],
+      "rows": [
+        {
+          "key": "p0",
+          "node": "p:P501",
+          "cells": {
+            "rank": 1,
+            "who": {
+              "id": "p:P501",
+              "label": "Person",
+              "text": "Jane D. of Hollow Oak Group Ltd",
+              "sub": "British, lives in Jersey",
+              "badge": null
+            },
+            "stake": {
+              "lo": 5001,
+              "hi": 7499,
+              "text": "more than 50 and under 75 percent"
+            }
+          },
+          "on_click": {
+            "do": "zoom",
+            "node": "p:P501"
+          },
+          "on_hover": {
+            "do": "highlight",
+            "nodes": [
+              "p:P501"
+            ],
+            "edges": [
+              "r:501"
+            ]
+          }
+        },
+        {
+          "key": "p1",
+          "node": "p:P502",
+          "cells": {
+            "rank": 2,
+            "who": {
+              "id": "p:P502",
+              "label": "Person",
+              "text": "Omar K. of Brindle Mill Foods Ltd",
+              "sub": "Moroccan, lives in United Kingdom",
+              "badge": null
+            },
+            "stake": {
+              "lo": 2501,
+              "hi": 5000,
+              "text": "more than 25 up to 50 percent"
+            }
+          },
+          "on_click": {
+            "do": "zoom",
+            "node": "p:P502"
+          },
+          "on_hover": {
+            "do": "highlight",
+            "nodes": [
+              "p:P502"
+            ],
+            "edges": [
+              "r:504"
+            ]
+          }
+        }
+      ],
+      "sort": {
+        "key": "rank",
+        "order": "asc"
+      },
+      "total": 2
+    },
+    {
+      "kind": "table",
+      "key": "c2",
+      "title": "Facts",
+      "refs": {
+        "nodes": [
+          "c:ZZ000501"
+        ],
+        "edges": []
+      },
+      "truncated": false,
+      "variant": "facts",
+      "columns": [
+        {
+          "key": "fact",
+          "label": "Fact",
+          "type": "text",
+          "sortable": false
+        },
+        {
+          "key": "value",
+          "label": "Value",
+          "type": "text",
+          "sortable": false
+        }
+      ],
+      "rows": [
+        {
+          "key": "status",
+          "node": "c:ZZ000501",
+          "cells": {
+            "fact": "Status",
+            "value": "Active"
+          },
+          "on_click": null,
+          "on_hover": null
+        },
+        {
+          "key": "inc",
+          "node": "c:ZZ000501",
+          "cells": {
+            "fact": "Incorporated",
+            "value": "2019"
+          },
+          "on_click": null,
+          "on_hover": null
+        },
+        {
+          "key": "num",
+          "node": "c:ZZ000501",
+          "cells": {
+            "fact": "Company number",
+            "value": "ZZ000501"
+          },
+          "on_click": {
+            "do": "copy",
+            "text": "ZZ000501"
+          },
+          "on_hover": null
+        }
+      ],
+      "sort": {
+        "key": "fact",
+        "order": "asc"
+      },
+      "total": 3
+    },
+    {
+      "kind": "table",
+      "key": "c3",
+      "title": "Signals",
+      "refs": {
+        "nodes": [
+          "c:ZZ000502",
+          "e:E501"
+        ],
+        "edges": [
+          "r:502"
+        ]
+      },
+      "truncated": false,
+      "variant": "signals",
+      "columns": [
+        {
+          "key": "signal",
+          "label": "Signal",
+          "type": "text",
+          "sortable": false
+        },
+        {
+          "key": "evidence",
+          "label": "Evidence",
+          "type": "text",
+          "sortable": false
+        },
+        {
+          "key": "date",
+          "label": "Date",
+          "type": "text",
+          "sortable": true
+        }
+      ],
+      "rows": [
+        {
+          "key": "s0",
+          "node": "e:E501",
+          "cells": {
+            "signal": "Controlled through an entity outside the UK",
+            "evidence": "Tamarisk Holdings Limited, Jersey",
+            "date": "2020-01-02"
+          },
+          "on_click": {
+            "do": "zoom",
+            "node": "e:E501"
+          },
+          "on_hover": {
+            "do": "highlight",
+            "nodes": [
+              "c:ZZ000502",
+              "e:E501"
+            ],
+            "edges": [
+              "r:502"
+            ]
+          }
+        }
+      ],
+      "sort": {
+        "key": "date",
+        "order": "desc"
+      },
+      "total": 1
+    },
+    {
+      "kind": "table",
+      "key": "c4",
+      "title": "Query rows",
+      "refs": {
+        "nodes": [
+          "c:ZZ000501",
+          "c:ZZ000502"
+        ],
+        "edges": []
+      },
+      "truncated": true,
+      "variant": "rows",
+      "columns": [
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "sortable": true
+        },
+        {
+          "key": "controllers",
+          "label": "Controllers",
+          "type": "int",
+          "sortable": true
+        }
+      ],
+      "rows": [
+        {
+          "key": "q0",
+          "node": "c:ZZ000501",
+          "cells": {
+            "name": "Brindle Mill Foods Ltd",
+            "controllers": 2
+          },
+          "on_click": null,
+          "on_hover": null
+        },
+        {
+          "key": "q1",
+          "node": "c:ZZ000502",
+          "cells": {
+            "name": "Hollow Oak Group Ltd",
+            "controllers": 2
+          },
+          "on_click": null,
+          "on_hover": null
+        }
+      ],
+      "sort": {
+        "key": "controllers",
+        "order": "desc"
+      },
+      "total": 137
+    },
+    {
+      "kind": "cypher_block",
+      "key": "c5",
+      "title": "Cypher",
+      "refs": {
+        "nodes": [],
+        "edges": []
+      },
+      "truncated": false,
+      "queries": [
+        {
+          "name": "find_company",
+          "text": "MATCH (c:Company)\nWHERE c.name CONTAINS $text\nRETURN c LIMIT 20",
+          "params": {
+            "text": "Brindle"
+          },
+          "params_cut": [],
+          "origin": "typed",
+          "count": 1
+        },
+        {
+          "name": "read_cypher",
+          "text": "MATCH (c:Company)\nRETURN c.name AS name, COUNT { ()-[:CONTROLS]->(c) } AS controllers\nORDER BY controllers DESC LIMIT 20",
+          "params": {},
+          "params_cut": [],
+          "origin": "user",
+          "count": 1
+        }
+      ],
+      "shaping": [
+        "Then the app showed the first 20 rows."
+      ],
+      "copy_text": "// find_company\n// params: {\"text\":\"Brindle\"}\nMATCH (c:Company)\nWHERE c.name CONTAINS $text\nRETURN c LIMIT 20\n\n// read_cypher\n// params: {}\nMATCH (c:Company)\nRETURN c.name AS name, COUNT { ()-[:CONTROLS]->(c) } AS controllers\nORDER BY controllers DESC LIMIT 20",
+      "none_reason": null
+    }
+  ],
+  "sync": {
+    "highlight": {
+      "nodes": [
+        "p:P501",
+        "p:P502"
+      ],
+      "edges": [
+        "r:501",
+        "r:504"
+      ]
+    },
+    "glow": [
+      "p:P501",
+      "p:P502"
+    ],
+    "focus": null
+  },
+  "mascot": {
+    "event": "gesture",
+    "target": "p:P501"
+  }
+}

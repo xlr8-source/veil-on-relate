@@ -1,0 +1,1222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ubograph.invalid/contracts/ui_payload.schema.json",
+  "title": "ubograph UI payload (ubograph-ui/1), DN 17.4.2",
+  "description": "Derived from envelopes by one pure function, never stored in the envelope (17.4.1). Integers and strings only: no float anywhere (the float rule; a whole-valued 2.0 is a float too, so readers must parse with floats refused). Band values are integers in basis points, 10000 = 100 percent. Ids use the 4.1 prefixes. People are first name plus last-name initial, nationality and country of residence as the register publishes them, no birth field. Fixed texts (titles, labels, band phrases) come from contracts/ui_text.json. Action.run.command is an object with op until S2u tightens it to graph_commands.schema.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "source",
+    "caption",
+    "components",
+    "sync",
+    "mascot"
+  ],
+  "properties": {
+    "format": {
+      "const": "ubograph-ui/1"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "tools",
+        "digests"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "tool",
+            "step",
+            "answer"
+          ]
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "digests": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Digest"
+          }
+        }
+      }
+    },
+    "caption": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Component"
+      },
+      "maxItems": 8
+    },
+    "sync": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "highlight",
+        "glow",
+        "focus"
+      ],
+      "properties": {
+        "highlight": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "nodes",
+            "edges"
+          ],
+          "properties": {
+            "nodes": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/NodeId"
+              }
+            },
+            "edges": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/EdgeId"
+              }
+            }
+          }
+        },
+        "glow": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/NodeId"
+          }
+        },
+        "focus": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/NodeId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "mascot": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "event",
+            "target"
+          ],
+          "properties": {
+            "event": {
+              "const": "gesture"
+            },
+            "target": {
+              "$ref": "#/$defs/NodeId"
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "NodeId": {
+      "type": "string",
+      "pattern": "^[cep]:[A-Za-z0-9]{1,32}$",
+      "description": "Company c:, Entity e:, Person p: (section 4.1 prefixes)."
+    },
+    "EdgeId": {
+      "type": "string",
+      "pattern": "^[rom]:[A-Za-z0-9]{1,32}$",
+      "description": "CONTROLS r:, OFFICER_OF o:, MAYBE_SAME m:."
+    },
+    "Digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "JsonValue": {
+      "description": "Any JSON value with no float: null, boolean, string, integer, array or object of the same.",
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/JsonValue"
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          }
+        }
+      ]
+    },
+    "Command": {
+      "type": "object",
+      "required": [
+        "op"
+      ],
+      "properties": {
+        "op": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "description": "Placeholder until S2u tightens it to graph_commands.schema.json#/$defs/Command: an object with op, and no float anywhere."
+    },
+    "Refs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nodes",
+        "edges"
+      ],
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/NodeId"
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EdgeId"
+          }
+        }
+      }
+    },
+    "BandValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lo",
+        "hi",
+        "text"
+      ],
+      "properties": {
+        "lo": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "hi": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    "NodeChip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "text",
+        "sub",
+        "badge"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/NodeId"
+        },
+        "label": {
+          "enum": [
+            "Company",
+            "Entity",
+            "Person"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "sub": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "badge": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "EdgeChip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "src",
+        "dst",
+        "lo",
+        "hi",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/EdgeId"
+        },
+        "type": {
+          "enum": [
+            "CONTROLS",
+            "OFFICER_OF"
+          ]
+        },
+        "src": {
+          "$ref": "#/$defs/NodeId"
+        },
+        "dst": {
+          "type": "string",
+          "pattern": "^[ce]:[A-Za-z0-9]{1,32}$",
+          "description": "A Company or Entity for CONTROLS. OFFICER_OF always ends at a Company."
+        },
+        "lo": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "hi": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "text": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "if": { "properties": { "type": { "const": "OFFICER_OF" } } },
+      "then": { "properties": { "dst": { "pattern": "^c:" } } }
+    },
+    "Action": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "do",
+            "node"
+          ],
+          "properties": {
+            "do": {
+              "const": "zoom"
+            },
+            "node": {
+              "$ref": "#/$defs/NodeId"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "do",
+            "nodes",
+            "edges"
+          ],
+          "properties": {
+            "do": {
+              "const": "highlight"
+            },
+            "nodes": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/NodeId"
+              }
+            },
+            "edges": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/EdgeId"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "do",
+            "command"
+          ],
+          "properties": {
+            "do": {
+              "const": "run"
+            },
+            "command": {
+              "$ref": "#/$defs/Command"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "do",
+            "text"
+          ],
+          "properties": {
+            "do": {
+              "const": "copy"
+            },
+            "text": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "ChainCard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "key",
+        "title",
+        "refs",
+        "truncated",
+        "variant",
+        "reason",
+        "layers",
+        "hops",
+        "effective"
+      ],
+      "properties": {
+        "kind": {
+          "const": "chain_card"
+        },
+        "key": {
+          "type": "string",
+          "pattern": "^c[0-9]+$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "refs": {
+          "$ref": "#/$defs/Refs"
+        },
+        "truncated": {
+          "type": "boolean"
+        },
+        "variant": {
+          "enum": [
+            "owners",
+            "path",
+            "outside_uk"
+          ]
+        },
+        "reason": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "layers": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hops": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "node",
+              "edge"
+            ],
+            "properties": {
+              "node": {
+                "$ref": "#/$defs/NodeChip"
+              },
+              "edge": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/EdgeChip"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "effective": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/BandValue"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "BandChart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "key",
+        "title",
+        "refs",
+        "truncated",
+        "mode",
+        "scale_max",
+        "bars"
+      ],
+      "properties": {
+        "kind": {
+          "const": "band_chart"
+        },
+        "key": {
+          "type": "string",
+          "pattern": "^c[0-9]+$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "refs": {
+          "$ref": "#/$defs/Refs"
+        },
+        "truncated": {
+          "type": "boolean"
+        },
+        "mode": {
+          "enum": [
+            "band",
+            "count"
+          ]
+        },
+        "scale_max": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "bars": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "node",
+              "label",
+              "lo",
+              "hi",
+              "value",
+              "text",
+              "edge_ids",
+              "on_click"
+            ],
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "node": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/NodeChip"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "lo": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "hi": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "value": {
+                "oneOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "text": {
+                "type": "string"
+              },
+              "edge_ids": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/EdgeId"
+                }
+              },
+              "on_click": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/Action"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "Table": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "key",
+        "title",
+        "refs",
+        "truncated",
+        "variant",
+        "columns",
+        "rows",
+        "sort",
+        "total"
+      ],
+      "properties": {
+        "kind": {
+          "const": "table"
+        },
+        "key": {
+          "type": "string",
+          "pattern": "^c[0-9]+$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "refs": {
+          "$ref": "#/$defs/Refs"
+        },
+        "truncated": {
+          "type": "boolean"
+        },
+        "variant": {
+          "enum": [
+            "ranked",
+            "list",
+            "facts",
+            "signals",
+            "rows"
+          ]
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "label",
+              "type",
+              "sortable"
+            ],
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "type": {
+                "enum": [
+                  "rank",
+                  "node",
+                  "text",
+                  "int",
+                  "band"
+                ]
+              },
+              "sortable": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "node",
+              "cells",
+              "on_click",
+              "on_hover"
+            ],
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "node": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/NodeId"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "cells": {
+                "type": "object",
+                "additionalProperties": {
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "$ref": "#/$defs/NodeChip"
+                    },
+                    {
+                      "$ref": "#/$defs/BandValue"
+                    }
+                  ]
+                }
+              },
+              "on_click": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/Action"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "on_hover": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/Action"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "sort": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "key",
+            "order"
+          ],
+          "properties": {
+            "key": {
+              "type": "string"
+            },
+            "order": {
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          }
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "MiniGraph": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "key",
+        "title",
+        "refs",
+        "truncated",
+        "layout",
+        "nodes",
+        "edges",
+        "focus",
+        "groups"
+      ],
+      "properties": {
+        "kind": {
+          "const": "mini_graph"
+        },
+        "key": {
+          "type": "string",
+          "pattern": "^c[0-9]+$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "refs": {
+          "$ref": "#/$defs/Refs"
+        },
+        "truncated": {
+          "type": "boolean"
+        },
+        "layout": {
+          "enum": [
+            "tree",
+            "force",
+            "columns",
+            "loop"
+          ]
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/NodeChip"
+          },
+          "maxItems": 60
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EdgeChip"
+          },
+          "maxItems": 120
+        },
+        "focus": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/NodeId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "groups": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "$ref": "#/$defs/NodeId"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/NodeId"
+                    }
+                  }
+                ],
+                "items": false,
+                "minItems": 2
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "CypherBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "key",
+        "title",
+        "refs",
+        "truncated",
+        "queries",
+        "shaping",
+        "copy_text",
+        "none_reason"
+      ],
+      "properties": {
+        "kind": {
+          "const": "cypher_block"
+        },
+        "key": {
+          "type": "string",
+          "pattern": "^c[0-9]+$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "refs": {
+          "$ref": "#/$defs/Refs"
+        },
+        "truncated": {
+          "type": "boolean"
+        },
+        "queries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "text",
+              "params",
+              "params_cut",
+              "origin",
+              "count"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": {
+                  "$ref": "#/$defs/JsonValue"
+                }
+              },
+              "params_cut": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "key",
+                    "total"
+                  ],
+                  "properties": {
+                    "key": {
+                      "type": "string"
+                    },
+                    "total": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                }
+              },
+              "origin": {
+                "enum": [
+                  "typed",
+                  "agent",
+                  "translator",
+                  "user"
+                ]
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "shaping": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "copy_text": {
+          "type": "string"
+        },
+        "none_reason": {
+          "enum": [
+            null,
+            "restored_view",
+            "no_rows"
+          ],
+          "description": "null: queries ran and rows came back. restored_view: no query ran, the view was restored (queries empty). no_rows: a query ran and found nothing (queries hold at least one)."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "none_reason"
+            ],
+            "properties": {
+              "none_reason": {
+                "const": "no_rows"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "queries": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "none_reason"
+            ],
+            "properties": {
+              "none_reason": {
+                "const": "restored_view"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "queries": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Answer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "key",
+        "title",
+        "refs",
+        "truncated",
+        "text",
+        "measure_text",
+        "claims"
+      ],
+      "properties": {
+        "kind": {
+          "const": "answer"
+        },
+        "key": {
+          "type": "string",
+          "pattern": "^c[0-9]+$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "refs": {
+          "$ref": "#/$defs/Refs"
+        },
+        "truncated": {
+          "type": "boolean"
+        },
+        "text": {
+          "type": "string"
+        },
+        "measure_text": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "text",
+              "verdict",
+              "reasons",
+              "edges",
+              "nodes",
+              "on_click"
+            ],
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "verdict": {
+                "enum": [
+                  "supported",
+                  "unsupported",
+                  "invalid"
+                ]
+              },
+              "reasons": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "edges": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/EdgeId"
+                }
+              },
+              "nodes": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/NodeId"
+                }
+              },
+              "on_click": {
+                "$ref": "#/$defs/Action"
+              }
+            }
+          }
+        }
+      }
+    },
+    "Notice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "key",
+        "title",
+        "refs",
+        "truncated",
+        "level",
+        "code",
+        "text"
+      ],
+      "properties": {
+        "kind": {
+          "const": "notice"
+        },
+        "key": {
+          "type": "string",
+          "pattern": "^c[0-9]+$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "refs": {
+          "$ref": "#/$defs/Refs"
+        },
+        "truncated": {
+          "type": "boolean"
+        },
+        "level": {
+          "enum": [
+            "info",
+            "refused",
+            "error"
+          ]
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    "Component": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/ChainCard"
+        },
+        {
+          "$ref": "#/$defs/BandChart"
+        },
+        {
+          "$ref": "#/$defs/Table"
+        },
+        {
+          "$ref": "#/$defs/MiniGraph"
+        },
+        {
+          "$ref": "#/$defs/CypherBlock"
+        },
+        {
+          "$ref": "#/$defs/Answer"
+        },
+        {
+          "$ref": "#/$defs/Notice"
+        }
+      ],
+      "description": "Closed set of the seven component kinds of DN 17.4.2."
+    }
+  }
+}

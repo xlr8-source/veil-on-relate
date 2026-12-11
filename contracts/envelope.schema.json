@@ -1,0 +1,381 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ubograph.invalid/contracts/envelope.schema.json",
+  "title": "ubograph tool envelope (ubograph-envelope/1)",
+  "description": "What every tool returns. canonical.digest() covers tool, args, ok, data, evidence, truncated, error and the Cypher NAMES; elapsed_ms and the Cypher text are not digested. Inside the digested part only integers and strings are allowed (no floats). Evidence node fields are a whitelist per label.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "tool",
+    "args",
+    "ok",
+    "data",
+    "evidence",
+    "truncated",
+    "cypher",
+    "elapsed_ms",
+    "error"
+  ],
+  "properties": {
+    "schema": {
+      "const": "ubograph-envelope/1"
+    },
+    "tool": {
+      "type": "string"
+    },
+    "args": {
+      "type": "object"
+    },
+    "ok": {
+      "type": "boolean"
+    },
+    "data": {
+      "type": "object"
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nodes",
+        "edges"
+      ],
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "label",
+                  "name",
+                  "number",
+                  "status"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[c]:[A-Za-z0-9]{1,32}$"
+                  },
+                  "label": {
+                    "const": "Company"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "number": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "label",
+                  "kind",
+                  "name",
+                  "country",
+                  "country_class",
+                  "reg_number"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[e]:[A-Za-z0-9]{1,32}$"
+                  },
+                  "label": {
+                    "const": "Entity"
+                  },
+                  "kind": {
+                    "enum": [
+                      "corporate",
+                      "legal"
+                    ]
+                  },
+                  "name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "country": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "country_class": {
+                    "enum": [
+                      "uk",
+                      "cd_ot",
+                      "foreign",
+                      "unknown"
+                    ]
+                  },
+                  "reg_number": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "label",
+                  "display",
+                  "kind"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[p]:[A-Za-z0-9]{1,32}$"
+                  },
+                  "label": {
+                    "const": "Person"
+                  },
+                  "display": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "individual",
+                      "protected",
+                      "beneficial_owner",
+                      "officer"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "type",
+                  "src",
+                  "dst",
+                  "strength"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[r]:[A-Za-z0-9]{1,32}$"
+                  },
+                  "type": {
+                    "const": "CONTROLS"
+                  },
+                  "src": {
+                    "type": "string",
+                    "pattern": "^[pce]:[A-Za-z0-9]{1,32}$"
+                  },
+                  "dst": {
+                    "type": "string",
+                    "pattern": "^[ce]:[A-Za-z0-9]{1,32}$"
+                  },
+                  "strength": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 3
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "type",
+                  "src",
+                  "dst",
+                  "role_class",
+                  "nominee"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[o]:[A-Za-z0-9]{1,32}$"
+                  },
+                  "type": {
+                    "const": "OFFICER_OF"
+                  },
+                  "src": {
+                    "type": "string",
+                    "pattern": "^[pce]:[A-Za-z0-9]{1,32}$"
+                  },
+                  "dst": {
+                    "type": "string",
+                    "pattern": "^[c]:[A-Za-z0-9]{1,32}$"
+                  },
+                  "role_class": {
+                    "enum": [
+                      "director",
+                      "secretary",
+                      "llp_member",
+                      "manager",
+                      "other"
+                    ]
+                  },
+                  "nominee": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "type",
+                  "src",
+                  "dst",
+                  "score",
+                  "basis"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[m]:[A-Za-z0-9]{1,32}$"
+                  },
+                  "type": {
+                    "const": "MAYBE_SAME"
+                  },
+                  "src": {
+                    "type": "string",
+                    "pattern": "^[e]:[A-Za-z0-9]{1,32}$"
+                  },
+                  "dst": {
+                    "type": "string",
+                    "pattern": "^[c]:[A-Za-z0-9]{1,32}$"
+                  },
+                  "score": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000
+                  },
+                  "basis": {
+                    "enum": [
+                      "number",
+                      "name_trigram"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "truncated": {
+      "type": "boolean"
+    },
+    "cypher": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "text",
+          "params"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "params": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "elapsed_ms": {
+      "type": "number",
+      "minimum": 0
+    },
+    "error": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "message"
+          ],
+          "properties": {
+            "code": {
+              "enum": [
+                "bad_args",
+                "not_found",
+                "cap_hit",
+                "engine",
+                "refused"
+              ]
+            },
+            "message": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "ok": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "error": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "ok": {
+            "const": false
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "error": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "note": "Official logo files of the tools VEIL is built with, kept byte for byte (no svgo, recolour, crop or re-encode). Fetched with plain GET requests, User-Agent Mozilla/5.0, nothing else sent. The tool logos (Vite, Vitest, D3, pytest, Preact, sigma.js, Python, TypeScript) are used only to credit the tool in the Landing's stack wall, beside the line 'Logos are trademarks of their owners. Used to credit the tools VEIL is built with.' Not covered by this repository's licence. The Relate by Neo4j lockup moved to web/brand-neo4j/ (relate-lockup-light.svg): one Relate logo file for the whole site.",
+  "files": [
+    {
+      "file": "neo4j-logo.svg",
+      "name": "Neo4j",
+      "url": "https://dist.neo4j.com/wp-content/uploads/20230926084108/Logo_FullColor_RGB_TransBG.svg",
+      "linked_from": "https://neo4j.com/ (the site header: a.n-header-bar__logo, an img of this file). Fetched on its own with one plain GET, User-Agent Mozilla/5.0, no cookies, no query; served as image/svg+xml, HTTP 200.",
+      "terms": "Neo4j is a trademark of Neo4j, Inc. (Neo4j Trademark Policy and Guidelines, https://legal.neo4j.com). Shown unchanged and in full colour, as neo4j.com shows it, only to credit the company behind Relate; scaled only, no recolour, crop, filter or animation; excluded from this repository's licence; not endorsed by Neo4j. Its two brand colours (#231F20, #014063) are under 3:1 on the dark card, so in dark mode it sits on a light plate and the file is not altered.",
+      "fetched_utc": "2026-11-15T18:33:31Z",
+      "sha256": "47ef2925035bfc097a4f429830a0a8836591d9afcc7f1095457386dd28184885",
+      "bytes": 2474,
+      "licence": "Trademark of Neo4j, Inc.; not an open licence (see terms)"
+    },
+    {
+      "file": "python-logo-only.svg",
+      "name": "Python",
+      "url": "https://s3.dualstack.us-east-2.amazonaws.com/pythondotorg-assets/media/files/python-logo-only.svg",
+      "linked_from": "https://www.python.org/community/logos/ (link text: SVG format of only \"two snakes\")",
+      "terms": "PSF Trademark Usage Policy, https://www.python.org/psf/trademarks/: stating that software is written in Python may use the unaltered logos without prior approval. The logos page permits the two snakes device alone on the same terms as the combined logo.",
+      "fetched_utc": "2026-11-15T16:18:29Z",
+      "sha256": "baec8662a1461c2cacc326b54d2727cb2f1ce07ba02d00f5b826d035104f649f",
+      "bytes": 9605,
+      "licence": "PSF Trademark Usage Policy (logo permitted unaltered to state software is written in Python)"
+    },
+    {
+      "file": "ts-logo-128.svg",
+      "name": "TypeScript",
+      "url": "https://www.typescriptlang.org/branding/typescript-design-assets.zip",
+      "member": "ts-logo-128.svg (extracted unchanged; zip sha256 35fa9da1bea31bd25c7f5e70f7a8e02c37d12ba3082b58ea123c038c0ee2d9d7, 68576 bytes)",
+      "terms": "TypeScript branding page, https://www.typescriptlang.org/branding/: use the blue TypeScript mark as the primary logo; do not use it as your product's logo, do not modify its shape, do not integrate it into your own logo.",
+      "fetched_utc": "2026-11-15T16:18:29Z",
+      "sha256": "25e995fa85ae9ff6b5749f4ffeb21b2fe71d74e9b8d8db8eac4b9732cd9ef287",
+      "bytes": 1747,
+      "licence": "TypeScript branding terms (see terms)"
+    },
+    {
+      "file": "vite-logo.svg",
+      "name": "Vite",
+      "url": "https://vite.dev/logo.svg",
+      "linked_from": "the Vite site (vite.dev): its own logo file, served as image/svg+xml, HTTP 200.",
+      "licence": "MIT (project licence, vite package.json)",
+      "terms": "Kept byte for byte, scaled only, shown to credit a tool VEIL is built with; the name and mark belong to the project and its owners, not covered by this repository's licence, no endorsement is suggested. No separate logo terms were found with the file; the project's own licence is the one recorded here.",
+      "fetched_utc": "2026-11-15T20:49:13Z",
+      "sha256": "4494223d51e62bc6d14fb2399d12de4dae54740c6977ea66b7b6e914913d9367",
+      "bytes": 10966,
+      "note": "The file draws white parentheses as vite.dev's dark page does; they are part of the file and show only on the dark theme."
+    },
+    {
+      "file": "vitest-logo.svg",
+      "name": "Vitest",
+      "url": "https://vitest.dev/logo.svg",
+      "linked_from": "the Vitest site (vitest.dev): its own logo file, served as image/svg+xml, HTTP 200.",
+      "licence": "MIT (project licence, vitest package.json)",
+      "terms": "Kept byte for byte, scaled only, shown to credit a tool VEIL is built with; the name and mark belong to the project and its owners, not covered by this repository's licence, no endorsement is suggested. No separate logo terms were found with the file; the project's own licence is the one recorded here.",
+      "fetched_utc": "2026-11-15T20:49:13Z",
+      "sha256": "b2f9ebd9aa52a5c35a91ea14198272602d4cec122030267b560335bcc8d11623",
+      "bytes": 4333,
+      "note": "The file draws white parentheses as vitest.dev's dark page does; they are part of the file and show only on the dark theme."
+    },
+    {
+      "file": "d3-logo.svg",
+      "name": "D3",
+      "url": "https://d3js.org/logo.svg",
+      "linked_from": "the D3 site (d3js.org); d3-force stands for the D3 project (the d3-force README points to the same logo, github.com/d3/d3/raw/main/docs/public/logo.svg).",
+      "licence": "ISC (project licence, d3-force package.json)",
+      "terms": "Kept byte for byte, scaled only, shown to credit a tool VEIL is built with; the name and mark belong to the project and its owners, not covered by this repository's licence, no endorsement is suggested. No separate logo terms were found with the file; the project's own licence is the one recorded here.",
+      "fetched_utc": "2026-11-15T20:49:14Z",
+      "sha256": "45f81f315768ce46dfc80a3373076f1b3a74d993260332f10ec38ab09d465e87",
+      "bytes": 1387
+    },
+    {
+      "file": "pytest-logo.svg",
+      "name": "pytest",
+      "url": "https://raw.githubusercontent.com/pytest-dev/pytest/main/doc/en/img/pytest_logo_curves.svg",
+      "linked_from": "the pytest repository (github.com/pytest-dev/pytest, doc/en/img/pytest_logo_curves.svg), the logo its documentation uses.",
+      "licence": "MIT (project licence, pytest 9.2.0 metadata)",
+      "terms": "Kept byte for byte, scaled only, shown to credit a tool VEIL is built with; the name and mark belong to the project and its owners, not covered by this repository's licence, no endorsement is suggested. No separate logo terms were found with the file; the project's own licence is the one recorded here.",
+      "fetched_utc": "2026-11-15T20:49:31Z",
+      "sha256": "207bfa71c4f6053f439c58e40b47cca81e6126b51a6b7222f1e7d7fd9c7b0b5f",
+      "bytes": 7833
+    },
+    {
+      "file": "preact-logo.svg",
+      "name": "Preact",
+      "url": "https://raw.githubusercontent.com/preactjs/preact/8b0bcc927995c188eca83cba30fbc83491cc0b2f/logo.svg",
+      "linked_from": "the Preact README (node_modules/preact/README.md names this exact file, commit 8b0bcc9 of github.com/preactjs/preact).",
+      "licence": "MIT (project licence, preact package.json)",
+      "terms": "Kept byte for byte, scaled only, shown to credit a tool VEIL is built with; the name and mark belong to the project and its owners, not covered by this repository's licence, no endorsement is suggested. No separate logo terms were found with the file; the project's own licence is the one recorded here.",
+      "fetched_utc": "2026-11-15T20:49:53Z",
+      "sha256": "64bc7759b0ff081d4378898871fcae3dccb0d5e6cea92cc48ecd0920de426618",
+      "bytes": 874,
+      "note": "The file draws the word PREACT as a text element (Helvetica Neue, helvetica, arial); the browser picks the font."
+    },
+    {
+      "file": "sigma-logo.svg",
+      "name": "sigma.js",
+      "url": "https://raw.githubusercontent.com/jacomyal/sigma.js/main/packages/website/public/img/logo-sigma-text.svg",
+      "linked_from": "the sigma README (node_modules/sigma/README.md references packages/website/public/img/logo-sigma-text.svg of github.com/jacomyal/sigma.js).",
+      "licence": "MIT (project licence, sigma package.json)",
+      "terms": "Kept byte for byte, scaled only, shown to credit a tool VEIL is built with; the name and mark belong to the project and its owners, not covered by this repository's licence, no endorsement is suggested. No separate logo terms were found with the file; the project's own licence is the one recorded here.",
+      "fetched_utc": "2026-11-15T20:49:59Z",
+      "sha256": "f472e9e21c2aba592119b36417c1c87199537de552de4fb3951a86a42a20c9fe",
+      "bytes": 11369
+    }
+  ],
+  "left_out": [],
+  "wordmarks": [
+    {
+      "name": "graphology",
+      "pkg": "graphology",
+      "status": "BLOCKED-graphology",
+      "why": "No logo file was found. The graphology README and package.json name none, its repository root and the documentation addresses tried (graphology.github.io logo paths and a few github.com/graphology/graphology paths) returned 404, and the sandbox refused to fetch the project's HTML page to look for an inline svg. The wall therefore shows a clean wordmark: the project name in the display typeface, one style (class landing-tile-wordmark), nothing drawn. Replace with the official file when someone finds it and can fetch it."
+    }
+  ]
+}

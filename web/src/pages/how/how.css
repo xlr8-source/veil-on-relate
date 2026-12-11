@@ -1,0 +1,246 @@
+/* How it works (How.tsx). The hero's drawing is the page's subject: the three places Relate runs, joined as a chain; each node is a button
+   that scrolls to its station. The stations hang on a rail with a numbered node each (they are a real sequence: build, tab, terminal), and
+   hovering a station or focusing it with the keyboard outlines its drawing. Drawings use the Explore canvas's dotted grid.
+   Tokens only; only opacity and transform move; reduced motion gets the still page. */
+
+/* the hero chain */
+.how-chain {
+  display: flex;
+  align-items: flex-start;
+  padding: var(--space-8) var(--space-4);
+  border-radius: var(--radius-panel);
+  background-color: var(--p1);
+  background-image: radial-gradient(var(--grid) 1px, transparent 1px);
+  background-size: 16px 16px;
+  box-shadow: var(--elev-1), inset 0 0 0 1px var(--hair);
+}
+.how-hop {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: var(--lh-meta);
+  text-align: center;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-settle);
+  -webkit-tap-highlight-color: transparent;
+}
+/* the link from the node before to this one, centre to centre, under both nodes */
+.how-hop + .how-hop::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--space-2) + 15px);
+  right: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--chain);
+}
+.how-hop-node {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-round);
+  background: var(--p1);
+  box-shadow: inset 0 0 0 2px var(--chain);
+}
+.how-hop-node::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: var(--radius-round);
+  background: var(--chain);
+  opacity: 0;
+  transform: scale(.4);
+  transition: opacity var(--dur-base) var(--ease-standard), transform var(--dur-base) var(--ease-settle);
+}
+.how-hop:hover .how-hop-node::after { opacity: 1; transform: none; }
+.how-hop:hover .how-hop-name { color: var(--live-text); }
+.how-hop:active { transform: translateY(1px); }
+.how-hop:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+.how-hop-name { min-width: 0; overflow-wrap: anywhere; }
+
+/* the stations: a rail, a numbered node per station, the words and a drawing */
+.how-stations {
+  position: relative;
+  display: grid;
+  gap: var(--space-6);
+  margin: var(--space-10) 0 0;
+  padding: 0 0 0 var(--space-12);
+  list-style: none;
+  counter-reset: station;
+}
+.how-stations::before { content: ""; position: absolute; left: 15px; top: var(--space-6); bottom: var(--space-6); width: 2px; background: var(--hair); }
+.how-station {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: var(--space-8);
+  align-items: center;
+  padding: var(--space-6);
+  border-radius: var(--radius-panel);
+  background: var(--p1);
+  box-shadow: inset 0 0 0 1px var(--hair);
+  scroll-margin-top: var(--space-16);
+  counter-increment: station;
+}
+.how-station::before {
+  content: counter(station, decimal-leading-zero);
+  position: absolute;
+  left: calc(var(--space-12) * -1);
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-top: -16px;
+  border-radius: var(--radius-round);
+  background: var(--p2);
+  color: var(--text);
+  box-shadow: inset 0 0 0 2px var(--hair);
+  font-family: var(--font-code);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  line-height: 1;
+}
+.how-station-title { margin: 0 0 var(--space-2); font-size: var(--fs-title); line-height: var(--lh-title); }
+.how-station-copy p { margin: 0; color: var(--muted); }
+
+.how-art {
+  min-width: 0;
+  min-height: 168px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-5);
+  border-radius: var(--radius-card);
+  background-color: var(--p2);
+  background-image: radial-gradient(var(--grid) 1px, transparent 1px);
+  background-size: 16px 16px;
+  box-shadow: inset 0 0 0 1px var(--hair);
+}
+@media (hover: hover) {
+  .how-station:hover .how-art { outline: 2px solid var(--live-text); outline-offset: -2px; }
+}
+.how-station:has(:focus-visible) .how-art { outline: 2px solid var(--live-text); outline-offset: -2px; }
+
+/* shared small parts of the drawings */
+.how-bar { display: block; flex: none; width: 48px; height: 6px; border-radius: 3px; background: var(--node-dim); }
+.how-bar.is-long { width: 96px; }
+.how-bar.is-dim { background: var(--relate-term-dim); opacity: .6; }
+.how-bar.is-kw { background: var(--relate-term-kw); }
+
+/* 01: the files of the build */
+.how-art-build { flex-wrap: wrap; gap: var(--space-2); }
+.how-file { padding: 6px 10px; border-radius: var(--radius-xs); background: var(--p1); color: var(--text); box-shadow: inset 0 0 0 1px var(--hair); font-family: var(--font-code); font-size: var(--fs-meta); line-height: var(--lh-meta); white-space: nowrap; }
+.how-file.is-main { color: var(--live-text); box-shadow: inset 0 0 0 2px var(--chain); font-weight: 600; }
+.how-file-pair { display: grid; gap: var(--space-2); }
+.how-flow { flex: 0 1 32px; min-width: 12px; height: 2px; background: var(--chain); }
+
+/* 02: the tab */
+.how-window { width: 100%; max-width: 20rem; overflow: hidden; border-radius: var(--radius-card); background: var(--p1); box-shadow: var(--elev-1), inset 0 0 0 1px var(--hair); }
+.how-window-bar { display: flex; gap: 6px; padding: var(--space-2) var(--space-3) 0; background: var(--p3); }
+.how-window-tab { width: 72px; height: 16px; border-radius: 6px 6px 0 0; background: var(--p1); }
+.how-window-tab.is-quiet { background: transparent; box-shadow: inset 0 0 0 1px var(--hair); }
+.how-window-graph { display: block; width: 100%; height: auto; padding: var(--space-2); box-sizing: border-box; }
+.how-runline { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); border-top: 1px solid var(--hair); }
+.how-pulse { flex: none; width: 8px; height: 8px; border-radius: 2px; background: var(--relate-pulse); }
+
+/* 03: the terminal: the dark terminal of the theme in both page themes (the same tokens as the Run it yourself block), real selectable text */
+.how-mini-term { width: 100%; max-width: 20rem; overflow: hidden; border-radius: var(--radius-card); background: var(--relate-term); color: var(--relate-term-ink); box-shadow: var(--elev-2), inset 0 0 0 1px var(--relate-term-line); }
+.how-mini-bar { display: flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 var(--space-3); background: var(--relate-term-bar); border-bottom: 1px solid var(--relate-term-line); }
+.how-mini-bar i { width: 9px; height: 9px; border-radius: var(--radius-round); background: var(--relate-term-line); }
+.how-mini-body { display: grid; gap: var(--space-1); padding: var(--space-3) var(--space-4); }
+.how-term-line { margin: 0; max-width: none; font-family: var(--font-code); font-size: var(--fs-meta); line-height: 1.6; color: inherit; overflow-wrap: anywhere; }
+.how-term-line.is-dim { color: var(--relate-term-dim); }
+.how-term-line.is-pass { color: var(--relate-term-kw); font-weight: 600; }
+.how-mini-prompt { color: var(--relate-term-kw); user-select: none; }
+
+/* Run it yourself */
+
+
+/* the Trace steps beside a sketch of the pane; the sketch's callouts carry the step numbers */
+.how-trace-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-10); align-items: center; margin-top: var(--space-6); }
+.how-steps { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.how-steps li {
+  position: relative;
+  min-height: 24px;
+  padding: var(--space-3) var(--space-4) var(--space-3) var(--space-12);
+  border-radius: var(--radius-card);
+  background: var(--p1);
+  box-shadow: inset 0 0 0 1px var(--hair);
+  counter-increment: step;
+}
+.how-steps li::before, .how-callout::before {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-round);
+  background: var(--live-strong);
+  color: var(--on-live-strong);
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.how-steps li::before { content: counter(step); left: var(--space-4); top: var(--space-3); }
+.how-art-trace { padding-block: var(--space-6); }
+.how-pane { width: 100%; max-width: 18rem; display: grid; gap: var(--space-3); padding: var(--space-4) var(--space-4) var(--space-4) var(--space-10); border-radius: var(--radius-panel); background: var(--p1); box-shadow: var(--elev-2), inset 0 0 0 1px var(--hair); counter-reset: callout; }
+.how-callout { position: relative; counter-increment: callout; }
+.how-callout::before { content: counter(callout); left: calc(var(--space-8) * -1); top: 50%; margin-top: -12px; }
+.how-pane-row { display: flex; align-items: center; gap: 6px; min-height: 16px; }
+.how-chip { width: 44px; height: 16px; border-radius: var(--radius-round); background: var(--p3); }
+.how-chip.is-on { background: var(--live); }
+.how-tab { flex: 1 1 0; height: 4px; border-radius: 2px; background: var(--hair); }
+.how-tab.is-on { background: var(--live-strong); }
+.how-pane-card { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3); border-radius: var(--radius-card); background: var(--p2); box-shadow: inset 0 0 0 1px var(--hair); }
+.how-pane-card.is-answer { display: grid; }
+.how-pane-card svg { display: block; width: 100%; height: auto; }
+.how-slot { width: 72px; height: 16px; border-radius: 6px; background: var(--live-soft); box-shadow: inset 0 0 0 1px var(--live); }
+.how-run { width: 44px; height: 16px; margin-left: auto; border-radius: var(--radius-round); background: var(--live-strong); }
+.how-band { display: block; height: 6px; overflow: hidden; border-radius: 3px; background: var(--hair); }
+.how-band i { display: block; width: 75%; height: 100%; background: var(--chain); }
+.how-pane-term { display: grid; gap: 6px; padding: var(--space-3); border-radius: var(--radius-card); background: var(--relate-term); }
+
+@media (max-width: 56rem) {
+  .how-station, .how-trace-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+}
+@media (max-width: 40rem) {
+  /* the chain stands up: node, then its name, the link running down between the nodes */
+  .how-chain { flex-direction: column; align-items: stretch; padding: var(--space-4); }
+  .how-hop { flex: none; flex-direction: row; text-align: left; }
+  .how-hop + .how-hop::before { top: -50%; right: auto; left: calc(var(--space-2) + 15px); width: 2px; height: 100%; }
+  .how-stations { padding-left: var(--space-10); }
+  .how-station { padding: var(--space-4); }
+  .how-station::before { left: calc(var(--space-10) * -1); }
+  .how-art { min-height: 136px; padding: var(--space-4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .how-hop, .how-hop-node::after { transition: none; }
+}
+@media (forced-colors: active) {
+  .how-chain, .how-station, .how-art, .how-steps li, .how-pane, .how-file, .how-window { border: 1px solid CanvasText; }
+  .how-hop-node { border: 2px solid CanvasText; }
+}
+@media (pointer: coarse) {
+  .how-hop { min-height: 44px; }
+}
+/* the ground a node's ring is filled with, so a ring reads as a ring on each surface (about.css .pg-node-body) */
+.how-art { --art-ground: var(--p2); }
+.how-window { --art-ground: var(--p1); }
+.how-pane-card { --art-ground: var(--p2); }

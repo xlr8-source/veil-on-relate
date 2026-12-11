@@ -1,0 +1,383 @@
+{
+  "format": "ubograph-analytics-queries/1",
+  "items": [
+    {
+      "id": "ubo_paths",
+      "scope": "dataset",
+      "capability": "path_query",
+      "text": "MATCH p = (x:Person)-[:CONTROLS*1..8]->(c:Company)\nWHERE ALL(n IN nodes(p) WHERE single(m IN nodes(p) WHERE m = n))\nRETURN x.id AS person, x.reach AS reach, x.not_ranked AS not_ranked, x.kind AS kind, c.id AS company,\n       [n IN nodes(p) | n.id] AS nodes, [r IN relationships(p) | r.id] AS edges, [r IN relationships(p) | r.bands] AS bands\nLIMIT $path_cap",
+      "params": {
+        "path_cap": 200000
+      },
+      "shaping": [
+        "For each person and company, keep the strongest chain: the largest weakest link, then the fewest layers, then the lowest edge ids.",
+        "Work out the effective range of each chain. It is a UBO when even the low end is over 25 percent, or with significant influence held directly.",
+        "Treat each person's entries across companies as one person. Leave out protected people and people who are not ranked.",
+        "Count the companies each person owns. Keep those with two or more and show the top 10."
+      ]
+    },
+    {
+      "id": "cycles_all",
+      "scope": "dataset",
+      "capability": "path_query",
+      "text": "MATCH (a:Company)\nWHERE EXISTS { MATCH (:Company)-[:CONTROLS]->(a) } AND EXISTS { MATCH (a)-[:CONTROLS]->(:Company) }\nMATCH p = (a)-[:CONTROLS*1..8]->(a)\nWHERE ALL(x IN nodes(p)[1..-1] WHERE x <> a AND single(y IN nodes(p)[1..-1] WHERE y = x))\nRETURN [x IN nodes(p) | x.id] AS nodes, [r IN relationships(p) | r.id] AS edges\nLIMIT $path_cap",
+      "params": {
+        "path_cap": 200000
+      },
+      "shaping": [
+        "Start each loop at its smallest company id, drop repeats, and sort by size then ids.",
+        "Keep the first 200 loops in that order. The block records how many exist, so a longer list is stated, not hidden."
+      ]
+    },
+    {
+      "id": "offshore_paths",
+      "scope": "dataset",
+      "capability": "path_query",
+      "text": "MATCH p = (e:Entity)-[:CONTROLS*1..8]->(c:Company)\nWHERE e.country_class IN ['cd_ot', 'foreign'] AND ALL(x IN nodes(p) WHERE single(y IN nodes(p) WHERE y = x))\nRETURN e.id AS entity, e.country AS country, e.country_class AS class, c.id AS company,\n       [x IN nodes(p) | x.id] AS nodes, [r IN relationships(p) | r.id] AS edges\nLIMIT $path_cap",
+      "params": {
+        "path_cap": 200000
+      },
+      "shaping": [
+        "Keep the strongest chain for each owner and company.",
+        "Merge country spellings, count companies and owners by country, show the top 8 and one other row, and list the 5 longest chains."
+      ]
+    },
+    {
+      "id": "company_links",
+      "scope": "dataset",
+      "capability": "one_hop",
+      "text": "MATCH (a:Company)-[r:CONTROLS]->(b:Company) RETURN a.id AS src, b.id AS dst, r.id AS id ORDER BY id",
+      "params": {},
+      "shaping": [
+        "Join companies linked by company-to-company control into groups. People never join a group.",
+        "Name each group by its top company and show the 8 largest."
+      ]
+    },
+    {
+      "id": "no_controller",
+      "scope": "dataset",
+      "capability": "index_lookup",
+      "text": "MATCH (c:Company) WHERE NOT EXISTS { MATCH ()-[:CONTROLS]->(c) } RETURN c.id AS id, c.statements AS statements ORDER BY id",
+      "params": {},
+      "shaping": [
+        "Count companies by the statement value in this data, or by none."
+      ]
+    },
+    {
+      "id": "counts",
+      "scope": "dataset",
+      "capability": "aggregation",
+      "text": "MATCH (n) WHERE NOT n:Meta RETURN labels(n) AS l, count(*) AS k;\nMATCH ()-[r]->() RETURN type(r) AS t, count(*) AS k",
+      "params": {},
+      "shaping": [
+        "Add the counts by node type and link type. They must equal the manifest counts."
+      ]
+    },
+    {
+      "id": "path",
+      "scope": "dataset",
+      "capability": "shortest_path",
+      "ref": "relate_templates.json#path",
+      "params": {
+        "a": "$a",
+        "b": "$b",
+        "max_depth": 8
+      },
+      "shaping": [
+        "One recorded example pair. On a tie the path with the lowest edge ids wins."
+      ]
+    },
+    {
+      "id": "search",
+      "scope": "dataset",
+      "capability": "fulltext_search",
+      "text": "MATCH (n:Named) SEARCH n IN (FULLTEXT INDEX named_name FOR $q LIMIT 10) SCORE AS s RETURN n.id AS id, labels(n) AS l ORDER BY s DESC, id",
+      "params": {
+        "q": "$q"
+      },
+      "shaping": [
+        "One recorded example name. Company and entity names match; people are never searchable."
+      ]
+    },
+    {
+      "id": "company_facts",
+      "scope": "company",
+      "capability": "index_lookup",
+      "text": "MATCH (c:Company {id: $id}) RETURN c.status AS status, c.category AS category, c.incorporated AS incorporated, c.sic AS sic, c.statements AS statements, c.address_shared AS address_shared, c.origin AS origin",
+      "params": {
+        "id": "$company"
+      },
+      "shaping": [
+        "Show the facts in this data. A missing value hides its row."
+      ]
+    },
+    {
+      "id": "holders",
+      "scope": "company",
+      "capability": "one_hop",
+      "text": "MATCH (h)-[r:CONTROLS]->(c:Company {id: $id}) RETURN h.id AS holder, labels(h) AS labels, r.id AS edge, r.bands AS bands ORDER BY edge",
+      "params": {
+        "id": "$company"
+      },
+      "shaping": [
+        "List each direct holder with its band from this data. People get the first-name-and-initial line."
+      ]
+    },
+    {
+      "id": "owners",
+      "scope": "company",
+      "capability": "path_query",
+      "ref": "relate_templates.json#owners",
+      "params": {
+        "id": "$company",
+        "max_depth": 8
+      },
+      "shaping": [
+        "Build one chain card for each top owner, the strongest first, up to 12."
+      ]
+    },
+    {
+      "id": "loops",
+      "scope": "company",
+      "capability": "path_query",
+      "ref": "relate_templates.json#loops",
+      "params": {
+        "id": "$company"
+      },
+      "shaping": [
+        "Draw each loop through the company as a ring."
+      ]
+    },
+    {
+      "id": "outside",
+      "scope": "company",
+      "capability": "path_query",
+      "ref": "relate_templates.json#outside",
+      "params": {
+        "id": "$company"
+      },
+      "shaping": [
+        "List each owner registered outside the UK with the country it gives and the layers to the company."
+      ]
+    },
+    {
+      "id": "group",
+      "scope": "company",
+      "capability": "path_query",
+      "ref": "relate_templates.json#group",
+      "params": {
+        "id": "$company",
+        "limit": 200
+      },
+      "shaping": [
+        "List linked companies nearest first."
+      ]
+    },
+    {
+      "id": "similar_names",
+      "scope": "company",
+      "capability": "vector_search",
+      "text": "MATCH (c:Company {id: $id}) RETURN c.tri AS v;\nMATCH (n:Named) SEARCH n IN (VECTOR INDEX named_tri FOR $v LIMIT 6) SCORE AS s RETURN n.id AS id, s ORDER BY s DESC, id",
+      "params": {
+        "id": "$company",
+        "v": "$step1.v"
+      },
+      "shaping": [
+        "Drop the company itself, keep scores of 0.900 or more, show the top 3 as per-mille whole numbers.",
+        "A similar name is not a link between the companies."
+      ]
+    },
+    {
+      "id": "officers_of",
+      "scope": "node",
+      "capability": "one_hop",
+      "text": "MATCH (c:Company {id: $company})<-[r:OFFICER_OF]-(o) RETURN o.id AS officer, r.role AS role, r.nominee AS nominee, r.appointed_on AS appointed, r.id AS edge ORDER BY edge LIMIT 200",
+      "params": {
+        "company": "$company"
+      },
+      "shaping": [
+        "Show the matching rows for this report subject."
+      ]
+    },
+    {
+      "id": "siblings",
+      "scope": "node",
+      "capability": "one_hop",
+      "text": "MATCH (c:Company {id: $company})<-[a:CONTROLS]-(o)-[r:CONTROLS]->(s:Company) WHERE s <> c RETURN o.id AS owner, s.id AS sister, a.id AS shared_edge, r.id AS edge ORDER BY owner, sister LIMIT 200",
+      "params": {
+        "company": "$company"
+      },
+      "shaping": [
+        "Show the matching rows for this report subject."
+      ]
+    },
+    {
+      "id": "co_officed",
+      "scope": "node",
+      "capability": "one_hop",
+      "text": "MATCH (c:Company {id: $company})<-[a:OFFICER_OF]-(o)-[r:OFFICER_OF]->(s:Company) WHERE s <> c RETURN o.id AS officer, s.id AS company, a.id AS shared_edge, r.id AS edge ORDER BY officer, company LIMIT 500",
+      "params": {
+        "company": "$company"
+      },
+      "shaping": [
+        "Show the matching rows for this report subject."
+      ]
+    },
+    {
+      "id": "holds_person",
+      "scope": "node",
+      "capability": "one_hop",
+      "text": "MATCH (h:Person {id: $person})-[r:CONTROLS]->(c) RETURN c.id AS holding, r.bands AS bands, r.id AS edge ORDER BY holding LIMIT 500",
+      "params": {
+        "person": "$person"
+      },
+      "shaping": [
+        "Show the matching rows for this report subject."
+      ]
+    },
+    {
+      "id": "controls_down_person",
+      "scope": "node",
+      "capability": "path_query",
+      "text": "MATCH p = (h:Person {id: $person})-[:CONTROLS*1..8]->(c:Company) WHERE ALL(x IN nodes(p) WHERE single(y IN nodes(p) WHERE y = x)) RETURN [x IN nodes(p) | x.id] AS nodes, [r IN relationships(p) | r.id] AS edges ORDER BY nodes LIMIT 2000",
+      "params": {
+        "person": "$person"
+      },
+      "shaping": [
+        "Show the matching rows for this report subject."
+      ]
+    },
+    {
+      "id": "roles_of_person",
+      "scope": "node",
+      "capability": "one_hop",
+      "text": "MATCH (h:Person {id: $person})-[r:OFFICER_OF]->(c:Company) RETURN c.id AS company, r.role AS role, r.nominee AS nominee, r.appointed_on AS appointed, r.id AS edge ORDER BY company LIMIT 500",
+      "params": {
+        "person": "$person"
+      },
+      "shaping": [
+        "Show the matching rows for this report subject."
+      ]
+    },
+    {
+      "id": "co_officers_person",
+      "scope": "node",
+      "capability": "one_hop",
+      "text": "MATCH (h:Person {id: $person})-[:OFFICER_OF]->(c:Company)<-[r:OFFICER_OF]-(other) WHERE h <> other RETURN c.id AS company, other.id AS officer, r.role AS role, r.id AS edge ORDER BY company, officer LIMIT 500",
+      "params": {
+        "person": "$person"
+      },
+      "shaping": [
+        "Show the matching rows for this report subject."
+      ]
+    },
+    {
+      "id": "holds_entity",
+      "scope": "node",
+      "capability": "one_hop",
+      "text": "MATCH (h:Entity {id: $entity})-[r:CONTROLS]->(c) RETURN c.id AS holding, r.bands AS bands, r.id AS edge ORDER BY holding LIMIT 500",
+      "params": {
+        "entity": "$entity"
+      },
+      "shaping": [
+        "Show the matching rows for this report subject."
+      ]
+    },
+    {
+      "id": "controls_down_entity",
+      "scope": "node",
+      "capability": "path_query",
+      "text": "MATCH p = (h:Entity {id: $entity})-[:CONTROLS*1..8]->(c:Company) WHERE ALL(x IN nodes(p) WHERE single(y IN nodes(p) WHERE y = x)) RETURN [x IN nodes(p) | x.id] AS nodes, [r IN relationships(p) | r.id] AS edges ORDER BY nodes LIMIT 2000",
+      "params": {
+        "entity": "$entity"
+      },
+      "shaping": [
+        "Show the matching rows for this report subject."
+      ]
+    },
+    {
+      "id": "roles_of_entity",
+      "scope": "node",
+      "capability": "one_hop",
+      "text": "MATCH (h:Entity {id: $entity})-[r:OFFICER_OF]->(c:Company) RETURN c.id AS company, r.role AS role, r.nominee AS nominee, r.appointed_on AS appointed, r.id AS edge ORDER BY company LIMIT 500",
+      "params": {
+        "entity": "$entity"
+      },
+      "shaping": [
+        "Show the matching rows for this report subject."
+      ]
+    },
+    {
+      "id": "co_officers_entity",
+      "scope": "node",
+      "capability": "one_hop",
+      "text": "MATCH (h:Entity {id: $entity})-[:OFFICER_OF]->(c:Company)<-[r:OFFICER_OF]-(other) WHERE h <> other RETURN c.id AS company, other.id AS officer, r.role AS role, r.id AS edge ORDER BY company, officer LIMIT 500",
+      "params": {
+        "entity": "$entity"
+      },
+      "shaping": [
+        "Show the matching rows for this report subject."
+      ]
+    },
+    {
+      "id": "shares_with_person",
+      "scope": "node",
+      "capability": "one_hop",
+      "text": "MATCH (h:Person {id: $person})-[a:CONTROLS|OFFICER_OF]->(c:Company)<-[r:CONTROLS|OFFICER_OF]-(y) WHERE h <> y RETURN c.id AS company, type(a) AS subject_link, y.id AS other, type(r) AS other_link, r.id AS edge ORDER BY company, other LIMIT 500",
+      "params": {
+        "person": "$person"
+      },
+      "shaping": [
+        "Show the matching rows for this report subject."
+      ]
+    },
+    {
+      "id": "held_facts",
+      "scope": "node",
+      "capability": "one_hop",
+      "text": "MATCH (h:Person {id: $person})-[:CONTROLS]->(c:Company) RETURN c.status AS status, c.sic AS sectors, count(*) AS companies ORDER BY companies DESC, status, sectors LIMIT 500",
+      "params": {
+        "person": "$person"
+      },
+      "shaping": [
+        "Show the matching rows for this report subject."
+      ]
+    },
+    {
+      "id": "holders_up_entity",
+      "scope": "node",
+      "capability": "path_query",
+      "text": "MATCH p = (h:Entity {id: $entity})<-[:CONTROLS*1..8]-(owner) WHERE ALL(x IN nodes(p) WHERE single(y IN nodes(p) WHERE y = x)) RETURN [x IN nodes(p) | x.id] AS nodes, [r IN relationships(p) | r.id] AS edges ORDER BY nodes LIMIT 500",
+      "params": {
+        "entity": "$entity"
+      },
+      "shaping": [
+        "Show the matching rows for this report subject."
+      ]
+    },
+    {
+      "id": "entity_facts",
+      "scope": "node",
+      "capability": "one_hop",
+      "text": "MATCH (h:Entity {id: $entity}) RETURN h.kind AS kind, h.country AS country, h.country_class AS class LIMIT 1",
+      "params": {
+        "entity": "$entity"
+      },
+      "shaping": [
+        "Show the matching rows for this report subject."
+      ]
+    },
+    {
+      "id": "country_peers",
+      "scope": "node",
+      "capability": "one_hop",
+      "text": "MATCH (h:Entity {id: $entity}), (other:Entity) WHERE h <> other AND EXISTS { MATCH (other)-[:CONTROLS]->() } RETURN h.country AS subject_country, other.country AS country, other.id AS holder ORDER BY holder LIMIT 2000",
+      "params": {
+        "entity": "$entity"
+      },
+      "shaping": [
+        "Show the matching rows for this report subject."
+      ]
+    }
+  ]
+}

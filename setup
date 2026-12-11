@@ -1,0 +1,9 @@
+#!/bin/sh
+# One command from a clean clone: make the venv if it is missing, then ask for the keys (all optional).
+# Flags go to `ubograph setup` (see --help). Keys are never taken as flags.
+set -eu
+cd "$(dirname "$0")"
+if [ ! -x .venv/bin/ubograph ]; then
+  make setup
+fi
+exec .venv/bin/ubograph setup "$@"

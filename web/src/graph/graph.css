@@ -1,0 +1,427 @@
+/* The graph stage and its controls. Colours, radii, shadows, type and motion come from theme/tokens.css and motion.css only.
+   Only opacity and transform are animated. Every control has hover, press, focus-visible and disabled states. */
+.graph-panel { position: relative; width: 100%; height: 100%; min-height: 240px; }
+.graph-stage {
+  position: absolute;
+  inset: 0;
+  min-height: 240px;
+  overflow: hidden;
+  background: transparent;
+  touch-action: none;
+}
+.graph-stage canvas { outline: none; }
+
+.graph-controls {
+  position: absolute;
+  left: var(--space-4);
+  bottom: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  pointer-events: none;
+}
+.graph-controls > * { pointer-events: auto; }
+
+.gc-key-wrap { position: relative; align-self: center; }
+.gc-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: 44px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text);
+  font: 600 var(--fs-meta) / 1 var(--font-ui);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-settle);
+  -webkit-tap-highlight-color: transparent;
+}
+.gc-key:hover, .gc-key[aria-expanded="true"] { background: var(--live-soft); }
+.gc-key[aria-expanded="true"] { box-shadow: inset 0 0 0 1px var(--focus); }
+.gc-key:active { transform: scale(.96); }
+.gc-key:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+.gc-key svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.gc-key-popover {
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: calc(100% + var(--space-2));
+  z-index: 5;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-5);
+  width: max-content;
+  padding: var(--space-4);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-panel);
+  background: var(--p1);
+  color: var(--text);
+  box-shadow: var(--elev-2);
+}
+.gc-key-popover:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: calc(-1 * var(--focus-width)); }
+.gc-key-popover[hidden] { display: none; }
+.gc-key-popover .gc-legend, .gc-key-marks {
+  order: 0;
+  align-self: start;
+  display: grid;
+  grid-auto-rows: auto;
+  gap: var(--space-2);
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text);
+  font: 500 var(--fs-meta) / var(--lh-meta) var(--font-ui);
+  white-space: normal;
+}
+.gc-key-popover li {
+  display: grid;
+  grid-template-columns: var(--space-5) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2);
+}
+.gc-key-popover .gc-glyph { width: 14px; height: 14px; justify-self: center; }
+.gc-key-popover .gc-glyph-ring { fill: var(--p1); }
+.gc-key-marks li:nth-child(3) { margin-top: var(--space-1); }
+.gc-key-swatch { justify-self: center; width: 100%; height: 2px; background: var(--link); }
+.gc-key-officer { height: 0; border-top: 2px dashed var(--link); background: transparent; }
+.gc-key-glow { width: 14px; height: 14px; border: 2px solid var(--chain); border-radius: var(--radius-round); background: transparent; }
+.gc-key-chain { background: var(--chain); }
+@media (prefers-reduced-motion: reduce) { .gc-key { transition: none; } .gc-key:active { transform: none; } }
+@media (forced-colors: active) {
+  .gc-key[aria-expanded="true"] { outline: 1px solid Highlight; }
+  .gc-key-swatch { forced-color-adjust: none; background: CanvasText; }
+  .gc-key-officer { background: transparent; border-color: CanvasText; }
+  .gc-key-glow { background: transparent; border-color: Highlight; }
+  .gc-key-chain { background: Highlight; }
+}
+@media not all and (max-width: 40rem) {
+  .graph-controls:has(.gc-run:not([data-empty])) .gc-key-popover { bottom: calc(100% + var(--space-2) + 3rem); }
+}
+
+/* ---- the notice over a picture that could not be drawn ---- */
+.graph-notice {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  max-width: min(32ch, 80%);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-panel);
+  background: var(--p1);
+  box-shadow: var(--elev-2);
+  color: var(--text);
+  font: 500 var(--fs-meta) / 1.4 var(--font-ui);
+  text-align: center;
+}
+/* no notice: the region stays in the page and in the reading tree (display:none would drop it), but nothing is drawn */
+.graph-notice:empty {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* ---- the small round and square buttons (zoom in, out, fit) ---- */
+.gc-group {
+  display: flex;
+  background: var(--p1);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--elev-2);
+  padding: var(--space-1);
+  gap: 2px;
+}
+.gc-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  isolation: isolate;
+  transition: transform var(--dur-fast) var(--ease-settle);
+  -webkit-tap-highlight-color: transparent;
+}
+/* the hover and press wash is its own layer, so only opacity animates */
+.gc-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--live-soft);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-standard);
+}
+.gc-btn:hover::before { opacity: 1; }
+.gc-btn:active { transform: scale(.92); }
+.gc-btn:active::before { opacity: 1; }
+.gc-btn:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+.gc-btn:disabled { color: var(--faint); cursor: not-allowed; }
+.gc-btn:disabled::before { opacity: 0; }
+.gc-btn:disabled:active { transform: none; }
+.gc-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---- the size control: Focus, 1k (10k, All in a maintainer build) ---- */
+.gc-size {
+  position: relative;
+  display: flex;
+  background: var(--p1);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--elev-2);
+  padding: var(--space-1);
+  isolation: isolate;
+}
+.gc-size-thumb {
+  position: absolute;
+  top: var(--space-1);
+  bottom: var(--space-1);
+  left: 0;
+  width: var(--gc-seg-w, 56px);
+  border-radius: var(--radius-control);
+  background: var(--live-strong);
+  box-shadow: var(--elev-1);
+  transform: translateX(calc(var(--gc-seg-i, 0) * var(--gc-seg-w, 56px) + var(--space-1)));
+  transition: transform var(--dur-move) var(--ease-settle);
+  z-index: 0;
+}
+.gc-seg {
+  position: relative;
+  z-index: 1;
+  width: var(--gc-seg-w, 56px);
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text);
+  font: 600 var(--fs-meta) / 1 var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-settle);
+}
+.gc-seg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--live-soft);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-standard);
+}
+.gc-seg:hover::before { opacity: 1; }
+.gc-seg:active { transform: scale(.94); }
+.gc-seg[aria-checked="true"] { color: var(--on-live-strong); }
+.gc-seg[aria-checked="true"]::before { opacity: 0; }
+.gc-seg:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+.gc-seg:disabled { color: var(--faint); cursor: not-allowed; }
+.gc-seg:disabled::before { opacity: 0; }
+.gc-seg:disabled:active { transform: none; }
+
+/* ---- the count line ---- */
+.gc-count {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  align-self: center;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--p1);
+  box-shadow: var(--elev-1);
+  color: var(--muted);
+  font: 500 var(--fs-meta) / 1.3 var(--font-ui);
+  font-variant-numeric: tabular-nums;
+}
+.gc-count strong { color: var(--text); font-weight: 600; }
+/* read by screen readers only: the count line is animated, this sentence is not */
+.gc-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- forced colours: the thumb's background is removed, so the chosen size step is marked with the system highlight ---- */
+@media (forced-colors: active) {
+  .gc-size-thumb { display: none; }
+  .gc-seg[aria-checked="true"] {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+  .gc-seg:disabled { color: GrayText; }
+}
+
+.graph-controls { z-index: 2; }
+
+/* ---- the list that stands in for the graph when WebGL 2 is missing ---- */
+/* the list never scrolls inside the stage (E9): it shows a page of rows and a pager, sized to the room there is */
+.graph-list { box-sizing: border-box; height: 100%; overflow: hidden; padding: var(--space-4); color: var(--text); font-family: var(--font-ui); }
+.graph-list-note { color: var(--muted); }
+.graph-list ul { margin: 0 0 var(--space-4); padding-left: var(--space-5); }
+.graph-list li[data-lit="true"] { color: var(--live-text); font-weight: 600; }
+.graph-list-kind { color: var(--muted); font-size: var(--fs-meta); }
+.graph-list-sub { color: var(--muted); }
+
+/* ---- the rows of the list are buttons that open the node's card ---- */
+.graph-list-nodes, .graph-list-links { list-style: none; padding-left: 0; }
+.graph-list-open {
+  display: inline;
+  padding: var(--space-1) 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.graph-list-open:hover .graph-list-name { text-decoration: underline; }
+.graph-list-open:active { opacity: .8; }
+.graph-list-open:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+.graph-list li[data-lit="true"] .graph-list-open { color: var(--live-text); font-weight: 600; }
+.graph-list-pager { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-3); }
+.graph-list-pages { color: var(--muted); font-size: var(--fs-meta); font-variant-numeric: tabular-nums; }
+.graph-list-page {
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--p1);
+  box-shadow: var(--elev-1);
+  color: var(--text);
+  font: 600 var(--fs-meta) / 1.3 var(--font-ui);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-settle);
+}
+.graph-list-page:hover { background: var(--live-soft); }
+.graph-list-page:active { transform: scale(.96); }
+.graph-list-page:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+.graph-list-page:disabled { color: var(--faint); cursor: not-allowed; }
+.graph-list-page:disabled:active { transform: none; }
+@media (pointer: coarse) { .graph-list-page, .graph-list-open { min-height: 44px; } }
+
+/* ---- the card over a node: a small popover on hover, a pinned card after a click ---- */
+.node-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  box-sizing: border-box;
+  max-width: min(18rem, calc(100% - var(--space-4)));
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-panel);
+  background: var(--p1);
+  box-shadow: var(--elev-2);
+  color: var(--text);
+  font: 500 var(--fs-meta) / 1.4 var(--font-ui);
+}
+.node-card p { margin: 0; }
+/* the hover popover is one line and never takes the pointer, so it cannot get between the pointer and the graph */
+.node-card-hover { padding: var(--space-1) var(--space-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.node-card-pinned { min-width: 12rem; padding-right: calc(44px + var(--space-2)); }
+.node-card-pinned:focus { outline: none; }
+.node-card-pinned:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+.node-card-kind { color: var(--muted); font-size: var(--fs-meta); }
+.node-card-title { color: var(--text); font-weight: 600; overflow-wrap: anywhere; }
+.node-card-row { color: var(--muted); }
+.node-card-val { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.node-card-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-panel);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-settle);
+}
+.node-card-close:hover { color: var(--text); background: var(--live-soft); }
+.node-card-close:active { transform: scale(.92); }
+.node-card-close:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: calc(var(--focus-offset) * -1); }
+.node-card-close svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+
+/* ---- a phone: the whole graph on one screen (P1) ----
+   The panel is a column: the stage takes what is left, the pinned card docks in the flow under it (never over a node, so a second node can be
+   tapped with the card open), then the bottom bar (the size control). The tools float in one column on the right edge and the count chip floats
+   top left; the page's opener button sits at the bottom right in the room --graph-dock-end leaves. The sheet breakpoint is PHONE_MQ (phone.ts). */
+@media (max-width: 40rem) {
+  .graph-panel { --gc-tool: 44px; --gc-key-top: calc(var(--space-3) + 3 * var(--gc-tool) + 4px + 2 * var(--space-1) + var(--space-2)); display: flex; flex-direction: column; }
+  .graph-stage { position: relative; inset: auto; flex: 1 1 auto; width: 100%; min-height: 8rem; }
+  /* the controls dissolve into the panel: each tool is placed on its own */
+  .graph-controls { display: contents; }
+  .gc-group { position: absolute; top: var(--space-3); inset-inline-end: var(--space-3); z-index: 2; flex-direction: column; }
+  .gc-btn { width: 44px; height: 44px; }
+  .gc-key-wrap { display: contents; }
+  .gc-key { position: absolute; top: var(--gc-key-top); inset-inline-end: var(--space-3); z-index: 2; width: var(--gc-tool); padding: 0; background: var(--p1); box-shadow: var(--elev-1); }
+  .gc-key span { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .gc-key-popover { position: static; width: auto; margin: var(--space-2) var(--space-3) 0; }
+  .gc-count {
+    position: absolute;
+    top: var(--space-3);
+    inset-inline-start: var(--space-3);
+    z-index: 2;
+    box-sizing: border-box;
+    max-width: calc(100% - var(--gc-tool) - 3 * var(--space-3));
+    align-self: auto;
+  }
+  /* the bottom bar: in the flow, above the safe area, with the room at the right for the opener */
+  .gc-size {
+    flex: 0 0 auto;
+    min-width: 0;
+    margin: var(--space-2) var(--graph-dock-end, var(--space-3)) max(var(--space-2), env(safe-area-inset-bottom)) var(--space-3);
+  }
+  .gc-seg { flex: 1 1 0; width: auto; min-width: 0; height: 44px; }
+  .gc-size-thumb { left: var(--space-1); width: calc((100% - 2 * var(--space-1)) / var(--gc-seg-n, 4)); transform: translateX(calc(var(--gc-seg-i, 0) * 100%)); }
+
+
+  /* the pinned card: a strip between the stage and the bar. Kind and name on one line, number and controllers under it, Close at the end */
+  .node-card-docked {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    visibility: visible;
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: var(--space-2);
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    min-height: 44px;
+    padding: var(--space-1) calc(44px + var(--space-2)) var(--space-1) var(--space-3);
+    border-radius: 0;
+    box-shadow: 0 -1px 0 var(--hair);
+  }
+  .node-card-docked .node-card-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .node-card-docked .node-card-rows { grid-column: 1 / -1; display: flex; flex-wrap: wrap; column-gap: var(--space-3); }
+}

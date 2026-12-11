@@ -1,0 +1,45 @@
+{
+  "format": "ubograph-try-asking/1",
+  "items": [
+    {
+      "id": "ta-01",
+      "text": "Who controls Brindle Property Ltd?",
+      "chip": "Who controls it",
+      "category": "ownership",
+      "route": "agent",
+      "show_chip": true
+    },
+    {
+      "id": "ta-05",
+      "text": "Show me a chart of companies held outside the UK, by country",
+      "chip": "Chart by country",
+      "category": "charts",
+      "route": "agent",
+      "show_chip": true
+    },
+    {
+      "id": "ta-02",
+      "text": "Show only the top 100",
+      "chip": "Top 100",
+      "category": "commands",
+      "route": "grammar",
+      "show_chip": true
+    },
+    {
+      "id": "ta-03",
+      "text": "Show the companies held outside the UK",
+      "chip": "Held outside the UK",
+      "category": "ownership",
+      "route": "grammar",
+      "show_chip": true
+    },
+    {
+      "id": "ta-04",
+      "text": "Find companies in a loop of ownership",
+      "chip": "Ownership loops",
+      "category": "structure",
+      "route": "agent",
+      "show_chip": true
+    }
+  ]
+}

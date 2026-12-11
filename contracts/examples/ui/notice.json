@@ -1,0 +1,88 @@
+{
+  "format": "ubograph-ui/1",
+  "source": {
+    "kind": "tool",
+    "tools": [
+      "find_company"
+    ],
+    "digests": [
+      "8a9076e3659369b6751194cdca99f816b0a1cc9d706ee387303fafb402a07ad1"
+    ]
+  },
+  "caption": "No company in this snapshot matches that name. I do not guess.",
+  "components": [
+    {
+      "kind": "notice",
+      "key": "c0",
+      "title": "Note",
+      "refs": {
+        "nodes": [],
+        "edges": []
+      },
+      "truncated": false,
+      "level": "refused",
+      "code": "not_found",
+      "text": "No company in this snapshot matches that name. I do not guess."
+    },
+    {
+      "kind": "notice",
+      "key": "c1",
+      "title": "Note",
+      "refs": {
+        "nodes": [],
+        "edges": []
+      },
+      "truncated": false,
+      "level": "info",
+      "code": "budget_low",
+      "text": "The shared question budget is nearly used up. Curated replays still work."
+    },
+    {
+      "kind": "notice",
+      "key": "c2",
+      "title": "Note",
+      "refs": {
+        "nodes": [],
+        "edges": []
+      },
+      "truncated": false,
+      "level": "error",
+      "code": "failed",
+      "text": "That did not work. Try again, or pick a replay."
+    },
+    {
+      "kind": "cypher_block",
+      "key": "c3",
+      "title": "Cypher",
+      "refs": {
+        "nodes": [],
+        "edges": []
+      },
+      "truncated": false,
+      "queries": [
+        {
+          "name": "find_company",
+          "text": "MATCH (c:Company)\nWHERE c.name = $name OR c.number = $name\nRETURN c LIMIT 5",
+          "params": {
+            "name": "Thimble Walrus Shipping Ltd"
+          },
+          "params_cut": [],
+          "origin": "typed",
+          "count": 1
+        }
+      ],
+      "shaping": [],
+      "copy_text": "// find_company\n// params: {\"name\":\"Thimble Walrus Shipping Ltd\"}\nMATCH (c:Company)\nWHERE c.name = $name OR c.number = $name\nRETURN c LIMIT 5",
+      "none_reason": null
+    }
+  ],
+  "sync": {
+    "highlight": {
+      "nodes": [],
+      "edges": []
+    },
+    "glow": [],
+    "focus": null
+  },
+  "mascot": null
+}

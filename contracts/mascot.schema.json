@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ubograph.invalid/contracts/mascot.schema.json",
+  "title": "mascot asset manifest (one swappable asset behind one interface)",
+  "description": "Seven states: asleep, waking, listening, thinking, highlighting, done, error. Option {variant: foot_tap} on thinking and {target: {x, y}} on highlighting are set through setState, not the manifest; the manifest only names the foot-tap file. Integers and strings only (the float rule). Our own hand-built SVG letter V is the default (licence own). No Neo4j character, no hex logo: an id, a name or a file name matching neo4j, hex or logo is refused here and in tests/test_mascot_contract.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "licence",
+    "source_note",
+    "states",
+    "sizes",
+    "alt",
+    "hand_anchor_permille",
+    "aim"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(?![\\s\\S]*([Nn][Ee][Oo]4[Jj]|[Hh][Ee][Xx]|[Ll][Oo][Gg][Oo]))[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Folder name under assets/mascot/. The default is own-v1."
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^(?![\\s\\S]*([Nn][Ee][Oo]4[Jj]|[Hh][Ee][Xx]|[Ll][Oo][Gg][Oo]))[\\s\\S]+$",
+      "maxLength": 40
+    },
+    "licence": {
+      "enum": [
+        "own",
+        "licensed"
+      ],
+      "description": "own for the default asset."
+    },
+    "source_note": {
+      "type": "string",
+      "minLength": 1
+    },
+    "states": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "asleep",
+        "waking",
+        "listening",
+        "thinking",
+        "highlighting",
+        "done",
+        "error"
+      ],
+      "properties": {
+        "asleep": {
+          "$ref": "#/$defs/State"
+        },
+        "waking": {
+          "$ref": "#/$defs/State"
+        },
+        "listening": {
+          "$ref": "#/$defs/State"
+        },
+        "thinking": {
+          "$ref": "#/$defs/State"
+        },
+        "highlighting": {
+          "$ref": "#/$defs/State"
+        },
+        "done": {
+          "$ref": "#/$defs/State"
+        },
+        "error": {
+          "$ref": "#/$defs/State"
+        }
+      }
+    },
+    "variants": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "thinking_foot_tap": {
+          "$ref": "#/$defs/State"
+        }
+      },
+      "description": "Optional. The one variant plan 4.6 allows, the foot tap on thinking."
+    },
+    "sizes": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 16,
+        "maximum": 1024
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "alt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "asleep",
+        "waking",
+        "listening",
+        "thinking",
+        "highlighting",
+        "done",
+        "error"
+      ],
+      "properties": {
+        "asleep": {
+          "type": "string",
+          "minLength": 1
+        },
+        "waking": {
+          "type": "string",
+          "minLength": 1
+        },
+        "listening": {
+          "type": "string",
+          "minLength": 1
+        },
+        "thinking": {
+          "type": "string",
+          "minLength": 1
+        },
+        "highlighting": {
+          "type": "string",
+          "minLength": 1
+        },
+        "done": {
+          "type": "string",
+          "minLength": 1
+        },
+        "error": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "hand_anchor_permille": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y"
+      ],
+      "properties": {
+        "x": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        }
+      }
+    },
+    "aim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "supported",
+        "max_angle_deg"
+      ],
+      "properties": {
+        "supported": {
+          "type": "boolean"
+        },
+        "max_angle_deg": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 180
+        }
+      }
+    }
+  },
+  "$defs": {
+    "State": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "kind",
+        "loop",
+        "duration_ms"
+      ],
+      "properties": {
+        "file": {
+          "type": "string",
+          "pattern": "^(?![\\s\\S]*([Nn][Ee][Oo]4[Jj]|[Hh][Ee][Xx]|[Ll][Oo][Gg][Oo]))(?!.*\\.\\.)[A-Za-z0-9_-][A-Za-z0-9_./-]*(#[A-Za-z0-9_-]+)?$",
+          "description": "Path inside assets/mascot/<id>/, optionally with a #fragment (one SVG can hold every state). Never absolute, never a URL, never a name with neo4j, hex or logo in it."
+        },
+        "kind": {
+          "enum": [
+            "svg",
+            "lottie",
+            "sprite"
+          ]
+        },
+        "loop": {
+          "type": "boolean"
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60000
+        }
+      }
+    }
+  }
+}

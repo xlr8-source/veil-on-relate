@@ -1,0 +1,75 @@
+{
+  "replay": {
+    "format": "ubograph-replay/1",
+    "run_id": "fixture-refused-1",
+    "question": "What is Jane D.'s date of birth?",
+    "arm": "graph",
+    "model": "fixture",
+    "provider": "anthropic",
+    "door": "repo",
+    "prompt_version": "194713ad972b9125",
+    "created_at": "2026-11-15T00:00:00Z",
+    "store": {
+      "snapshot_name": "fixture",
+      "manifest_sha256": "11bdf577c7fc8ac941c0e0f35599ab07155457809ddc2ed03b49bd7e8c2c00ee"
+    },
+    "tool_schema": "47106a93771f01e65e837984de8bc05e1839bdd420fcacada41ea34a83c16e88",
+    "steps": [
+      {
+        "i": 0,
+        "type": "model_turn",
+        "request_sha": "c08ec9e064a7fa5ca84e271b1d1663d947c8bfff271d58ec19017ae0fafe600c",
+        "stop_reason": "end_turn",
+        "cache": "none"
+      },
+      {
+        "i": 1,
+        "type": "assistant_text",
+        "text": "The data does not hold that, so I will not answer it."
+      }
+    ],
+    "answer": null,
+    "check": null,
+    "end": "no_answer",
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_read_tokens": 0
+    }
+  },
+  "check": null,
+  "ui": {
+    "format": "ubograph-ui/1",
+    "source": {
+      "kind": "answer",
+      "tools": [],
+      "digests": []
+    },
+    "caption": null,
+    "components": [
+      {
+        "kind": "notice",
+        "key": "c0",
+        "title": "Note",
+        "refs": {
+          "nodes": [],
+          "edges": []
+        },
+        "truncated": false,
+        "level": "refused",
+        "code": "not_in_data",
+        "text": "The data does not hold that, so I will not answer it."
+      }
+    ],
+    "sync": {
+      "highlight": {
+        "nodes": [],
+        "edges": []
+      },
+      "glow": [],
+      "focus": null
+    },
+    "mascot": null
+  },
+  "agent": "replay"
+}

@@ -1,0 +1,16 @@
+{
+  "door": "fixture",
+  "store": {
+    "sha": "455b31ee8698d1eaa6c2314a2befea0ee9760d905b232c1fe77ea9ba1ce68eaf",
+    "counts": {
+      "Company": 488,
+      "Entity": 69,
+      "Person": 243,
+      "CONTROLS": 491,
+      "MAYBE_SAME": 17,
+      "OFFICER_OF": 218
+    }
+  },
+  "agent": "replay_only",
+  "relate": "1.0.1"
+}

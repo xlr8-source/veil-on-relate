@@ -1,0 +1,68 @@
+/*
+ * Motion tokens. Durations run 150 to 400 ms. A loop is one short move (a --dur token) and then rest, so every loop
+ * period is a --cycle token of 2000 ms or more. Animate only opacity, transform and stroke-dashoffset. No other file
+ * writes a raw time or curve: they read these tokens. Whatever starts by itself ends inside 5 s (the pulse, its echo and
+ * the card build all end by 4.2 s); only the mascot's listening and thinking loops run while the state lasts.
+ */
+:root {
+  --dur-fast: 150ms;
+  --dur-base: 200ms;
+  --dur-move: 240ms;
+  --dur-draw: 320ms;
+  --dur-slow: 400ms;
+
+  /* alive answers (amendment A4): each one step, all inside 150 to 400 ms */
+  --dur-build: 280ms;   /* one part of a card building in */
+  --dur-count: 400ms;   /* one counter counting up */
+  --dur-settle: 400ms;  /* one node of a mini graph settling */
+  --dur-light: 240ms;   /* one node lighting up */
+  --dur-pulse: 320ms;   /* the pulse crossing one hop */
+  --dur-ring: 400ms;    /* the ring that bursts from a node as it lights */
+
+  --ease-standard: cubic-bezier(.2, 0, 0, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-in: cubic-bezier(.4, 0, 1, 1);
+  --ease-linear: linear;
+  --ease-settle: cubic-bezier(.34, 1.4, .64, 1); /* mini-graph nodes and counters landing: one small overshoot, then rest */
+
+  /* delays between steps (not durations) */
+  --stagger-step: 70ms;  /* between parts in a card, and between nodes in a mini graph */
+  --stagger-card: 120ms; /* between cards in one answer */
+  --stagger-hop: 240ms;  /* between hops of a chain */
+
+  /* a hold, not a move: how long a section a "Jump to section" pick landed on stays lit, and fades (Report.tsx FLASH_MS is the same second) */
+  --hold-jump: 1000ms;
+
+  /* periods (2000 ms or more): the pulse to its echo, the listening and thinking mascot, the sleeping mascot */
+  --cycle-pulse: 2400ms;
+  --cycle-calm: 2400ms;
+  --cycle-breathe: 6400ms;
+
+  /* amounts */
+  --build-rise: 8px;      /* how far a part rises as it builds in */
+  --build-scale: .98;     /* starting scale of a card shell */
+  --settle-offset: .6;    /* a mini-graph node starts at this share of its distance from the centre */
+  --pulse-head: 8px;      /* size of the pulse head */
+  --pulse-tail: 28px;     /* length of the fading tail behind it */
+  --glow-alpha-peak: .5;  /* halo opacity at the moment a node lights, before it eases to --glow-alpha */
+  --ring-scale: 1.9;      /* how far the burst ring grows before it is gone */
+}
+
+/*
+ * Reduced motion: every move becomes instant but still ends. The final keyframe is applied, loops show one still frame, and
+ * animationend and transitionend still fire, so script that waits for them never hangs. Never use `animation: none` here
+ * (it drops the keyframes, so a build-in that starts at opacity 0 would stay invisible). Rule for the cards, the chain and the
+ * mascot: the base style is the final state; never rely on fill-mode forwards to reach it.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

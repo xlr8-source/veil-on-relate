@@ -1,0 +1,87 @@
+/* The selected company's mini graph (slice C1). Colours, radii, type and motion come from theme/*.css only; the node and link look is the renderer's, so this file adds no
+   glow, shadow or filter to the stage. The stage has a fixed height so the pane never jumps when the picture arrives, and nothing here is wider than its column. */
+.cg {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  max-width: 100%;
+}
+.cg-stage-box {
+  position: relative;
+  height: 20rem;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--p2);
+}
+/* graph.css makes the stage a flowing flex item on a phone; here it always fills its fixed-height box */
+.cg .cg-stage { position: absolute; inset: 0; flex: none; width: auto; min-height: 0; }
+.cg-stage[data-hidden] { visibility: hidden; }
+.cg-state {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: var(--space-4);
+  color: var(--muted);
+  font: 400 var(--fs-body) / var(--lh-body) var(--font-ui);
+  text-align: center;
+}
+/* The zoom buttons sit under the picture, not over it: the renderer reserves a tool column on a phone for any .gc-group or .graph-controls it finds beside the stage, so this
+   row has neither class and is outside the stage box */
+.cg-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); min-width: 0; }
+.cg-zoom {
+  display: flex;
+  gap: 2px;
+  padding: var(--space-1);
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-panel);
+  background: var(--p1);
+}
+.cg-zoom .gc-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cg-more {
+  margin: 0;
+  color: var(--muted);
+  font: 400 var(--fs-meta) / var(--lh-meta) var(--font-ui);
+}
+.cg-open {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-control);
+  background: var(--p1);
+  color: var(--text);
+  font: 500 var(--fs-body) / var(--lh-body) var(--font-ui);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-settle);
+}
+.cg-open:hover { background: var(--live-soft); }
+.cg-open:active { transform: scale(.97); }
+.cg-open:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+.cg-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  color: var(--muted);
+  font: 400 var(--fs-meta) / var(--lh-meta) var(--font-ui);
+}
+.cg-run { font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+  .cg-stage-box { height: 16rem; }
+  .cg-zoom .gc-btn { width: 44px; height: 44px; }
+}
+@media (forced-colors: active) {
+  .cg-stage-box { border: 1px solid CanvasText; }
+}

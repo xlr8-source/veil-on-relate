@@ -1,0 +1,6493 @@
+{
+ "format": "veil-recorded-answers/1",
+ "items": [
+  {
+   "id": "recorded-showcase-raven",
+   "question": "Who is at the top of Raven Partners Ltd? Follow the chain all the way up.",
+   "type": "chain",
+   "language": "en",
+   "answer": "Yara G. traces to Raven Partners Ltd through Garnet Green Leisure Ltd, Yew Services Ltd, Quince Moor Capital Ltd, Glen Bridge Fitness Ltd, Eddy Travel Ltd and Pebble Marsh Engineering Ltd: 7 links, each more than 25 percent.",
+   "summary": "Raven Partners Ltd is a company, filed as active, incorporated in 1998, in these sectors: wholesale and retail; real estate. It has 1 direct holder. Above it, the chain ends at Yara G., 7 links up, each more than 25 percent. It carries one Insights flag.",
+   "subject": "c:ZZ031168",
+   "lit": [
+    "c:ZZ031162",
+    "c:ZZ031163",
+    "c:ZZ031164",
+    "c:ZZ031165",
+    "c:ZZ031166",
+    "c:ZZ031167",
+    "c:ZZ031168",
+    "p:W0309"
+   ],
+   "turn": {
+    "id": "S01",
+    "n": 4
+   },
+   "recorded_on": "2026-12-06",
+   "accepted_card": false,
+   "view": {
+    "lead": "Yara G. traces to Raven Partners Ltd through Garnet Green Leisure Ltd, Yew Services Ltd, Quince Moor Capital Ltd, Glen Bridge Fitness Ltd, Eddy Travel Ltd and Pebble Marsh Engineering Ltd: 7 links, each more than 25 percent.",
+    "blocks": [
+     {
+      "k": "section",
+      "title": "Control chain"
+     },
+     {
+      "k": "chain",
+      "chain": {
+       "kind": "chain_card",
+       "key": "chain",
+       "title": "Who controls it",
+       "refs": {
+        "nodes": [
+         "p:W0309",
+         "c:ZZ031162",
+         "c:ZZ031163",
+         "c:ZZ031164",
+         "c:ZZ031165",
+         "c:ZZ031166",
+         "c:ZZ031167",
+         "c:ZZ031168"
+        ],
+        "edges": [
+         "r:01172",
+         "r:01173",
+         "r:01174",
+         "r:01175",
+         "r:01176",
+         "r:01177",
+         "r:01178"
+        ]
+       },
+       "truncated": false,
+       "variant": "owners",
+       "reason": null,
+       "layers": 7,
+       "hops": [
+        {
+         "node": {
+          "id": "p:W0309",
+          "label": "Person",
+          "text": "Yara G.",
+          "sub": "Irish, lives in Ireland",
+          "badge": null
+         },
+         "edge": {
+          "id": "r:01172",
+          "type": "CONTROLS",
+          "src": "p:W0309",
+          "dst": "c:ZZ031162",
+          "lo": 5001,
+          "hi": 7499,
+          "text": "more than 50 and under 75 percent"
+         }
+        },
+        {
+         "node": {
+          "id": "c:ZZ031162",
+          "label": "Company",
+          "text": "Garnet Green Leisure Ltd",
+          "sub": "ZZ031162",
+          "badge": null
+         },
+         "edge": {
+          "id": "r:01173",
+          "type": "CONTROLS",
+          "src": "c:ZZ031162",
+          "dst": "c:ZZ031163",
+          "lo": 5001,
+          "hi": 7499,
+          "text": "more than 50 and under 75 percent"
+         }
+        },
+        {
+         "node": {
+          "id": "c:ZZ031163",
+          "label": "Company",
+          "text": "Yew Services Ltd",
+          "sub": "ZZ031163",
+          "badge": null
+         },
+         "edge": {
+          "id": "r:01174",
+          "type": "CONTROLS",
+          "src": "c:ZZ031163",
+          "dst": "c:ZZ031164",
+          "lo": 2501,
+          "hi": 5000,
+          "text": "more than 25 up to 50 percent"
+         }
+        },
+        {
+         "node": {
+          "id": "c:ZZ031164",
+          "label": "Company",
+          "text": "Quince Moor Capital Ltd",
+          "sub": "ZZ031164",
+          "badge": null
+         },
+         "edge": {
+          "id": "r:01175",
+          "type": "CONTROLS",
+          "src": "c:ZZ031164",
+          "dst": "c:ZZ031165",
+          "lo": 5001,
+          "hi": 7499,
+          "text": "more than 50 and under 75 percent"
+         }
+        },
+        {
+         "node": {
+          "id": "c:ZZ031165",
+          "label": "Company",
+          "text": "Glen Bridge Fitness Ltd",
+          "sub": "ZZ031165",
+          "badge": null
+         },
+         "edge": {
+          "id": "r:01176",
+          "type": "CONTROLS",
+          "src": "c:ZZ031165",
+          "dst": "c:ZZ031166",
+          "lo": 7500,
+          "hi": 10000,
+          "text": "75 percent or more"
+         }
+        },
+        {
+         "node": {
+          "id": "c:ZZ031166",
+          "label": "Company",
+          "text": "Eddy Travel Ltd",
+          "sub": "ZZ031166",
+          "badge": null
+         },
+         "edge": {
+          "id": "r:01177",
+          "type": "CONTROLS",
+          "src": "c:ZZ031166",
+          "dst": "c:ZZ031167",
+          "lo": 7500,
+          "hi": 10000,
+          "text": "75 percent or more"
+         }
+        },
+        {
+         "node": {
+          "id": "c:ZZ031167",
+          "label": "Company",
+          "text": "Pebble Marsh Engineering Ltd",
+          "sub": "ZZ031167",
+          "badge": null
+         },
+         "edge": {
+          "id": "r:01178",
+          "type": "CONTROLS",
+          "src": "c:ZZ031167",
+          "dst": "c:ZZ031168",
+          "lo": 7500,
+          "hi": 10000,
+          "text": "75 percent or more; right to appoint directors"
+         }
+        },
+        {
+         "node": {
+          "id": "c:ZZ031168",
+          "label": "Company",
+          "text": "Raven Partners Ltd",
+          "sub": "ZZ031168",
+          "badge": null
+         },
+         "edge": null
+        }
+       ],
+       "effective": null
+      }
+     },
+     {
+      "k": "section",
+      "title": "Owners up the chain"
+     },
+     {
+      "k": "ranked",
+      "rows": [
+       {
+        "id": "p:W0309",
+        "name": "Yara G.",
+        "kind": "Person",
+        "text": "Each link: more than 25 percent · between 5 and 37 percent · connected: a link in the chain is under half · Layers 7 · Yara G. → Garnet Green Leisure Ltd → Yew Services Ltd → Quince Moor Capital Ltd → Glen Bridge Fitness Ltd → Eddy Travel Ltd → Pebble Marsh Engineering Ltd → Raven Partners Ltd",
+        "lit": {
+         "nodes": [
+          "p:W0309",
+          "c:ZZ031162",
+          "c:ZZ031163",
+          "c:ZZ031164",
+          "c:ZZ031165",
+          "c:ZZ031166",
+          "c:ZZ031167",
+          "c:ZZ031168"
+         ],
+         "edges": [
+          "r:01172",
+          "r:01173",
+          "r:01174",
+          "r:01175",
+          "r:01176",
+          "r:01177",
+          "r:01178"
+         ]
+        }
+       }
+      ],
+      "note": null
+     }
+    ],
+    "footer": null,
+    "lit": {
+     "nodes": [
+      "c:ZZ031162",
+      "c:ZZ031163",
+      "c:ZZ031164",
+      "c:ZZ031165",
+      "c:ZZ031166",
+      "c:ZZ031167",
+      "c:ZZ031168",
+      "p:W0309"
+     ],
+     "edges": [
+      "r:01172",
+      "r:01173",
+      "r:01174",
+      "r:01175",
+      "r:01176",
+      "r:01177",
+      "r:01178"
+     ]
+    }
+   },
+   "queries": [
+    {
+     "name": "top_control_chain",
+     "cypher": "MATCH p = (top)-[:CONTROLS*1..8]->(:Company {id: $id})\nWHERE ALL(n IN nodes(p) WHERE single(other IN nodes(p) WHERE other = n)) AND NOT EXISTS { MATCH ()-[:CONTROLS]->(top) }\nRETURN [n IN nodes(p) | n.id] AS nodes, [n IN nodes(p) | coalesce(n.name, n.display)] AS names, [r IN relationships(p) | r.id] AS edges, [r IN relationships(p) | r.bands] AS bands, length(p) AS layers, coalesce(top.name, top.display) AS top,\nCASE WHEN ALL(r IN relationships(p) WHERE ANY(b IN r.bands WHERE b IN ['shares_25_50', 'votes_25_50', 'shares_50_75', 'votes_50_75', 'shares_75_100', 'votes_75_100'])) THEN 'more than 25 percent' ELSE null END AS each_link\nORDER BY nodes",
+     "params": {
+      "id": "c:ZZ031168"
+     },
+     "rows": [
+      {
+       "bands": [
+        [
+         "shares_50_75",
+         "votes_50_75"
+        ],
+        [
+         "shares_50_75"
+        ],
+        [
+         "shares_25_50"
+        ],
+        [
+         "shares_50_75",
+         "votes_50_75"
+        ],
+        [
+         "shares_75_100",
+         "votes_75_100"
+        ],
+        [
+         "shares_75_100",
+         "votes_75_100"
+        ],
+        [
+         "shares_75_100",
+         "votes_75_100",
+         "appoints_directors"
+        ]
+       ],
+       "each_link": "more than 25 percent",
+       "edges": [
+        "r:01172",
+        "r:01173",
+        "r:01174",
+        "r:01175",
+        "r:01176",
+        "r:01177",
+        "r:01178"
+       ],
+       "layers": 7,
+       "names": [
+        "Yara G.",
+        "Garnet Green Leisure Ltd",
+        "Yew Services Ltd",
+        "Quince Moor Capital Ltd",
+        "Glen Bridge Fitness Ltd",
+        "Eddy Travel Ltd",
+        "Pebble Marsh Engineering Ltd",
+        "Raven Partners Ltd"
+       ],
+       "nodes": [
+        "p:W0309",
+        "c:ZZ031162",
+        "c:ZZ031163",
+        "c:ZZ031164",
+        "c:ZZ031165",
+        "c:ZZ031166",
+        "c:ZZ031167",
+        "c:ZZ031168"
+       ],
+       "top": "Yara G."
+      }
+     ]
+    },
+    {
+     "name": "minority_link_band",
+     "cypher": "MATCH (a)-[r:CONTROLS]->(b)\nWHERE r.id = $edge AND 'shares_25_50' IN r.bands\nRETURN 25 AS exclusive_lower_percent, 50 AS inclusive_upper_percent",
+     "params": {
+      "edge": "r:01174"
+     },
+     "rows": [
+      {
+       "exclusive_lower_percent": 25,
+       "inclusive_upper_percent": 50
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "shown": "Yara G.",
+     "query": 0,
+     "row": 0,
+     "column": "top",
+     "value": "Yara G."
+    },
+    {
+     "shown": "7",
+     "query": 0,
+     "row": 0,
+     "column": "layers",
+     "value": 7
+    },
+    {
+     "shown": "more than 25 percent",
+     "query": 0,
+     "row": 0,
+     "column": "each_link",
+     "value": "more than 25 percent"
+    }
+   ],
+   "card_note": "The page drew the card from verified Relate rows."
+  },
+  {
+   "id": "recorded-showcase-anchor",
+   "question": "Who ultimately owns Anchor Ltd? Show any ownership loop, outside holders and who serves as an officer there.",
+   "type": "loop",
+   "language": "en",
+   "answer": "2 owners trace to Anchor Ltd.",
+   "summary": "Anchor Ltd is a company, filed as active, incorporated in 1999, in the professional and technical sector. It has 2 direct holders, 1 direct holding, 5 sister companies and 5 officers. The first of 2 listed owners is Ostrel B., one link up, with more than 50 and under 75 percent. It carries 2 Insights flags.",
+   "subject": "c:ZZ030006",
+   "lit": [
+    "c:ZZ030005",
+    "c:ZZ030006",
+    "c:ZZ030007",
+    "e:W0500",
+    "e:W0556",
+    "p:W0001",
+    "p:W3198",
+    "p:W3199"
+   ],
+   "turn": {
+    "id": "S02",
+    "n": 2
+   },
+   "recorded_on": "2026-12-06",
+   "accepted_card": false,
+   "view": {
+    "lead": "2 owners trace to Anchor Ltd.",
+    "blocks": [
+     {
+      "k": "section",
+      "title": "Holdings in the loop"
+     },
+     {
+      "k": "table",
+      "cols": [
+       "Holder",
+       "Company",
+       "Stake"
+      ],
+      "rows": [
+       {
+        "cells": [
+         {
+          "node": "c:ZZ030006",
+          "text": "Anchor Ltd"
+         },
+         {
+          "node": "c:ZZ030007",
+          "text": "Inkwell Ltd"
+         },
+         "more than 25 up to 50 percent"
+        ],
+        "lit": {
+         "nodes": [
+          "c:ZZ030006",
+          "c:ZZ030007",
+          "c:ZZ030005"
+         ],
+         "edges": [
+          "r:00007"
+         ]
+        }
+       },
+       {
+        "cells": [
+         {
+          "node": "c:ZZ030007",
+          "text": "Inkwell Ltd"
+         },
+         {
+          "node": "c:ZZ030005",
+          "text": "Quill Ltd"
+         },
+         "more than 25 up to 50 percent"
+        ],
+        "lit": {
+         "nodes": [
+          "c:ZZ030006",
+          "c:ZZ030007",
+          "c:ZZ030005"
+         ],
+         "edges": [
+          "r:00008"
+         ]
+        }
+       },
+       {
+        "cells": [
+         {
+          "node": "c:ZZ030005",
+          "text": "Quill Ltd"
+         },
+         {
+          "node": "c:ZZ030006",
+          "text": "Anchor Ltd"
+         },
+         "more than 25 up to 50 percent"
+        ],
+        "lit": {
+         "nodes": [
+          "c:ZZ030006",
+          "c:ZZ030007",
+          "c:ZZ030005"
+         ],
+         "edges": [
+          "r:00009"
+         ]
+        }
+       }
+      ],
+      "note": null
+     },
+     {
+      "k": "section",
+      "title": "Outside holding"
+     },
+     {
+      "k": "table",
+      "cols": [
+       "Holder",
+       "Company",
+       "Stake"
+      ],
+      "rows": [
+       {
+        "cells": [
+         {
+          "node": "p:W0001",
+          "text": "Ostrel B."
+         },
+         {
+          "node": "c:ZZ030006",
+          "text": "Anchor Ltd"
+         },
+         "more than 50 and under 75 percent"
+        ],
+        "lit": {
+         "nodes": [
+          "p:W0001",
+          "c:ZZ030006"
+         ],
+         "edges": [
+          "r:00006"
+         ]
+        }
+       }
+      ],
+      "note": null
+     },
+     {
+      "k": "section",
+      "title": "Anchor Ltd officers"
+     },
+     {
+      "k": "table",
+      "cols": [
+       "Officer",
+       "Role"
+      ],
+      "rows": [
+       {
+        "cells": [
+         {
+          "node": "e:W0500",
+          "text": "Harlow Corporate Services Limited"
+         },
+         "corporate secretary"
+        ],
+        "lit": {
+         "nodes": [
+          "e:W0500",
+          "c:ZZ030006"
+         ],
+         "edges": [
+          "o:00069"
+         ]
+        }
+       },
+       {
+        "cells": [
+         {
+          "node": "c:ZZ030005",
+          "text": "Quill Ltd"
+         },
+         "corporate director"
+        ],
+        "lit": {
+         "nodes": [
+          "c:ZZ030005",
+          "c:ZZ030006"
+         ],
+         "edges": [
+          "o:00148"
+         ]
+        }
+       },
+       {
+        "cells": [
+         {
+          "node": "e:W0556",
+          "text": "Lysander Nominees Limited"
+         },
+         "corporate nominee director"
+        ],
+        "lit": {
+         "nodes": [
+          "e:W0556",
+          "c:ZZ030006"
+         ],
+         "edges": [
+          "o:00238"
+         ]
+        }
+       },
+       {
+        "cells": [
+         {
+          "node": "p:W3198",
+          "text": "Dev A."
+         },
+         "director"
+        ],
+        "lit": {
+         "nodes": [
+          "p:W3198",
+          "c:ZZ030006"
+         ],
+         "edges": [
+          "o:00318"
+         ]
+        }
+       },
+       {
+        "cells": [
+         {
+          "node": "p:W3199",
+          "text": "Omar R."
+         },
+         "secretary"
+        ],
+        "lit": {
+         "nodes": [
+          "p:W3199",
+          "c:ZZ030006"
+         ],
+         "edges": [
+          "o:00319"
+         ]
+        }
+       }
+      ],
+      "note": null
+     }
+    ],
+    "footer": null,
+    "lit": {
+     "nodes": [
+      "c:ZZ030005",
+      "c:ZZ030006",
+      "c:ZZ030007",
+      "e:W0500",
+      "e:W0556",
+      "p:W0001",
+      "p:W3198",
+      "p:W3199"
+     ],
+     "edges": [
+      "r:00007",
+      "r:00008",
+      "r:00009",
+      "r:00006",
+      "o:00069",
+      "o:00148",
+      "o:00238",
+      "o:00318",
+      "o:00319"
+     ]
+    }
+   },
+   "queries": [
+    {
+     "name": "anchor_loop_and_outside_holding",
+     "cypher": "MATCH p = (a:Company {id: $id})-[:CONTROLS*2..8]->(a)\nWHERE ALL(n IN nodes(p)[1..-1] WHERE n <> a AND single(other IN nodes(p)[1..-1] WHERE other = n))\nOPTIONAL MATCH (outside)-[holding:CONTROLS]->(a) WHERE NOT outside IN nodes(p)\nRETURN [n IN nodes(p) | n.id] + [outside.id] AS nodes, [n IN nodes(p) | n.name] AS loop, [r IN relationships(p) | r.id] AS edges, [r IN relationships(p) | r.bands] AS bands,\n       outside.id AS outside_id, coalesce(outside.name, outside.display) AS outside_holder, holding.id AS outside_link, holding.bands AS outside_bands\nORDER BY edges, outside_id",
+     "params": {
+      "id": "c:ZZ030006"
+     },
+     "rows": [
+      {
+       "bands": [
+        [
+         "shares_25_50",
+         "votes_25_50"
+        ],
+        [
+         "shares_25_50",
+         "votes_25_50"
+        ],
+        [
+         "shares_25_50",
+         "votes_25_50"
+        ]
+       ],
+       "edges": [
+        "r:00007",
+        "r:00008",
+        "r:00009"
+       ],
+       "loop": [
+        "Anchor Ltd",
+        "Inkwell Ltd",
+        "Quill Ltd",
+        "Anchor Ltd"
+       ],
+       "nodes": [
+        "c:ZZ030006",
+        "c:ZZ030007",
+        "c:ZZ030005",
+        "c:ZZ030006",
+        "p:W0001"
+       ],
+       "outside_bands": [
+        "shares_50_75",
+        "votes_50_75"
+       ],
+       "outside_holder": "Ostrel B.",
+       "outside_id": "p:W0001",
+       "outside_link": "r:00006"
+      }
+     ]
+    },
+    {
+     "name": "anchor_officers",
+     "cypher": "MATCH (officer)-[appointment:OFFICER_OF]->(a:Company {id: $id})\nRETURN [officer.id, a.id] AS nodes, a.name AS company, coalesce(officer.name, officer.display) AS officer,\n       appointment.id AS appointment, appointment.role AS role, appointment.nominee AS nominee\nORDER BY appointment",
+     "params": {
+      "id": "c:ZZ030006"
+     },
+     "rows": [
+      {
+       "appointment": "o:00069",
+       "company": "Anchor Ltd",
+       "nodes": [
+        "e:W0500",
+        "c:ZZ030006"
+       ],
+       "nominee": false,
+       "officer": "Harlow Corporate Services Limited",
+       "role": "corporate-secretary"
+      },
+      {
+       "appointment": "o:00148",
+       "company": "Anchor Ltd",
+       "nodes": [
+        "c:ZZ030005",
+        "c:ZZ030006"
+       ],
+       "nominee": false,
+       "officer": "Quill Ltd",
+       "role": "corporate-director"
+      },
+      {
+       "appointment": "o:00238",
+       "company": "Anchor Ltd",
+       "nodes": [
+        "e:W0556",
+        "c:ZZ030006"
+       ],
+       "nominee": true,
+       "officer": "Lysander Nominees Limited",
+       "role": "corporate-nominee-director"
+      },
+      {
+       "appointment": "o:00318",
+       "company": "Anchor Ltd",
+       "nodes": [
+        "p:W3198",
+        "c:ZZ030006"
+       ],
+       "nominee": false,
+       "officer": "Dev A.",
+       "role": "director"
+      },
+      {
+       "appointment": "o:00319",
+       "company": "Anchor Ltd",
+       "nodes": [
+        "p:W3199",
+        "c:ZZ030006"
+       ],
+       "nominee": false,
+       "officer": "Omar R.",
+       "role": "secretary"
+      }
+     ]
+    },
+    {
+     "name": "anchor_loop_holding_band",
+     "cypher": "MATCH ()-[r:CONTROLS]->()\nWHERE r.id = $edge AND 'shares_25_50' IN r.bands AND 'votes_25_50' IN r.bands\nRETURN 25 AS exclusive_lower_percent, 50 AS inclusive_upper_percent",
+     "params": {
+      "edge": "r:00007"
+     },
+     "rows": [
+      {
+       "exclusive_lower_percent": 25,
+       "inclusive_upper_percent": 50
+      }
+     ]
+    },
+    {
+     "name": "anchor_holders",
+     "cypher": "MATCH (holder)-[holding:CONTROLS]->(a:Company {id: $id})\nRETURN [holder.id, a.id] AS nodes, coalesce(holder.name, holder.display) AS holder, holding.id AS holding, holding.bands AS bands\nORDER BY holding",
+     "params": {
+      "id": "c:ZZ030006"
+     },
+     "rows": [
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75"
+       ],
+       "holder": "Ostrel B.",
+       "holding": "r:00006",
+       "nodes": [
+        "p:W0001",
+        "c:ZZ030006"
+       ]
+      },
+      {
+       "bands": [
+        "shares_25_50",
+        "votes_25_50"
+       ],
+       "holder": "Quill Ltd",
+       "holding": "r:00009",
+       "nodes": [
+        "c:ZZ030005",
+        "c:ZZ030006"
+       ]
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "shown": "2",
+     "query": 3,
+     "rows": 2
+    },
+    {
+     "shown": "Anchor Ltd",
+     "query": 1,
+     "row": 0,
+     "column": "company",
+     "value": "Anchor Ltd"
+    }
+   ],
+   "curated_card": true
+  },
+  {
+   "id": "recorded-showcase-zorvex",
+   "question": "What does Zorvex Q. control?",
+   "type": "holdings",
+   "language": "en",
+   "answer": "Zorvex Q. holds or serves 120 companies.",
+   "summary": "Zorvex Q. is a person. Zorvex Q. holds 120 companies directly. The largest stake is in Amber Vale Education Ltd, with 75 percent or more.",
+   "subject": "p:W0009",
+   "lit": [
+    "c:ZZ031506",
+    "c:ZZ031507",
+    "c:ZZ031508",
+    "c:ZZ031509",
+    "c:ZZ031510",
+    "c:ZZ031511",
+    "c:ZZ031512",
+    "c:ZZ031513",
+    "c:ZZ031514",
+    "c:ZZ031515",
+    "c:ZZ031516",
+    "c:ZZ031517",
+    "c:ZZ031518",
+    "c:ZZ031519",
+    "c:ZZ031520",
+    "c:ZZ031521",
+    "c:ZZ031522",
+    "c:ZZ031523",
+    "c:ZZ031524",
+    "c:ZZ031525",
+    "c:ZZ031526",
+    "c:ZZ031527",
+    "c:ZZ031528",
+    "c:ZZ031529",
+    "c:ZZ031530",
+    "c:ZZ031531",
+    "c:ZZ031532",
+    "c:ZZ031533",
+    "c:ZZ031534",
+    "c:ZZ031535",
+    "c:ZZ031536",
+    "c:ZZ031537",
+    "c:ZZ031538",
+    "c:ZZ031539",
+    "c:ZZ031540",
+    "c:ZZ031541",
+    "c:ZZ031542",
+    "c:ZZ031543",
+    "c:ZZ031544",
+    "c:ZZ031545",
+    "c:ZZ031546",
+    "c:ZZ031547",
+    "c:ZZ031548",
+    "c:ZZ031549",
+    "c:ZZ031550",
+    "c:ZZ031551",
+    "c:ZZ031552",
+    "c:ZZ031553",
+    "c:ZZ031554",
+    "c:ZZ031555",
+    "c:ZZ031556",
+    "c:ZZ031557",
+    "c:ZZ031558",
+    "c:ZZ031559",
+    "c:ZZ031560",
+    "c:ZZ031561",
+    "c:ZZ031562",
+    "c:ZZ031563",
+    "c:ZZ031564",
+    "c:ZZ031565",
+    "c:ZZ031566",
+    "c:ZZ031567",
+    "c:ZZ031568",
+    "c:ZZ031569",
+    "c:ZZ031570",
+    "c:ZZ031571",
+    "c:ZZ031572",
+    "c:ZZ031573",
+    "c:ZZ031574",
+    "c:ZZ031575",
+    "c:ZZ031576",
+    "c:ZZ031577",
+    "c:ZZ031578",
+    "c:ZZ031579",
+    "c:ZZ031580",
+    "c:ZZ031581",
+    "c:ZZ031582",
+    "c:ZZ031583",
+    "c:ZZ031584",
+    "c:ZZ031585",
+    "c:ZZ031586",
+    "c:ZZ031587",
+    "c:ZZ031588",
+    "c:ZZ031589",
+    "c:ZZ031590",
+    "c:ZZ031591",
+    "c:ZZ031592",
+    "c:ZZ031593",
+    "c:ZZ031594",
+    "c:ZZ031595",
+    "c:ZZ031596",
+    "c:ZZ031597",
+    "c:ZZ031598",
+    "c:ZZ031599",
+    "c:ZZ031600",
+    "c:ZZ031601",
+    "c:ZZ031602",
+    "c:ZZ031603",
+    "c:ZZ031604",
+    "c:ZZ031605",
+    "c:ZZ031606",
+    "c:ZZ031607",
+    "c:ZZ031608",
+    "c:ZZ031609",
+    "c:ZZ031610",
+    "c:ZZ031611",
+    "c:ZZ031612",
+    "c:ZZ031613",
+    "c:ZZ031614",
+    "c:ZZ031615",
+    "c:ZZ031616",
+    "c:ZZ031617",
+    "c:ZZ031618",
+    "c:ZZ031619",
+    "c:ZZ031620",
+    "c:ZZ031621",
+    "c:ZZ031622",
+    "c:ZZ031623",
+    "c:ZZ031624",
+    "c:ZZ031625",
+    "p:W0009"
+   ],
+   "turn": {
+    "id": "S03",
+    "n": 4
+   },
+   "recorded_on": "2026-12-06",
+   "accepted_card": false,
+   "view": {
+    "lead": "Zorvex Q. holds or serves 120 companies.",
+    "blocks": [
+     {
+      "k": "section",
+      "title": "Direct holdings"
+     },
+     {
+      "k": "table",
+      "cols": [
+       "Company",
+       "Shares or votes"
+      ],
+      "rows": [
+       {
+        "cells": [
+         {
+          "node": "c:ZZ031559",
+          "text": "Amber Vale Education Ltd"
+         },
+         "75 percent or more"
+        ],
+        "lit": {
+         "nodes": [
+          "p:W0009",
+          "c:ZZ031559"
+         ],
+         "edges": [
+          "r:01419"
+         ]
+        }
+       },
+       {
+        "cells": [
+         {
+          "node": "c:ZZ031607",
+          "text": "Birch Gate Consulting Ltd"
+         },
+         "75 percent or more of votes"
+        ],
+        "lit": {
+         "nodes": [
+          "p:W0009",
+          "c:ZZ031607"
+         ],
+         "edges": [
+          "r:01467"
+         ]
+        }
+       },
+       {
+        "cells": [
+         {
+          "node": "c:ZZ031588",
+          "text": "Cedar Labs Ltd"
+         },
+         "75 percent or more of votes"
+        ],
+        "lit": {
+         "nodes": [
+          "p:W0009",
+          "c:ZZ031588"
+         ],
+         "edges": [
+          "r:01448"
+         ]
+        }
+       },
+       {
+        "cells": [
+         {
+          "node": "c:ZZ031514",
+          "text": "Copper Green Education Limited"
+         },
+         "75 percent or more"
+        ],
+        "lit": {
+         "nodes": [
+          "p:W0009",
+          "c:ZZ031514"
+         ],
+         "edges": [
+          "r:01374"
+         ]
+        }
+       },
+       {
+        "cells": [
+         {
+          "node": "c:ZZ031622",
+          "text": "Copper Worth Health Ltd"
+         },
+         "75 percent or more of shares"
+        ],
+        "lit": {
+         "nodes": [
+          "p:W0009",
+          "c:ZZ031622"
+         ],
+         "edges": [
+          "r:01482"
+         ]
+        }
+       },
+       {
+        "cells": [
+         {
+          "node": "c:ZZ031584",
+          "text": "Eddy Cross Marine Limited"
+         },
+         "75 percent or more"
+        ],
+        "lit": {
+         "nodes": [
+          "p:W0009",
+          "c:ZZ031584"
+         ],
+         "edges": [
+          "r:01444"
+         ]
+        }
+       },
+       {
+        "cells": [
+         {
+          "node": "c:ZZ031561",
+          "text": "Elm Engineering Ltd"
+         },
+         "75 percent or more"
+        ],
+        "lit": {
+         "nodes": [
+          "p:W0009",
+          "c:ZZ031561"
+         ],
+         "edges": [
+          "r:01421"
+         ]
+        }
+       },
+       {
+        "cells": [
+         {
+          "node": "c:ZZ031564",
+          "text": "Fern Park Print Ltd"
+         },
+         "75 percent or more"
+        ],
+        "lit": {
+         "nodes": [
+          "p:W0009",
+          "c:ZZ031564"
+         ],
+         "edges": [
+          "r:01424"
+         ]
+        }
+       },
+       {
+        "cells": [
+         {
+          "node": "c:ZZ031595",
+          "text": "Flint Engineering Ltd"
+         },
+         "75 percent or more of votes"
+        ],
+        "lit": {
+         "nodes": [
+          "p:W0009",
+          "c:ZZ031595"
+         ],
+         "edges": [
+          "r:01455"
+         ]
+        }
+       },
+       {
+        "cells": [
+         {
+          "node": "c:ZZ031589",
+          "text": "Flint Fitness LLP"
+         },
+         "75 percent or more of shares"
+        ],
+        "lit": {
+         "nodes": [
+          "p:W0009",
+          "c:ZZ031589"
+         ],
+         "edges": [
+          "r:01449"
+         ]
+        }
+       },
+       {
+        "cells": [
+         {
+          "node": "c:ZZ031534",
+          "text": "Harrow Meadow Fitness Ltd"
+         },
+         "75 percent or more"
+        ],
+        "lit": {
+         "nodes": [
+          "p:W0009",
+          "c:ZZ031534"
+         ],
+         "edges": [
+          "r:01394"
+         ]
+        }
+       },
+       {
+        "cells": [
+         {
+          "node": "c:ZZ031551",
+          "text": "Hazel Property LLP"
+         },
+         "75 percent or more"
+        ],
+        "lit": {
+         "nodes": [
+          "p:W0009",
+          "c:ZZ031551"
+         ],
+         "edges": [
+          "r:01411"
+         ]
+        }
+       }
+      ],
+      "note": "Showing 12 of 120 companies. The map and Cypher cover all 120."
+     }
+    ],
+    "footer": null,
+    "lit": {
+     "nodes": [
+      "c:ZZ031506",
+      "c:ZZ031507",
+      "c:ZZ031508",
+      "c:ZZ031509",
+      "c:ZZ031510",
+      "c:ZZ031511",
+      "c:ZZ031512",
+      "c:ZZ031513",
+      "c:ZZ031514",
+      "c:ZZ031515",
+      "c:ZZ031516",
+      "c:ZZ031517",
+      "c:ZZ031518",
+      "c:ZZ031519",
+      "c:ZZ031520",
+      "c:ZZ031521",
+      "c:ZZ031522",
+      "c:ZZ031523",
+      "c:ZZ031524",
+      "c:ZZ031525",
+      "c:ZZ031526",
+      "c:ZZ031527",
+      "c:ZZ031528",
+      "c:ZZ031529",
+      "c:ZZ031530",
+      "c:ZZ031531",
+      "c:ZZ031532",
+      "c:ZZ031533",
+      "c:ZZ031534",
+      "c:ZZ031535",
+      "c:ZZ031536",
+      "c:ZZ031537",
+      "c:ZZ031538",
+      "c:ZZ031539",
+      "c:ZZ031540",
+      "c:ZZ031541",
+      "c:ZZ031542",
+      "c:ZZ031543",
+      "c:ZZ031544",
+      "c:ZZ031545",
+      "c:ZZ031546",
+      "c:ZZ031547",
+      "c:ZZ031548",
+      "c:ZZ031549",
+      "c:ZZ031550",
+      "c:ZZ031551",
+      "c:ZZ031552",
+      "c:ZZ031553",
+      "c:ZZ031554",
+      "c:ZZ031555",
+      "c:ZZ031556",
+      "c:ZZ031557",
+      "c:ZZ031558",
+      "c:ZZ031559",
+      "c:ZZ031560",
+      "c:ZZ031561",
+      "c:ZZ031562",
+      "c:ZZ031563",
+      "c:ZZ031564",
+      "c:ZZ031565",
+      "c:ZZ031566",
+      "c:ZZ031567",
+      "c:ZZ031568",
+      "c:ZZ031569",
+      "c:ZZ031570",
+      "c:ZZ031571",
+      "c:ZZ031572",
+      "c:ZZ031573",
+      "c:ZZ031574",
+      "c:ZZ031575",
+      "c:ZZ031576",
+      "c:ZZ031577",
+      "c:ZZ031578",
+      "c:ZZ031579",
+      "c:ZZ031580",
+      "c:ZZ031581",
+      "c:ZZ031582",
+      "c:ZZ031583",
+      "c:ZZ031584",
+      "c:ZZ031585",
+      "c:ZZ031586",
+      "c:ZZ031587",
+      "c:ZZ031588",
+      "c:ZZ031589",
+      "c:ZZ031590",
+      "c:ZZ031591",
+      "c:ZZ031592",
+      "c:ZZ031593",
+      "c:ZZ031594",
+      "c:ZZ031595",
+      "c:ZZ031596",
+      "c:ZZ031597",
+      "c:ZZ031598",
+      "c:ZZ031599",
+      "c:ZZ031600",
+      "c:ZZ031601",
+      "c:ZZ031602",
+      "c:ZZ031603",
+      "c:ZZ031604",
+      "c:ZZ031605",
+      "c:ZZ031606",
+      "c:ZZ031607",
+      "c:ZZ031608",
+      "c:ZZ031609",
+      "c:ZZ031610",
+      "c:ZZ031611",
+      "c:ZZ031612",
+      "c:ZZ031613",
+      "c:ZZ031614",
+      "c:ZZ031615",
+      "c:ZZ031616",
+      "c:ZZ031617",
+      "c:ZZ031618",
+      "c:ZZ031619",
+      "c:ZZ031620",
+      "c:ZZ031621",
+      "c:ZZ031622",
+      "c:ZZ031623",
+      "c:ZZ031624",
+      "c:ZZ031625",
+      "p:W0009"
+     ],
+     "edges": [
+      "r:01405",
+      "r:01452",
+      "r:01393",
+      "r:01419",
+      "r:01386",
+      "r:01381",
+      "r:01457",
+      "r:01483",
+      "r:01467",
+      "r:01442",
+      "r:01366",
+      "r:01389",
+      "r:01410",
+      "r:01463",
+      "r:01448",
+      "r:01369",
+      "r:01403",
+      "r:01374",
+      "r:01388",
+      "r:01395",
+      "r:01482",
+      "r:01387",
+      "r:01384",
+      "r:01444",
+      "r:01434",
+      "r:01421",
+      "r:01407",
+      "r:01472",
+      "r:01436",
+      "r:01406",
+      "r:01453",
+      "r:01370",
+      "r:01464",
+      "r:01424",
+      "r:01455",
+      "r:01449",
+      "r:01465",
+      "r:01408",
+      "r:01462",
+      "r:01392",
+      "r:01451",
+      "r:01372",
+      "r:01415",
+      "r:01394",
+      "r:01371",
+      "r:01411",
+      "r:01479",
+      "r:01413",
+      "r:01481",
+      "r:01474",
+      "r:01477",
+      "r:01429",
+      "r:01427",
+      "r:01404",
+      "r:01456",
+      "r:01437",
+      "r:01441",
+      "r:01377",
+      "r:01480",
+      "r:01459",
+      "r:01438",
+      "r:01468",
+      "r:01378",
+      "r:01485",
+      "r:01382",
+      "r:01473",
+      "r:01476",
+      "r:01433",
+      "r:01414",
+      "r:01460",
+      "r:01423",
+      "r:01428",
+      "r:01475",
+      "r:01466",
+      "r:01431",
+      "r:01447",
+      "r:01471",
+      "r:01383",
+      "r:01379",
+      "r:01469",
+      "r:01470",
+      "r:01425",
+      "r:01445",
+      "r:01443",
+      "r:01368",
+      "r:01397",
+      "r:01435",
+      "r:01454",
+      "r:01430",
+      "r:01446",
+      "r:01398",
+      "r:01376",
+      "r:01461",
+      "r:01367",
+      "r:01390",
+      "r:01478",
+      "r:01380",
+      "r:01416",
+      "r:01422",
+      "r:01417",
+      "r:01458",
+      "r:01439",
+      "r:01375",
+      "r:01399",
+      "r:01391",
+      "r:01412",
+      "r:01450",
+      "r:01418",
+      "r:01401",
+      "r:01420",
+      "r:01396",
+      "r:01400",
+      "r:01402",
+      "r:01484",
+      "r:01409",
+      "r:01426",
+      "r:01440",
+      "r:01385",
+      "r:01373",
+      "r:01432"
+     ]
+    }
+   },
+   "queries": [
+    {
+     "name": "zorvex_direct_holdings",
+     "cypher": "MATCH (owner:Person {id: $id})-[holding:CONTROLS]->(company:Company)\nRETURN [owner.id, company.id] AS nodes, owner.display AS owner, company.name AS company,\n       holding.id AS edge, holding.bands AS bands\nORDER BY company, edge",
+     "params": {
+      "id": "p:W0009"
+     },
+     "rows": [
+      {
+       "bands": [
+        "votes_50_75"
+       ],
+       "company": "Amber Foods Ltd",
+       "edge": "r:01452",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031592"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_50_75"
+       ],
+       "company": "Amber Roasting Limited",
+       "edge": "r:01405",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031545"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_50_75"
+       ],
+       "company": "Amber Stone Trading Ltd",
+       "edge": "r:01393",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031533"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100"
+       ],
+       "company": "Amber Vale Education Ltd",
+       "edge": "r:01419",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031559"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_25_50",
+        "votes_25_50"
+       ],
+       "company": "Amber Vale Logistics Ltd",
+       "edge": "r:01386",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031526"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75"
+       ],
+       "company": "Amber Worth Software LLP",
+       "edge": "r:01381",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031521"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "votes_50_75"
+       ],
+       "company": "Aspen Digital Ltd",
+       "edge": "r:01457",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031597"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75"
+       ],
+       "company": "Aspen Travel Ltd",
+       "edge": "r:01483",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031623"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "votes_75_100"
+       ],
+       "company": "Birch Gate Consulting Ltd",
+       "edge": "r:01467",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031607"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "votes_50_75"
+       ],
+       "company": "Bramble Brook Property Ltd",
+       "edge": "r:01442",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031582"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75"
+       ],
+       "company": "Briar Brook Packaging Ltd",
+       "edge": "r:01366",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031506"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_25_50"
+       ],
+       "company": "Briar Cliff Trading Ltd",
+       "edge": "r:01389",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031529"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75"
+       ],
+       "company": "Briar Wood Health Ltd",
+       "edge": "r:01410",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031550"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75"
+       ],
+       "company": "Cedar Ford Software Ltd",
+       "edge": "r:01463",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031603"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "votes_75_100"
+       ],
+       "company": "Cedar Labs Ltd",
+       "edge": "r:01448",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031588"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75"
+       ],
+       "company": "Cedar Leisure Ltd",
+       "edge": "r:01369",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031509"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "votes_25_50"
+       ],
+       "company": "Clover Gate Energy LLP",
+       "edge": "r:01403",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031543"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100"
+       ],
+       "company": "Copper Green Education Limited",
+       "edge": "r:01374",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031514"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75"
+       ],
+       "company": "Copper Ridge Capital Ltd",
+       "edge": "r:01388",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031528"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75"
+       ],
+       "company": "Copper Trading Ltd",
+       "edge": "r:01395",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031535"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_75_100"
+       ],
+       "company": "Copper Worth Health Ltd",
+       "edge": "r:01482",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031622"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75"
+       ],
+       "company": "Dale Digital Ltd",
+       "edge": "r:01387",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031527"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_25_50"
+       ],
+       "company": "Dale Worth Partners Ltd",
+       "edge": "r:01384",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031524"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100"
+       ],
+       "company": "Eddy Cross Marine Limited",
+       "edge": "r:01444",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031584"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "votes_50_75"
+       ],
+       "company": "Eddy Lane Media Ltd",
+       "edge": "r:01434",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031574"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100"
+       ],
+       "company": "Elm Engineering Ltd",
+       "edge": "r:01421",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031561"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "significant_influence"
+       ],
+       "company": "Ember Croft Health Ltd",
+       "edge": "r:01407",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031547"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_25_50",
+        "votes_25_50"
+       ],
+       "company": "Ember Logistics Ltd",
+       "edge": "r:01472",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031612"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_25_50",
+        "votes_25_50"
+       ],
+       "company": "Ember Stone Health Limited",
+       "edge": "r:01436",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031576"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75"
+       ],
+       "company": "Fallow Fitness Ltd",
+       "edge": "r:01406",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031546"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_25_50",
+        "votes_25_50"
+       ],
+       "company": "Fallow Mill Media Ltd",
+       "edge": "r:01453",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031593"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_25_50",
+        "votes_25_50"
+       ],
+       "company": "Fallow Textiles Ltd",
+       "edge": "r:01370",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031510"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "votes_50_75"
+       ],
+       "company": "Fallow Trading Limited",
+       "edge": "r:01464",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031604"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100"
+       ],
+       "company": "Fern Park Print Ltd",
+       "edge": "r:01424",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031564"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "votes_75_100"
+       ],
+       "company": "Flint Engineering Ltd",
+       "edge": "r:01455",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031595"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_75_100"
+       ],
+       "company": "Flint Fitness LLP",
+       "edge": "r:01449",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031589"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75"
+       ],
+       "company": "Garnet Field Storage LLP",
+       "edge": "r:01465",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031605"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75",
+        "appoints_directors"
+       ],
+       "company": "Garnet Ford Motors Limited",
+       "edge": "r:01408",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031548"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_25_50",
+        "votes_25_50"
+       ],
+       "company": "Garnet Shaw Textiles Limited",
+       "edge": "r:01462",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031602"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_25_50",
+        "votes_25_50"
+       ],
+       "company": "Garnet Worth Freight Limited",
+       "edge": "r:01392",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031532"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_25_50",
+        "votes_25_50",
+        "appoints_directors"
+       ],
+       "company": "Glen Farms Ltd",
+       "edge": "r:01451",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031591"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "votes_50_75"
+       ],
+       "company": "Gorse Vale Leisure Ltd",
+       "edge": "r:01372",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031512"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_25_50",
+        "votes_25_50"
+       ],
+       "company": "Harrow Leisure Plc",
+       "edge": "r:01415",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031555"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100"
+       ],
+       "company": "Harrow Meadow Fitness Ltd",
+       "edge": "r:01394",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031534"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75"
+       ],
+       "company": "Hazel Marsh Marine Ltd",
+       "edge": "r:01371",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031511"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100"
+       ],
+       "company": "Hazel Property LLP",
+       "edge": "r:01411",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031551"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_25_50",
+        "votes_25_50"
+       ],
+       "company": "Heath Freight Ltd",
+       "edge": "r:01479",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031619"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_25_50",
+        "votes_25_50",
+        "appoints_directors"
+       ],
+       "company": "Heath Hill Storage Ltd",
+       "edge": "r:01413",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031553"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100",
+        "appoints_directors"
+       ],
+       "company": "Iron Property Limited",
+       "edge": "r:01481",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031621"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "votes_50_75"
+       ],
+       "company": "Ivy Freight Ltd",
+       "edge": "r:01474",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031614"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100"
+       ],
+       "company": "Jade Health Ltd",
+       "edge": "r:01477",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031617"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75"
+       ],
+       "company": "Jade Holt Trading Ltd",
+       "edge": "r:01429",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031569"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75"
+       ],
+       "company": "Jade Packaging LLP",
+       "edge": "r:01427",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031567"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75"
+       ],
+       "company": "Jade Ridge Roasting Ltd",
+       "edge": "r:01404",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031544"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "significant_influence"
+       ],
+       "company": "Jade Storage Plc",
+       "edge": "r:01456",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031596"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "votes_25_50"
+       ],
+       "company": "Jade Ventures Ltd",
+       "edge": "r:01437",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031577"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100",
+        "appoints_directors"
+       ],
+       "company": "Jasper Shaw Consulting Ltd",
+       "edge": "r:01441",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031581"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100"
+       ],
+       "company": "Jasper Thorpe Motors Ltd",
+       "edge": "r:01377",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031517"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_75_100"
+       ],
+       "company": "Jasper Ventures Ltd",
+       "edge": "r:01480",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031620"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_25_50",
+        "votes_25_50"
+       ],
+       "company": "Juniper Bridge Partners Ltd",
+       "edge": "r:01459",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031599"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_25_50",
+        "votes_25_50"
+       ],
+       "company": "Juniper Cliff Ventures Plc",
+       "edge": "r:01438",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031578"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "significant_influence"
+       ],
+       "company": "Juniper Meadow Engineering Limited",
+       "edge": "r:01468",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031608"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100"
+       ],
+       "company": "Juniper Travel LLP",
+       "edge": "r:01378",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031518"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75"
+       ],
+       "company": "Kelp Fitness Ltd",
+       "edge": "r:01485",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031625"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_25_50",
+        "votes_25_50"
+       ],
+       "company": "Kelp Retail Ltd",
+       "edge": "r:01382",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031522"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75"
+       ],
+       "company": "Kestrel Meadow Consulting Ltd",
+       "edge": "r:01473",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031613"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75"
+       ],
+       "company": "Lark Construction Limited",
+       "edge": "r:01476",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031616"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_25_50",
+        "votes_25_50",
+        "appoints_directors"
+       ],
+       "company": "Lark Freight Limited",
+       "edge": "r:01433",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031573"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_25_50"
+       ],
+       "company": "Lark Mill Foods Ltd",
+       "edge": "r:01414",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031554"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100"
+       ],
+       "company": "Lark Shaw Retail Ltd",
+       "edge": "r:01460",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031600"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100"
+       ],
+       "company": "Lark Travel Ltd",
+       "edge": "r:01423",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031563"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100"
+       ],
+       "company": "Lark Wick Security Ltd",
+       "edge": "r:01428",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031568"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_25_50",
+        "votes_25_50"
+       ],
+       "company": "Maple Hollow Roasting Ltd",
+       "edge": "r:01475",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031615"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_25_50",
+        "votes_25_50"
+       ],
+       "company": "Maple Meadow Foods Ltd",
+       "edge": "r:01466",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031606"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "votes_75_100"
+       ],
+       "company": "Maple Mere Retail Ltd",
+       "edge": "r:01431",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031571"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_25_50",
+        "votes_25_50"
+       ],
+       "company": "Maple Textiles Ltd",
+       "edge": "r:01447",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031587"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_25_50",
+        "votes_25_50"
+       ],
+       "company": "Marlin Gate Textiles Ltd",
+       "edge": "r:01471",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031611"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "significant_influence"
+       ],
+       "company": "Marlin Hollow Holdings Limited",
+       "edge": "r:01383",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031523"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75"
+       ],
+       "company": "Moor Digital Ltd",
+       "edge": "r:01379",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031519"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75"
+       ],
+       "company": "Moor Marsh Retail Ltd",
+       "edge": "r:01469",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031609"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75",
+        "appoints_directors"
+       ],
+       "company": "Moor Moor Logistics Ltd",
+       "edge": "r:01470",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031610"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "significant_influence"
+       ],
+       "company": "Nettle Brook Group Ltd",
+       "edge": "r:01425",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031565"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "significant_influence"
+       ],
+       "company": "Nettle Hospitality Ltd",
+       "edge": "r:01445",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031585"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100"
+       ],
+       "company": "Nutmeg Brook Ventures Ltd",
+       "edge": "r:01443",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031583"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100"
+       ],
+       "company": "Oak Packaging Ltd",
+       "edge": "r:01368",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031508"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_25_50",
+        "votes_25_50"
+       ],
+       "company": "Osprey Croft Leisure Ltd",
+       "edge": "r:01397",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031537"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75"
+       ],
+       "company": "Osprey Freight Ltd",
+       "edge": "r:01435",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031575"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75"
+       ],
+       "company": "Osprey Group Ltd",
+       "edge": "r:01454",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031594"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "votes_75_100"
+       ],
+       "company": "Osprey Media Ltd",
+       "edge": "r:01430",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031570"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75"
+       ],
+       "company": "Osprey Park Property Ltd",
+       "edge": "r:01446",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031586"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_25_50",
+        "votes_25_50"
+       ],
+       "company": "Pebble Packaging LLP",
+       "edge": "r:01398",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031538"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100",
+        "appoints_directors"
+       ],
+       "company": "Pebble Stone Capital Ltd",
+       "edge": "r:01376",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031516"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75",
+        "appoints_directors"
+       ],
+       "company": "Pine Field Farms Ltd",
+       "edge": "r:01461",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031601"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "votes_75_100"
+       ],
+       "company": "Pine Moor Security Ltd",
+       "edge": "r:01367",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031507"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75"
+       ],
+       "company": "Quarry Lane Education Plc",
+       "edge": "r:01390",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031530"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100",
+        "appoints_directors"
+       ],
+       "company": "Quince Bridge Engineering Ltd",
+       "edge": "r:01478",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031618"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100"
+       ],
+       "company": "Quince Mere Services Ltd",
+       "edge": "r:01380",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031520"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100",
+        "appoints_directors"
+       ],
+       "company": "Quince Storage Ltd",
+       "edge": "r:01416",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031556"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75"
+       ],
+       "company": "Raven Croft Holdings Ltd",
+       "edge": "r:01422",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031562"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100"
+       ],
+       "company": "Raven Mere Consulting Ltd",
+       "edge": "r:01417",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031557"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100"
+       ],
+       "company": "Rowan Ridge Fitness Ltd",
+       "edge": "r:01458",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031598"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75",
+        "appoints_directors"
+       ],
+       "company": "Sorrel Education LLP",
+       "edge": "r:01439",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031579"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75"
+       ],
+       "company": "Sorrel Park Property Ltd",
+       "edge": "r:01375",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031515"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100",
+        "appoints_directors"
+       ],
+       "company": "Sorrel Thorpe Security Ltd",
+       "edge": "r:01399",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031539"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100"
+       ],
+       "company": "Tarn Consulting Ltd",
+       "edge": "r:01391",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031531"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "votes_50_75"
+       ],
+       "company": "Tarn Engineering Plc",
+       "edge": "r:01412",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031552"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100"
+       ],
+       "company": "Tarn Holt Hospitality Ltd",
+       "edge": "r:01450",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031590"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100"
+       ],
+       "company": "Thistle Green Energy Plc",
+       "edge": "r:01418",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031558"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100"
+       ],
+       "company": "Thistle Hill Roasting Ltd",
+       "edge": "r:01401",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031541"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100"
+       ],
+       "company": "Thistle Motors Ltd",
+       "edge": "r:01420",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031560"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_25_50",
+        "votes_25_50",
+        "appoints_directors"
+       ],
+       "company": "Umber Print Ltd",
+       "edge": "r:01396",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031536"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100"
+       ],
+       "company": "Yarrow Brook Partners Ltd",
+       "edge": "r:01400",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031540"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100"
+       ],
+       "company": "Yarrow Park Energy Limited",
+       "edge": "r:01402",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031542"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75"
+       ],
+       "company": "Yarrow Thorpe Engineering Ltd",
+       "edge": "r:01484",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031624"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75"
+       ],
+       "company": "Yew Gate Partners Ltd",
+       "edge": "r:01409",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031549"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_25_50"
+       ],
+       "company": "Yew Marsh Farms Ltd",
+       "edge": "r:01426",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031566"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75"
+       ],
+       "company": "Yew Vale Retail Ltd",
+       "edge": "r:01440",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031580"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75"
+       ],
+       "company": "Zephyr Field Engineering Ltd",
+       "edge": "r:01385",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031525"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_75_100"
+       ],
+       "company": "Zephyr Packaging Ltd",
+       "edge": "r:01373",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031513"
+       ],
+       "owner": "Zorvex Q."
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100",
+        "appoints_directors"
+       ],
+       "company": "Zephyr Stone Property Plc",
+       "edge": "r:01432",
+       "nodes": [
+        "p:W0009",
+        "c:ZZ031572"
+       ],
+       "owner": "Zorvex Q."
+      }
+     ]
+    },
+    {
+     "name": "zorvex_indirect_count",
+     "cypher": "MATCH (owner:Person {id: $id})\nOPTIONAL MATCH p = (owner)-[:CONTROLS*2..8]->(company:Company) WHERE ALL(n IN nodes(p) WHERE single(other IN nodes(p) WHERE other = n))\nRETURN [owner.id] AS nodes, owner.display AS owner, count(DISTINCT company) AS companies",
+     "params": {
+      "id": "p:W0009"
+     },
+     "rows": [
+      {
+       "companies": 0,
+       "nodes": [
+        "p:W0009"
+       ],
+       "owner": "Zorvex Q."
+      }
+     ]
+    },
+    {
+     "name": "zorvex_officer_roles",
+     "cypher": "MATCH (owner:Person {id: $id})\nOPTIONAL MATCH (owner)-[:OFFICER_OF]->(company:Company)\nRETURN [owner.id] AS nodes, owner.display AS owner, count(DISTINCT company) AS companies",
+     "params": {
+      "id": "p:W0009"
+     },
+     "rows": [
+      {
+       "companies": 0,
+       "nodes": [
+        "p:W0009"
+       ],
+       "owner": "Zorvex Q."
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "shown": "120",
+     "query": 0,
+     "rows": 120
+    },
+    {
+     "shown": "Zorvex Q.",
+     "query": 0,
+     "row": 0,
+     "column": "owner",
+     "value": "Zorvex Q."
+    }
+   ],
+   "curated_card": true
+  },
+  {
+   "id": "recorded-showcase-ostrel",
+   "question": "Map everything Ostrel B. controls, directly and through other companies.",
+   "type": "holdings",
+   "language": "en",
+   "answer": "Ostrel B. holds or serves 6 companies.",
+   "summary": "Ostrel B. is a person. Ostrel B. holds 6 companies directly. The largest stake is in Brindle Group Plc, with 75 percent or more.",
+   "subject": "p:W0001",
+   "lit": [
+    "c:ZZ030006",
+    "c:ZZ030008",
+    "c:ZZ030011",
+    "c:ZZ031479",
+    "c:ZZ031480",
+    "c:ZZ031481",
+    "e:W0500",
+    "p:W0001",
+    "p:W3198",
+    "p:W3203",
+    "p:W3208"
+   ],
+   "turn": {
+    "id": "S04",
+    "n": 6
+   },
+   "recorded_on": "2026-12-06",
+   "accepted_card": false,
+   "facts": [
+    {
+     "shown": "6",
+     "query": 0,
+     "row": 0,
+     "column": "companies",
+     "value": 6
+    },
+    {
+     "shown": "Ostrel B.",
+     "query": 0,
+     "row": 0,
+     "column": "owner",
+     "value": "Ostrel B."
+    }
+   ],
+   "queries": [
+    {
+     "name": "ostrel_holds_or_serves",
+     "cypher": "MATCH (owner:Person {id: $id})-[r]->(c:Company) WHERE type(r) IN ['CONTROLS', 'OFFICER_OF']\nRETURN count(DISTINCT c) AS companies, coalesce(owner.name, owner.display) AS owner",
+     "params": {
+      "id": "p:W0001"
+     },
+     "rows": [
+      {
+       "companies": 6,
+       "owner": "Ostrel B."
+      }
+     ]
+    },
+    {
+     "name": "ostrel_holdings",
+     "cypher": "MATCH (owner:Person {id: $id})-[r:CONTROLS]->(c:Company)\nRETURN c.id AS company, coalesce(c.name, c.display) AS name, r.bands AS bands ORDER BY company",
+     "params": {
+      "id": "p:W0001"
+     },
+     "rows": [
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75"
+       ],
+       "company": "c:ZZ030006",
+       "name": "Anchor Ltd"
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100"
+       ],
+       "company": "c:ZZ030008",
+       "name": "Brindle Group Plc"
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100"
+       ],
+       "company": "c:ZZ030011",
+       "name": "Halden Partners Holdings Ltd"
+      },
+      {
+       "bands": [
+        "shares_25_50",
+        "votes_25_50"
+       ],
+       "company": "c:ZZ031479",
+       "name": "Vesper Mill Logistics Ltd"
+      },
+      {
+       "bands": [
+        "shares_75_100"
+       ],
+       "company": "c:ZZ031480",
+       "name": "Thistle Dene Digital Ltd"
+      },
+      {
+       "bands": [
+        "shares_25_50",
+        "votes_25_50"
+       ],
+       "company": "c:ZZ031481",
+       "name": "Pine Hollow Capital Ltd"
+      }
+     ]
+    }
+   ],
+   "card_note": "The page drew the card from verified Relate rows.",
+   "view": {
+    "lead": "Ostrel B. holds or serves 6 companies.",
+    "blocks": [
+     {
+      "k": "ranked",
+      "rows": [
+       {
+        "id": "c:ZZ030008",
+        "name": "Brindle Group Plc",
+        "kind": "Company",
+        "text": "is held by this one · 75 percent or more",
+        "lit": {
+         "nodes": [
+          "p:W0001",
+          "c:ZZ030008"
+         ],
+         "edges": [
+          "r:00010"
+         ]
+        }
+       },
+       {
+        "id": "c:ZZ030011",
+        "name": "Halden Partners Holdings Ltd",
+        "kind": "Company",
+        "text": "is held by this one · 75 percent or more",
+        "lit": {
+         "nodes": [
+          "p:W0001",
+          "c:ZZ030011"
+         ],
+         "edges": [
+          "r:00014"
+         ]
+        }
+       },
+       {
+        "id": "c:ZZ031480",
+        "name": "Thistle Dene Digital Ltd",
+        "kind": "Company",
+        "text": "is held by this one · 75 percent or more",
+        "lit": {
+         "nodes": [
+          "p:W0001",
+          "c:ZZ031480"
+         ],
+         "edges": [
+          "r:01340"
+         ]
+        }
+       },
+       {
+        "id": "c:ZZ030006",
+        "name": "Anchor Ltd",
+        "kind": "Company",
+        "text": "is held by this one · more than 50 and under 75 percent",
+        "lit": {
+         "nodes": [
+          "p:W0001",
+          "c:ZZ030006"
+         ],
+         "edges": [
+          "r:00006"
+         ]
+        }
+       },
+       {
+        "id": "c:ZZ031481",
+        "name": "Pine Hollow Capital Ltd",
+        "kind": "Company",
+        "text": "is held by this one · more than 25 up to 50 percent",
+        "lit": {
+         "nodes": [
+          "p:W0001",
+          "c:ZZ031481"
+         ],
+         "edges": [
+          "r:01341"
+         ]
+        }
+       },
+       {
+        "id": "c:ZZ031479",
+        "name": "Vesper Mill Logistics Ltd",
+        "kind": "Company",
+        "text": "is held by this one · more than 25 up to 50 percent",
+        "lit": {
+         "nodes": [
+          "p:W0001",
+          "c:ZZ031479"
+         ],
+         "edges": [
+          "r:01339"
+         ]
+        }
+       },
+       {
+        "id": "p:W3198",
+        "name": "Dev A.",
+        "kind": "Person",
+        "text": "1",
+        "value": 1,
+        "lit": {
+         "nodes": [
+          "p:W3198"
+         ],
+         "edges": []
+        }
+       },
+       {
+        "id": "e:W0500",
+        "name": "Harlow Corporate Services Limited",
+        "kind": "Entity",
+        "text": "1",
+        "value": 1,
+        "lit": {
+         "nodes": [
+          "e:W0500"
+         ],
+         "edges": []
+        }
+       },
+       {
+        "id": "p:W3203",
+        "name": "Isla I.",
+        "kind": "Person",
+        "text": "1",
+        "value": 1,
+        "lit": {
+         "nodes": [
+          "p:W3203"
+         ],
+         "edges": []
+        }
+       },
+       {
+        "id": "p:W3208",
+        "name": "Joel M.",
+        "kind": "Person",
+        "text": "1",
+        "value": 1,
+        "lit": {
+         "nodes": [
+          "p:W3208"
+         ],
+         "edges": []
+        }
+       }
+      ],
+      "note": null
+     }
+    ],
+    "footer": null,
+    "lit": {
+     "nodes": [
+      "c:ZZ030008",
+      "p:W0001",
+      "c:ZZ030011",
+      "c:ZZ031480",
+      "c:ZZ030006",
+      "c:ZZ031481",
+      "c:ZZ031479",
+      "p:W3198",
+      "e:W0500",
+      "p:W3203",
+      "p:W3208"
+     ],
+     "edges": [
+      "r:00010",
+      "r:00014",
+      "r:01340",
+      "r:00006",
+      "r:01341",
+      "r:01339"
+     ]
+    }
+   }
+  },
+  {
+   "id": "recorded-showcase-pelvorn",
+   "question": "Which companies share Pelvorn Nominees Limited as a nominee director, who else is appointed, and who is behind those companies?",
+   "type": "holdings",
+   "language": "en",
+   "answer": "Pelvorn Nominees Limited holds or serves 3 companies.",
+   "summary": "Pelvorn Nominees Limited is an entity registered in United Kingdom. Pelvorn Nominees Limited is an officer of 3 companies.",
+   "subject": "e:W0603",
+   "lit": [
+    "c:ZZ035001",
+    "c:ZZ035002",
+    "c:ZZ035003",
+    "e:W0602",
+    "e:W0603",
+    "p:W4001",
+    "p:W4002",
+    "p:W4003"
+   ],
+   "turn": {
+    "id": "S05",
+    "n": 6
+   },
+   "recorded_on": "2026-12-06",
+   "accepted_card": false,
+   "facts": [
+    {
+     "shown": "3",
+     "query": 0,
+     "row": 0,
+     "column": "companies",
+     "value": 3
+    },
+    {
+     "shown": "Pelvorn Nominees Limited",
+     "query": 0,
+     "row": 0,
+     "column": "owner",
+     "value": "Pelvorn Nominees Limited"
+    }
+   ],
+   "queries": [
+    {
+     "name": "pelvorn_holds_or_serves",
+     "cypher": "MATCH (x {id: $id})-[r]->(c:Company) WHERE type(r) IN ['CONTROLS', 'OFFICER_OF']\nRETURN count(DISTINCT c) AS companies, coalesce(x.name, x.display) AS owner",
+     "params": {
+      "id": "e:W0603"
+     },
+     "rows": [
+      {
+       "companies": 3,
+       "owner": "Pelvorn Nominees Limited"
+      }
+     ]
+    },
+    {
+     "name": "pelvorn_officer_links",
+     "cypher": "MATCH (x {id: $id})-[r:OFFICER_OF]->(c:Company)\nRETURN c.id AS company, r.role AS role ORDER BY company",
+     "params": {
+      "id": "e:W0603"
+     },
+     "rows": [
+      {
+       "company": "c:ZZ035001",
+       "role": "corporate-nominee-director"
+      },
+      {
+       "company": "c:ZZ035002",
+       "role": "corporate-nominee-director"
+      },
+      {
+       "company": "c:ZZ035003",
+       "role": "corporate-nominee-director"
+      }
+     ]
+    },
+    {
+     "name": "pelvorn_controls",
+     "cypher": "MATCH (x {id: $id})-[r:CONTROLS]->(c:Company)\nRETURN count(DISTINCT c) AS companies",
+     "params": {
+      "id": "e:W0603"
+     },
+     "rows": [
+      {
+       "companies": 0
+      }
+     ]
+    },
+    {
+     "name": "pelvorn_controller_links",
+     "cypher": "MATCH (x {id: $id})-[:OFFICER_OF|CONTROLS]->(c:Company)<-[r:CONTROLS]-(o)\nWHERE o.id <> $id AND c.id IN $companies\nRETURN c.id AS company, o.id AS controller, r.id AS link, r.bands AS bands\nORDER BY company, link",
+     "params": {
+      "id": "e:W0603",
+      "companies": [
+       "c:ZZ035001",
+       "c:ZZ035002",
+       "c:ZZ035003"
+      ]
+     },
+     "rows": [
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100"
+       ],
+       "company": "c:ZZ035001",
+       "controller": "e:W0602",
+       "link": "r:04862"
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100"
+       ],
+       "company": "c:ZZ035002",
+       "controller": "c:ZZ035001",
+       "link": "r:04863"
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100"
+       ],
+       "company": "c:ZZ035003",
+       "controller": "c:ZZ035001",
+       "link": "r:04864"
+      }
+     ]
+    }
+   ],
+   "card_note": "The page drew the card from verified Relate rows.",
+   "view": {
+    "lead": "Pelvorn Nominees Limited holds or serves 3 companies.",
+    "blocks": [
+     {
+      "k": "ranked",
+      "rows": [
+       {
+        "id": "c:ZZ035001",
+        "name": "Ostrevan Holdings Ltd",
+        "kind": "Company",
+        "text": "has this one as an officer",
+        "lit": {
+         "nodes": [
+          "e:W0603",
+          "c:ZZ035001"
+         ],
+         "edges": [
+          "o:01121"
+         ]
+        }
+       },
+       {
+        "id": "c:ZZ035002",
+        "name": "Ostrevan Logistics Ltd",
+        "kind": "Company",
+        "text": "has this one as an officer",
+        "lit": {
+         "nodes": [
+          "e:W0603",
+          "c:ZZ035002"
+         ],
+         "edges": [
+          "o:01123"
+         ]
+        }
+       },
+       {
+        "id": "c:ZZ035003",
+        "name": "Ostrevan Property Ltd",
+        "kind": "Company",
+        "text": "has this one as an officer",
+        "lit": {
+         "nodes": [
+          "e:W0603",
+          "c:ZZ035003"
+         ],
+         "edges": [
+          "o:01125"
+         ]
+        }
+       },
+       {
+        "id": "p:W4002",
+        "name": "Felix P.",
+        "kind": "Person",
+        "text": "1",
+        "value": 1,
+        "lit": {
+         "nodes": [
+          "p:W4002"
+         ],
+         "edges": []
+        }
+       },
+       {
+        "id": "p:W4003",
+        "name": "Ingrid D.",
+        "kind": "Person",
+        "text": "1",
+        "value": 1,
+        "lit": {
+         "nodes": [
+          "p:W4003"
+         ],
+         "edges": []
+        }
+       },
+       {
+        "id": "p:W4001",
+        "name": "Marek D.",
+        "kind": "Person",
+        "text": "1",
+        "value": 1,
+        "lit": {
+         "nodes": [
+          "p:W4001"
+         ],
+         "edges": []
+        }
+       },
+       {
+        "id": "e:W0602",
+        "name": "Ostrevan Participations S.a r.l.",
+        "kind": "Entity",
+        "text": "1",
+        "value": 1,
+        "lit": {
+         "nodes": [
+          "e:W0602"
+         ],
+         "edges": []
+        }
+       }
+      ],
+      "note": null
+     },
+     {
+      "k": "section",
+      "title": "Who holds these companies"
+     },
+     {
+      "k": "ranked",
+      "rows": [
+       {
+        "id": "e:W0602",
+        "name": "Ostrevan Participations S.a r.l.",
+        "kind": "Entity",
+        "text": "holds Ostrevan Holdings Ltd · 75 percent or more",
+        "lit": {
+         "nodes": [
+          "e:W0602",
+          "c:ZZ035001"
+         ],
+         "edges": [
+          "r:04862"
+         ]
+        }
+       },
+       {
+        "id": "c:ZZ035001",
+        "name": "Ostrevan Holdings Ltd",
+        "kind": "Company",
+        "text": "holds Ostrevan Logistics Ltd · 75 percent or more",
+        "lit": {
+         "nodes": [
+          "c:ZZ035001",
+          "c:ZZ035002"
+         ],
+         "edges": [
+          "r:04863"
+         ]
+        }
+       },
+       {
+        "id": "c:ZZ035001",
+        "name": "Ostrevan Holdings Ltd",
+        "kind": "Company",
+        "text": "holds Ostrevan Property Ltd · 75 percent or more",
+        "lit": {
+         "nodes": [
+          "c:ZZ035001",
+          "c:ZZ035003"
+         ],
+         "edges": [
+          "r:04864"
+         ]
+        }
+       }
+      ],
+      "note": null
+     }
+    ],
+    "footer": null,
+    "lit": {
+     "nodes": [
+      "c:ZZ035001",
+      "e:W0603",
+      "c:ZZ035002",
+      "c:ZZ035003",
+      "p:W4002",
+      "p:W4003",
+      "p:W4001",
+      "e:W0602"
+     ],
+     "edges": [
+      "o:01121",
+      "o:01123",
+      "o:01125",
+      "r:04862",
+      "r:04863",
+      "r:04864"
+     ]
+    }
+   }
+  },
+  {
+   "id": "recorded-showcase-westmere",
+   "question": "Which companies use Westmere Company Secretaries Limited, and who controls them?",
+   "type": "holdings",
+   "language": "en",
+   "answer": "Westmere Company Secretaries Limited holds or serves 40 companies.",
+   "summary": "Westmere Company Secretaries Limited is an entity registered in United Kingdom. Westmere Company Secretaries Limited is an officer of 40 companies.",
+   "subject": "e:W0499",
+   "lit": [
+    "c:ZZ031884",
+    "c:ZZ032128",
+    "c:ZZ033168",
+    "c:ZZ033535",
+    "c:ZZ033618",
+    "c:ZZ034010",
+    "c:ZZ034013",
+    "c:ZZ034069",
+    "c:ZZ034574",
+    "c:ZZ034819",
+    "e:W0237",
+    "e:W0481",
+    "e:W0499",
+    "p:W1358",
+    "p:W1725",
+    "p:W1808",
+    "p:W2200",
+    "p:W2203",
+    "p:W2259",
+    "p:W2764",
+    "p:W3009"
+   ],
+   "turn": {
+    "id": "S08",
+    "n": 6
+   },
+   "recorded_on": "2026-12-06",
+   "accepted_card": false,
+   "facts": [
+    {
+     "shown": "40",
+     "query": 0,
+     "row": 0,
+     "column": "companies",
+     "value": 40
+    },
+    {
+     "shown": "Westmere Company Secretaries Limited",
+     "query": 0,
+     "row": 0,
+     "column": "owner",
+     "value": "Westmere Company Secretaries Limited"
+    }
+   ],
+   "queries": [
+    {
+     "name": "westmere_holds_or_serves",
+     "cypher": "MATCH (x {id: $id})-[r]->(c:Company) WHERE type(r) IN ['CONTROLS', 'OFFICER_OF']\nRETURN count(DISTINCT c) AS companies, coalesce(x.name, x.display) AS owner",
+     "params": {
+      "id": "e:W0499"
+     },
+     "rows": [
+      {
+       "companies": 40,
+       "owner": "Westmere Company Secretaries Limited"
+      }
+     ]
+    },
+    {
+     "name": "westmere_officer_links",
+     "cypher": "MATCH (x {id: $id})-[r:OFFICER_OF]->(c:Company)\nRETURN c.id AS company, r.role AS role ORDER BY company",
+     "params": {
+      "id": "e:W0499"
+     },
+     "rows": [
+      {
+       "company": "c:ZZ030379",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ030399",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ030722",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ030840",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ031060",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ031590",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ031698",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ031730",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ031859",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ031884",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ032128",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ032165",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ032204",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ032227",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ032298",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ032639",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ032754",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ032803",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ032815",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ032847",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ032973",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ033168",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ033249",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ033535",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ033618",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ033687",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ033838",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ033853",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ033977",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ034010",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ034013",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ034069",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ034097",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ034207",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ034574",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ034602",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ034610",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ034645",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ034815",
+       "role": "corporate-secretary"
+      },
+      {
+       "company": "c:ZZ034819",
+       "role": "corporate-secretary"
+      }
+     ]
+    },
+    {
+     "name": "westmere_controls",
+     "cypher": "MATCH (x {id: $id})-[r:CONTROLS]->(c:Company)\nRETURN count(DISTINCT c) AS companies",
+     "params": {
+      "id": "e:W0499"
+     },
+     "rows": [
+      {
+       "companies": 0
+      }
+     ]
+    },
+    {
+     "name": "westmere_controller_links",
+     "cypher": "MATCH (x {id: $id})-[:OFFICER_OF|CONTROLS]->(c:Company)<-[r:CONTROLS]-(o)\nWHERE o.id <> $id AND c.id IN $companies\nRETURN c.id AS company, o.id AS controller, r.id AS link, r.bands AS bands\nORDER BY company, link",
+     "params": {
+      "id": "e:W0499",
+      "companies": [
+       "c:ZZ032128",
+       "c:ZZ034574",
+       "c:ZZ033168",
+       "c:ZZ033618",
+       "c:ZZ033535",
+       "c:ZZ034069",
+       "c:ZZ034819",
+       "c:ZZ034013",
+       "c:ZZ034010",
+       "c:ZZ031884"
+      ]
+     },
+     "rows": [
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100"
+       ],
+       "company": "c:ZZ031884",
+       "controller": "e:W0237",
+       "link": "r:01744"
+      },
+      {
+       "bands": [
+        "votes_50_75"
+       ],
+       "company": "c:ZZ032128",
+       "controller": "e:W0481",
+       "link": "r:01988"
+      },
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75"
+       ],
+       "company": "c:ZZ033168",
+       "controller": "p:W1358",
+       "link": "r:03028"
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100"
+       ],
+       "company": "c:ZZ033535",
+       "controller": "p:W1725",
+       "link": "r:03395"
+      },
+      {
+       "bands": [
+        "shares_75_100",
+        "votes_75_100",
+        "appoints_directors"
+       ],
+       "company": "c:ZZ033618",
+       "controller": "p:W1808",
+       "link": "r:03478"
+      },
+      {
+       "bands": [
+        "significant_influence"
+       ],
+       "company": "c:ZZ034010",
+       "controller": "p:W2200",
+       "link": "r:03870"
+      },
+      {
+       "bands": [
+        "shares_25_50",
+        "votes_25_50"
+       ],
+       "company": "c:ZZ034013",
+       "controller": "p:W2203",
+       "link": "r:03873"
+      },
+      {
+       "bands": [
+        "significant_influence"
+       ],
+       "company": "c:ZZ034069",
+       "controller": "p:W2259",
+       "link": "r:03929"
+      },
+      {
+       "bands": [
+        "shares_25_50",
+        "votes_25_50"
+       ],
+       "company": "c:ZZ034574",
+       "controller": "p:W2764",
+       "link": "r:04434"
+      },
+      {
+       "bands": [
+        "shares_50_75",
+        "votes_50_75"
+       ],
+       "company": "c:ZZ034819",
+       "controller": "p:W3009",
+       "link": "r:04679"
+      }
+     ]
+    }
+   ],
+   "card_note": "The page drew the card from verified Relate rows.",
+   "view": {
+    "lead": "Westmere Company Secretaries Limited holds or serves 40 companies.",
+    "blocks": [
+     {
+      "k": "ranked",
+      "rows": [
+       {
+        "id": "c:ZZ032128",
+        "name": "Alder Thorpe Property Ltd",
+        "kind": "Company",
+        "text": "has this one as an officer",
+        "lit": {
+         "nodes": [
+          "e:W0499",
+          "c:ZZ032128"
+         ],
+         "edges": [
+          "o:00050"
+         ]
+        }
+       },
+       {
+        "id": "c:ZZ034574",
+        "name": "Amber Mere Freight Ltd",
+        "kind": "Company",
+        "text": "has this one as an officer",
+        "lit": {
+         "nodes": [
+          "e:W0499",
+          "c:ZZ034574"
+         ],
+         "edges": [
+          "o:00038"
+         ]
+        }
+       },
+       {
+        "id": "c:ZZ033168",
+        "name": "Birch Roasting Ltd",
+        "kind": "Company",
+        "text": "has this one as an officer",
+        "lit": {
+         "nodes": [
+          "e:W0499",
+          "c:ZZ033168"
+         ],
+         "edges": [
+          "o:00026"
+         ]
+        }
+       },
+       {
+        "id": "c:ZZ033618",
+        "name": "Bramble Hollow Marine Limited",
+        "kind": "Company",
+        "text": "has this one as an officer",
+        "lit": {
+         "nodes": [
+          "e:W0499",
+          "c:ZZ033618"
+         ],
+         "edges": [
+          "o:00033"
+         ]
+        }
+       },
+       {
+        "id": "c:ZZ033535",
+        "name": "Bramble Retail Ltd",
+        "kind": "Company",
+        "text": "has this one as an officer",
+        "lit": {
+         "nodes": [
+          "e:W0499",
+          "c:ZZ033535"
+         ],
+         "edges": [
+          "o:00042"
+         ]
+        }
+       },
+       {
+        "id": "c:ZZ034069",
+        "name": "Briar Education Ltd",
+        "kind": "Company",
+        "text": "has this one as an officer",
+        "lit": {
+         "nodes": [
+          "e:W0499",
+          "c:ZZ034069"
+         ],
+         "edges": [
+          "o:00035"
+         ]
+        }
+       },
+       {
+        "id": "c:ZZ034819",
+        "name": "Briar Print Plc",
+        "kind": "Company",
+        "text": "has this one as an officer",
+        "lit": {
+         "nodes": [
+          "e:W0499",
+          "c:ZZ034819"
+         ],
+         "edges": [
+          "o:00020"
+         ]
+        }
+       },
+       {
+        "id": "c:ZZ034013",
+        "name": "Cedar Brook Storage Limited",
+        "kind": "Company",
+        "text": "has this one as an officer",
+        "lit": {
+         "nodes": [
+          "e:W0499",
+          "c:ZZ034013"
+         ],
+         "edges": [
+          "o:00022"
+         ]
+        }
+       },
+       {
+        "id": "c:ZZ034010",
+        "name": "Clover Marsh Software Ltd",
+        "kind": "Company",
+        "text": "has this one as an officer",
+        "lit": {
+         "nodes": [
+          "e:W0499",
+          "c:ZZ034010"
+         ],
+         "edges": [
+          "o:00019"
+         ]
+        }
+       },
+       {
+        "id": "c:ZZ031884",
+        "name": "Copper Mere Roasting Ltd",
+        "kind": "Company",
+        "text": "has this one as an officer",
+        "lit": {
+         "nodes": [
+          "e:W0499",
+          "c:ZZ031884"
+         ],
+         "edges": [
+          "o:00044"
+         ]
+        }
+       }
+      ],
+      "note": "Showing the top 10 of 40"
+     },
+     {
+      "k": "section",
+      "title": "Who holds these companies"
+     },
+     {
+      "k": "ranked",
+      "rows": [
+       {
+        "id": "e:W0481",
+        "name": "Novak Capital Limited",
+        "kind": "Entity",
+        "text": "holds Alder Thorpe Property Ltd · more than 50 and under 75 percent of votes",
+        "lit": {
+         "nodes": [
+          "e:W0481",
+          "c:ZZ032128"
+         ],
+         "edges": [
+          "r:01988"
+         ]
+        }
+       },
+       {
+        "id": "p:W2764",
+        "name": "Rosa C.",
+        "kind": "Person",
+        "text": "holds Amber Mere Freight Ltd · more than 25 up to 50 percent",
+        "lit": {
+         "nodes": [
+          "p:W2764",
+          "c:ZZ034574"
+         ],
+         "edges": [
+          "r:04434"
+         ]
+        }
+       },
+       {
+        "id": "p:W1358",
+        "name": "Faisal S.",
+        "kind": "Person",
+        "text": "holds Birch Roasting Ltd · more than 50 and under 75 percent",
+        "lit": {
+         "nodes": [
+          "p:W1358",
+          "c:ZZ033168"
+         ],
+         "edges": [
+          "r:03028"
+         ]
+        }
+       },
+       {
+        "id": "p:W1808",
+        "name": "Omar H.",
+        "kind": "Person",
+        "text": "holds Bramble Hollow Marine Limited · 75 percent or more; right to appoint directors",
+        "lit": {
+         "nodes": [
+          "p:W1808",
+          "c:ZZ033618"
+         ],
+         "edges": [
+          "r:03478"
+         ]
+        }
+       },
+       {
+        "id": "p:W1725",
+        "name": "Omar W.",
+        "kind": "Person",
+        "text": "holds Bramble Retail Ltd · 75 percent or more",
+        "lit": {
+         "nodes": [
+          "p:W1725",
+          "c:ZZ033535"
+         ],
+         "edges": [
+          "r:03395"
+         ]
+        }
+       },
+       {
+        "id": "p:W2259",
+        "name": "Farid I.",
+        "kind": "Person",
+        "text": "holds Briar Education Ltd · significant influence",
+        "lit": {
+         "nodes": [
+          "p:W2259",
+          "c:ZZ034069"
+         ],
+         "edges": [
+          "r:03929"
+         ]
+        }
+       },
+       {
+        "id": "p:W3009",
+        "name": "Mona E.",
+        "kind": "Person",
+        "text": "holds Briar Print Plc · more than 50 and under 75 percent",
+        "lit": {
+         "nodes": [
+          "p:W3009",
+          "c:ZZ034819"
+         ],
+         "edges": [
+          "r:04679"
+         ]
+        }
+       },
+       {
+        "id": "p:W2203",
+        "name": "Celia Y.",
+        "kind": "Person",
+        "text": "holds Cedar Brook Storage Limited · more than 25 up to 50 percent",
+        "lit": {
+         "nodes": [
+          "p:W2203",
+          "c:ZZ034013"
+         ],
+         "edges": [
+          "r:03873"
+         ]
+        }
+       },
+       {
+        "id": "p:W2200",
+        "name": "Bruno C.",
+        "kind": "Person",
+        "text": "holds Clover Marsh Software Ltd · significant influence",
+        "lit": {
+         "nodes": [
+          "p:W2200",
+          "c:ZZ034010"
+         ],
+         "edges": [
+          "r:03870"
+         ]
+        }
+       },
+       {
+        "id": "e:W0237",
+        "name": "Kovacs Holdings AS",
+        "kind": "Entity",
+        "text": "holds Copper Mere Roasting Ltd · 75 percent or more",
+        "lit": {
+         "nodes": [
+          "e:W0237",
+          "c:ZZ031884"
+         ],
+         "edges": [
+          "r:01744"
+         ]
+        }
+       }
+      ],
+      "note": null
+     }
+    ],
+    "footer": null,
+    "lit": {
+     "nodes": [
+      "c:ZZ032128",
+      "e:W0499",
+      "c:ZZ034574",
+      "c:ZZ033168",
+      "c:ZZ033618",
+      "c:ZZ033535",
+      "c:ZZ034069",
+      "c:ZZ034819",
+      "c:ZZ034013",
+      "c:ZZ034010",
+      "c:ZZ031884",
+      "e:W0481",
+      "p:W2764",
+      "p:W1358",
+      "p:W1808",
+      "p:W1725",
+      "p:W2259",
+      "p:W3009",
+      "p:W2203",
+      "p:W2200",
+      "e:W0237"
+     ],
+     "edges": [
+      "o:00050",
+      "o:00038",
+      "o:00026",
+      "o:00033",
+      "o:00042",
+      "o:00035",
+      "o:00020",
+      "o:00022",
+      "o:00019",
+      "o:00044",
+      "r:01988",
+      "r:04434",
+      "r:03028",
+      "r:03478",
+      "r:03395",
+      "r:03929",
+      "r:04679",
+      "r:03873",
+      "r:03870",
+      "r:01744"
+     ]
+    }
+   }
+  },
+  {
+   "id": "recorded-showcase-heath",
+   "question": "Heath Property Ltd: who is behind it?",
+   "type": "chain",
+   "language": "en",
+   "answer": "Edith F. traces to Heath Property Ltd through Clover Mill Ventures Ltd, Larch Foods Plc, Pine Travel Ltd, Osprey Energy Plc, Quarry Estates Ltd and Rowan Marsh Energy Plc: 7 links, each more than 25 percent.",
+   "summary": "Heath Property Ltd is a company, filed as active, incorporated in 2008, in the real estate sector. It has 1 direct holder. Above it, the chain ends at Edith F., 7 links up, each more than 25 percent. It carries 2 Insights flags.",
+   "subject": "c:ZZ031175",
+   "lit": [
+    "c:ZZ031169",
+    "c:ZZ031170",
+    "c:ZZ031171",
+    "c:ZZ031172",
+    "c:ZZ031173",
+    "c:ZZ031174",
+    "c:ZZ031175",
+    "p:W0310"
+   ],
+   "turn": {
+    "id": "S07",
+    "n": 4
+   },
+   "recorded_on": "2026-12-06",
+   "accepted_card": false,
+   "view": {
+    "lead": "Edith F. traces to Heath Property Ltd through Clover Mill Ventures Ltd, Larch Foods Plc, Pine Travel Ltd, Osprey Energy Plc, Quarry Estates Ltd and Rowan Marsh Energy Plc: 7 links, each more than 25 percent.",
+    "blocks": [
+     {
+      "k": "section",
+      "title": "Control chain"
+     },
+     {
+      "k": "chain",
+      "chain": {
+       "kind": "chain_card",
+       "key": "chain",
+       "title": "Who controls it",
+       "refs": {
+        "nodes": [
+         "p:W0310",
+         "c:ZZ031169",
+         "c:ZZ031170",
+         "c:ZZ031171",
+         "c:ZZ031172",
+         "c:ZZ031173",
+         "c:ZZ031174",
+         "c:ZZ031175"
+        ],
+        "edges": [
+         "r:01179",
+         "r:01180",
+         "r:01181",
+         "r:01182",
+         "r:01183",
+         "r:01184",
+         "r:01185"
+        ]
+       },
+       "truncated": false,
+       "variant": "owners",
+       "reason": null,
+       "layers": 7,
+       "hops": [
+        {
+         "node": {
+          "id": "p:W0310",
+          "label": "Person",
+          "text": "Edith F.",
+          "sub": "Spanish, lives in Spain",
+          "badge": null
+         },
+         "edge": {
+          "id": "r:01179",
+          "type": "CONTROLS",
+          "src": "p:W0310",
+          "dst": "c:ZZ031169",
+          "lo": 2501,
+          "hi": 5000,
+          "text": "more than 25 up to 50 percent"
+         }
+        },
+        {
+         "node": {
+          "id": "c:ZZ031169",
+          "label": "Company",
+          "text": "Clover Mill Ventures Ltd",
+          "sub": "ZZ031169",
+          "badge": null
+         },
+         "edge": {
+          "id": "r:01180",
+          "type": "CONTROLS",
+          "src": "c:ZZ031169",
+          "dst": "c:ZZ031170",
+          "lo": 2501,
+          "hi": 5000,
+          "text": "more than 25 up to 50 percent"
+         }
+        },
+        {
+         "node": {
+          "id": "c:ZZ031170",
+          "label": "Company",
+          "text": "Larch Foods Plc",
+          "sub": "ZZ031170",
+          "badge": null
+         },
+         "edge": {
+          "id": "r:01181",
+          "type": "CONTROLS",
+          "src": "c:ZZ031170",
+          "dst": "c:ZZ031171",
+          "lo": 2501,
+          "hi": 5000,
+          "text": "more than 25 up to 50 percent"
+         }
+        },
+        {
+         "node": {
+          "id": "c:ZZ031171",
+          "label": "Company",
+          "text": "Pine Travel Ltd",
+          "sub": "ZZ031171",
+          "badge": null
+         },
+         "edge": {
+          "id": "r:01182",
+          "type": "CONTROLS",
+          "src": "c:ZZ031171",
+          "dst": "c:ZZ031172",
+          "lo": 2501,
+          "hi": 5000,
+          "text": "more than 25 up to 50 percent"
+         }
+        },
+        {
+         "node": {
+          "id": "c:ZZ031172",
+          "label": "Company",
+          "text": "Osprey Energy Plc",
+          "sub": "ZZ031172",
+          "badge": null
+         },
+         "edge": {
+          "id": "r:01183",
+          "type": "CONTROLS",
+          "src": "c:ZZ031172",
+          "dst": "c:ZZ031173",
+          "lo": 2501,
+          "hi": 5000,
+          "text": "more than 25 up to 50 percent"
+         }
+        },
+        {
+         "node": {
+          "id": "c:ZZ031173",
+          "label": "Company",
+          "text": "Quarry Estates Ltd",
+          "sub": "ZZ031173",
+          "badge": null
+         },
+         "edge": {
+          "id": "r:01184",
+          "type": "CONTROLS",
+          "src": "c:ZZ031173",
+          "dst": "c:ZZ031174",
+          "lo": 2501,
+          "hi": 5000,
+          "text": "more than 25 up to 50 percent"
+         }
+        },
+        {
+         "node": {
+          "id": "c:ZZ031174",
+          "label": "Company",
+          "text": "Rowan Marsh Energy Plc",
+          "sub": "ZZ031174",
+          "badge": null
+         },
+         "edge": {
+          "id": "r:01185",
+          "type": "CONTROLS",
+          "src": "c:ZZ031174",
+          "dst": "c:ZZ031175",
+          "lo": 7500,
+          "hi": 10000,
+          "text": "75 percent or more"
+         }
+        },
+        {
+         "node": {
+          "id": "c:ZZ031175",
+          "label": "Company",
+          "text": "Heath Property Ltd",
+          "sub": "ZZ031175",
+          "badge": null
+         },
+         "edge": null
+        }
+       ],
+       "effective": null
+      }
+     },
+     {
+      "k": "section",
+      "title": "Owners up the chain"
+     },
+     {
+      "k": "ranked",
+      "rows": [
+       {
+        "id": "p:W0310",
+        "name": "Edith F.",
+        "kind": "Person",
+        "text": "Each link: more than 25 percent · between 0 and 1 percent · connected: a link in the chain is under half · Layers 7 · Edith F. → Clover Mill Ventures Ltd → Larch Foods Plc → Pine Travel Ltd → Osprey Energy Plc → Quarry Estates Ltd → Rowan Marsh Energy Plc → Heath Property Ltd",
+        "lit": {
+         "nodes": [
+          "p:W0310",
+          "c:ZZ031169",
+          "c:ZZ031170",
+          "c:ZZ031171",
+          "c:ZZ031172",
+          "c:ZZ031173",
+          "c:ZZ031174",
+          "c:ZZ031175"
+         ],
+         "edges": [
+          "r:01179",
+          "r:01180",
+          "r:01181",
+          "r:01182",
+          "r:01183",
+          "r:01184",
+          "r:01185"
+         ]
+        }
+       }
+      ],
+      "note": null
+     }
+    ],
+    "footer": null,
+    "lit": {
+     "nodes": [
+      "c:ZZ031169",
+      "c:ZZ031170",
+      "c:ZZ031171",
+      "c:ZZ031172",
+      "c:ZZ031173",
+      "c:ZZ031174",
+      "c:ZZ031175",
+      "p:W0310"
+     ],
+     "edges": [
+      "r:01179",
+      "r:01180",
+      "r:01181",
+      "r:01182",
+      "r:01183",
+      "r:01184",
+      "r:01185"
+     ]
+    }
+   },
+   "queries": [
+    {
+     "name": "top_control_chain",
+     "cypher": "MATCH p = (top)-[:CONTROLS*1..8]->(:Company {id: $id})\nWHERE ALL(n IN nodes(p) WHERE single(other IN nodes(p) WHERE other = n)) AND NOT EXISTS { MATCH ()-[:CONTROLS]->(top) }\nRETURN [n IN nodes(p) | n.id] AS nodes, [n IN nodes(p) | coalesce(n.name, n.display)] AS names, [r IN relationships(p) | r.id] AS edges, [r IN relationships(p) | r.bands] AS bands, length(p) AS layers, coalesce(top.name, top.display) AS top,\nCASE WHEN ALL(r IN relationships(p) WHERE ANY(b IN r.bands WHERE b IN ['shares_25_50', 'votes_25_50', 'shares_50_75', 'votes_50_75', 'shares_75_100', 'votes_75_100'])) THEN 'more than 25 percent' ELSE null END AS each_link\nORDER BY nodes",
+     "params": {
+      "id": "c:ZZ031175"
+     },
+     "rows": [
+      {
+       "bands": [
+        [
+         "shares_25_50",
+         "votes_25_50"
+        ],
+        [
+         "shares_25_50",
+         "votes_25_50"
+        ],
+        [
+         "shares_25_50",
+         "votes_25_50"
+        ],
+        [
+         "votes_25_50"
+        ],
+        [
+         "shares_25_50",
+         "votes_25_50"
+        ],
+        [
+         "shares_25_50",
+         "votes_25_50"
+        ],
+        [
+         "shares_75_100",
+         "votes_75_100"
+        ]
+       ],
+       "each_link": "more than 25 percent",
+       "edges": [
+        "r:01179",
+        "r:01180",
+        "r:01181",
+        "r:01182",
+        "r:01183",
+        "r:01184",
+        "r:01185"
+       ],
+       "layers": 7,
+       "names": [
+        "Edith F.",
+        "Clover Mill Ventures Ltd",
+        "Larch Foods Plc",
+        "Pine Travel Ltd",
+        "Osprey Energy Plc",
+        "Quarry Estates Ltd",
+        "Rowan Marsh Energy Plc",
+        "Heath Property Ltd"
+       ],
+       "nodes": [
+        "p:W0310",
+        "c:ZZ031169",
+        "c:ZZ031170",
+        "c:ZZ031171",
+        "c:ZZ031172",
+        "c:ZZ031173",
+        "c:ZZ031174",
+        "c:ZZ031175"
+       ],
+       "top": "Edith F."
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "shown": "Edith F.",
+     "query": 0,
+     "row": 0,
+     "column": "top",
+     "value": "Edith F."
+    },
+    {
+     "shown": "7",
+     "query": 0,
+     "row": 0,
+     "column": "layers",
+     "value": 7
+    },
+    {
+     "shown": "more than 25 percent",
+     "query": 0,
+     "row": 0,
+     "column": "each_link",
+     "value": "more than 25 percent"
+    }
+   ],
+   "card_note": "The page drew the card from verified Relate rows."
+  },
+  {
+   "id": "recorded-q158",
+   "question": "Who is behind Harrow Wood Labs Ltd? Follow the chain as far as it goes.",
+   "type": "chain",
+   "language": "en",
+   "answer": "Nadia Y. controls Harrow Wood Labs Ltd through Heath Engineering Ltd and Lark Labs Ltd: 3 links, each 75 percent or more.",
+   "summary": "Harrow Wood Labs Ltd is a company, filed as active, incorporated in 1990, in the accommodation and food sector. It has 1 direct holder, 2 sister companies and 1 officer. Above it, the chain ends at Nadia Y., 3 links up, each 75 percent or more. It carries one Insights flag.",
+   "subject": "c:ZZ030397",
+   "lit": [
+    "c:ZZ030395",
+    "c:ZZ030396",
+    "c:ZZ030397",
+    "c:ZZ030399",
+    "e:W0499",
+    "p:W0156"
+   ],
+   "turn": {
+    "id": "S09",
+    "n": 4
+   },
+   "accepted_card": false,
+   "view": {
+    "lead": "Nadia Y. controls Harrow Wood Labs Ltd through Heath Engineering Ltd and Lark Labs Ltd: 3 links, each 75 percent or more.",
+    "blocks": [
+     {
+      "k": "section",
+      "title": "Control chain"
+     },
+     {
+      "k": "chain",
+      "chain": {
+       "kind": "chain_card",
+       "key": "chain",
+       "title": "Who controls it",
+       "refs": {
+        "nodes": [
+         "p:W0156",
+         "c:ZZ030395",
+         "c:ZZ030396",
+         "c:ZZ030397"
+        ],
+        "edges": [
+         "r:00401",
+         "r:00402",
+         "r:00403"
+        ]
+       },
+       "truncated": false,
+       "variant": "owners",
+       "reason": null,
+       "layers": 3,
+       "hops": [
+        {
+         "node": {
+          "id": "p:W0156",
+          "label": "Person",
+          "text": "Nadia Y.",
+          "sub": "Singaporean, lives in United Kingdom",
+          "badge": null
+         },
+         "edge": {
+          "id": "r:00401",
+          "type": "CONTROLS",
+          "src": "p:W0156",
+          "dst": "c:ZZ030395",
+          "lo": 7500,
+          "hi": 10000,
+          "text": "75 percent or more"
+         }
+        },
+        {
+         "node": {
+          "id": "c:ZZ030395",
+          "label": "Company",
+          "text": "Heath Engineering Ltd",
+          "sub": "ZZ030395",
+          "badge": null
+         },
+         "edge": {
+          "id": "r:00402",
+          "type": "CONTROLS",
+          "src": "c:ZZ030395",
+          "dst": "c:ZZ030396",
+          "lo": 7500,
+          "hi": 10000,
+          "text": "75 percent or more; right to appoint directors"
+         }
+        },
+        {
+         "node": {
+          "id": "c:ZZ030396",
+          "label": "Company",
+          "text": "Lark Labs Ltd",
+          "sub": "ZZ030396",
+          "badge": null
+         },
+         "edge": {
+          "id": "r:00403",
+          "type": "CONTROLS",
+          "src": "c:ZZ030396",
+          "dst": "c:ZZ030397",
+          "lo": 7500,
+          "hi": 10000,
+          "text": "75 percent or more"
+         }
+        },
+        {
+         "node": {
+          "id": "c:ZZ030397",
+          "label": "Company",
+          "text": "Harrow Wood Labs Ltd",
+          "sub": "ZZ030397",
+          "badge": null
+         },
+         "edge": null
+        }
+       ],
+       "effective": null
+      }
+     },
+     {
+      "k": "section",
+      "title": "Owners up the chain"
+     },
+     {
+      "k": "ranked",
+      "rows": [
+       {
+        "id": "p:W0156",
+        "name": "Nadia Y.",
+        "kind": "Person",
+        "text": "Each link: 75 percent or more · control through shares and the right to appoint most directors (between 75 and 100 percent) · beneficial owner (by the register's test) · Layers 3 · Nadia Y. → Heath Engineering Ltd → Lark Labs Ltd → Harrow Wood Labs Ltd",
+        "lit": {
+         "nodes": [
+          "p:W0156",
+          "c:ZZ030395",
+          "c:ZZ030396",
+          "c:ZZ030397"
+         ],
+         "edges": [
+          "r:00401",
+          "r:00402",
+          "r:00403"
+         ]
+        }
+       }
+      ],
+      "note": null
+     },
+     {
+      "k": "section",
+      "title": "Nearby, not in control"
+     },
+     {
+      "k": "table",
+      "cols": [
+       "Company",
+       "Link to Harrow Wood Labs Ltd",
+       "Company secretary"
+      ],
+      "rows": [
+       {
+        "cells": [
+         {
+          "node": "c:ZZ030399",
+          "text": "Ember Software Ltd"
+         },
+         "Sister company: held by Lark Labs Ltd",
+         {
+          "node": "e:W0499",
+          "text": "Westmere Company Secretaries Limited"
+         }
+        ],
+        "lit": {
+         "nodes": [
+          "c:ZZ030396",
+          "c:ZZ030399",
+          "e:W0499"
+         ],
+         "edges": [
+          "r:00405",
+          "o:00018"
+         ]
+        }
+       }
+      ],
+      "note": null
+     }
+    ],
+    "footer": "Relate runs the queries, right in your browser.",
+    "lit": {
+     "nodes": [
+      "p:W0156",
+      "c:ZZ030395",
+      "c:ZZ030396",
+      "c:ZZ030397",
+      "c:ZZ030399",
+      "e:W0499"
+     ],
+     "edges": [
+      "r:00401",
+      "r:00402",
+      "r:00403",
+      "r:00405",
+      "o:00018"
+     ]
+    },
+    "more": "Nearby, not in control: Westmere Company Secretaries Limited (secretary of the sister company Ember Software Ltd)."
+   },
+   "queries": [
+    {
+     "name": "owners chains (owners template, depth 8)",
+     "cypher": "MATCH p = (top)-[:CONTROLS*1..8]->(c:Company {id: $id}) WHERE ALL(x IN nodes(p) WHERE single(y IN nodes(p) WHERE y = x)) AND (length(p) = 8 OR NOT EXISTS { MATCH (o)-[:CONTROLS]->(top) WHERE NOT o IN nodes(p) }) RETURN coalesce(top.name, top.display) AS top, head(labels(top)) AS kind, reduce(s = '', x IN nodes(p) | CASE WHEN s = '' THEN coalesce(x.name, x.display) ELSE s + ' → ' + coalesce(x.name, x.display) END) AS chain, length(p) AS layers, CASE WHEN ALL(r IN relationships(p) WHERE 'shares_75_100' IN r.bands) THEN '75 percent or more' WHEN ALL(r IN relationships(p) WHERE 'shares_75_100' IN r.bands OR 'shares_50_75' IN r.bands) THEN 'more than 50 percent' ELSE 'more than 25 percent' END AS each_link",
+     "params": {
+      "id": "c:ZZ030397"
+     },
+     "rows": [
+      {
+       "chain": "Nadia Y. → Heath Engineering Ltd → Lark Labs Ltd → Harrow Wood Labs Ltd",
+       "each_link": "75 percent or more",
+       "kind": "Person",
+       "layers": 3,
+       "top": "Nadia Y."
+      }
+     ]
+    },
+    {
+     "name": "harrow_nearby_secretary",
+     "cypher": "MATCH (holder)-[:CONTROLS]->(:Company {id: $id})\nMATCH (holder)-[holding:CONTROLS]->(sister:Company) WHERE sister.id <> $id\nMATCH (secretary)-[appointment:OFFICER_OF]->(sister) WHERE appointment.role = 'corporate-secretary'\nRETURN [holder.id, sister.id, secretary.id] AS nodes, coalesce(holder.name, holder.display) AS holder, sister.name AS sister,\n       coalesce(secretary.name, secretary.display) AS secretary, appointment.role AS role, [holding.id, appointment.id] AS edges\nORDER BY sister",
+     "params": {
+      "id": "c:ZZ030397"
+     },
+     "rows": [
+      {
+       "edges": [
+        "r:00405",
+        "o:00018"
+       ],
+       "holder": "Lark Labs Ltd",
+       "nodes": [
+        "c:ZZ030396",
+        "c:ZZ030399",
+        "e:W0499"
+       ],
+       "role": "corporate-secretary",
+       "secretary": "Westmere Company Secretaries Limited",
+       "sister": "Ember Software Ltd"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "shown": "Nadia Y.",
+     "query": 0,
+     "row": 0,
+     "column": "top",
+     "value": "Nadia Y."
+    },
+    {
+     "shown": "Harrow Wood Labs Ltd",
+     "query": 0,
+     "row": 0,
+     "column": "chain",
+     "value": "Nadia Y. → Heath Engineering Ltd → Lark Labs Ltd → Harrow Wood Labs Ltd"
+    },
+    {
+     "shown": "Heath Engineering Ltd",
+     "query": 0,
+     "row": 0,
+     "column": "chain",
+     "value": "Nadia Y. → Heath Engineering Ltd → Lark Labs Ltd → Harrow Wood Labs Ltd"
+    },
+    {
+     "shown": "Lark Labs Ltd",
+     "query": 0,
+     "row": 0,
+     "column": "chain",
+     "value": "Nadia Y. → Heath Engineering Ltd → Lark Labs Ltd → Harrow Wood Labs Ltd"
+    },
+    {
+     "shown": "3",
+     "query": 0,
+     "row": 0,
+     "column": "layers",
+     "value": 3
+    },
+    {
+     "shown": "75 percent or more",
+     "query": 0,
+     "row": 0,
+     "column": "each_link",
+     "value": "75 percent or more"
+    }
+   ],
+   "recorded_on": "2026-12-06",
+   "curated_card": true
+  },
+  {
+   "id": "recorded-showcase-loops",
+   "question": "Is there a loop of ownership anywhere in this graph? Show me the loops and any outside holders linked into them.",
+   "type": "loop",
+   "language": "en",
+   "answer": "3 ownership loops in this data.",
+   "summary": "This data holds 488 companies, 243 people and 69 entities; 491 ownership links and 218 officer links join them. Zorvex Q. holds the most companies directly, 120; Harlow Corporate Services Limited is an officer of the most, 41. It has 3 ownership loops, and 85 companies are held from outside the UK. Owners are registered in 20 countries.",
+   "subject": null,
+   "lit": [
+    "c:ZZ030005",
+    "c:ZZ030006",
+    "c:ZZ030007",
+    "c:ZZ031239",
+    "c:ZZ031240",
+    "c:ZZ031245",
+    "c:ZZ031246",
+    "p:W0001",
+    "p:W0321",
+    "p:W0324"
+   ],
+   "turn": {
+    "id": "S06",
+    "n": 4
+   },
+   "recorded_on": "2026-12-06",
+   "accepted_card": false,
+   "curated_card": true,
+   "view": {
+    "lead": "3 ownership loops in this data.",
+    "blocks": [
+     {
+      "k": "section",
+      "title": "Ownership loops"
+     },
+     {
+      "k": "table",
+      "cols": [
+       "Loop",
+       "Stake on each link"
+      ],
+      "rows": [
+       {
+        "cells": [
+         {
+          "node": "c:ZZ030005",
+          "text": "Quill Ltd → Anchor Ltd → Inkwell Ltd → Quill Ltd"
+         },
+         "more than 25 up to 50 percent"
+        ],
+        "lit": {
+         "nodes": [
+          "c:ZZ030005",
+          "c:ZZ030006",
+          "c:ZZ030007"
+         ],
+         "edges": [
+          "r:00009",
+          "r:00007",
+          "r:00008"
+         ]
+        }
+       },
+       {
+        "cells": [
+         {
+          "node": "c:ZZ031239",
+          "text": "Ivy Media Ltd → Kestrel Brook Storage Ltd → Ivy Media Ltd"
+         },
+         "more than 25 up to 50 percent"
+        ],
+        "lit": {
+         "nodes": [
+          "c:ZZ031239",
+          "c:ZZ031240"
+         ],
+         "edges": [
+          "r:01250",
+          "r:01251"
+         ]
+        }
+       },
+       {
+        "cells": [
+         {
+          "node": "c:ZZ031245",
+          "text": "Eddy Gate Fitness Ltd → Aspen Mill Labs LLP → Eddy Gate Fitness Ltd"
+         },
+         "more than 25 up to 50 percent"
+        ],
+        "lit": {
+         "nodes": [
+          "c:ZZ031245",
+          "c:ZZ031246"
+         ],
+         "edges": [
+          "r:01259",
+          "r:01260"
+         ]
+        }
+       }
+      ],
+      "note": null
+     },
+     {
+      "k": "section",
+      "title": "Outside holders"
+     },
+     {
+      "k": "table",
+      "cols": [
+       "Holder",
+       "Company",
+       "Shares or votes"
+      ],
+      "rows": [
+       {
+        "cells": [
+         {
+          "node": "p:W0001",
+          "text": "Ostrel B."
+         },
+         {
+          "node": "c:ZZ030006",
+          "text": "Anchor Ltd"
+         },
+         "more than 50 and under 75 percent"
+        ],
+        "lit": {
+         "nodes": [
+          "c:ZZ030005",
+          "c:ZZ030006",
+          "c:ZZ030007",
+          "p:W0001"
+         ],
+         "edges": [
+          "r:00006"
+         ]
+        }
+       },
+       {
+        "cells": [
+         {
+          "node": "p:W0321",
+          "text": "Ugo B."
+         },
+         {
+          "node": "c:ZZ031239",
+          "text": "Ivy Media Ltd"
+         },
+         "more than 25 up to 50 percent of votes"
+        ],
+        "lit": {
+         "nodes": [
+          "c:ZZ031239",
+          "c:ZZ031240",
+          "p:W0321"
+         ],
+         "edges": [
+          "r:01249"
+         ]
+        }
+       },
+       {
+        "cells": [
+         {
+          "node": "p:W0324",
+          "text": "Walid B."
+         },
+         {
+          "node": "c:ZZ031245",
+          "text": "Eddy Gate Fitness Ltd"
+         },
+         "more than 50 and under 75 percent; right to appoint directors"
+        ],
+        "lit": {
+         "nodes": [
+          "c:ZZ031245",
+          "c:ZZ031246",
+          "p:W0324"
+         ],
+         "edges": [
+          "r:01258"
+         ]
+        }
+       }
+      ],
+      "note": null
+     }
+    ],
+    "footer": null,
+    "lit": {
+     "nodes": [
+      "c:ZZ030005",
+      "c:ZZ030006",
+      "c:ZZ030007",
+      "c:ZZ031239",
+      "c:ZZ031240",
+      "c:ZZ031245",
+      "c:ZZ031246",
+      "p:W0001",
+      "p:W0321",
+      "p:W0324"
+     ],
+     "edges": [
+      "r:00009",
+      "r:00007",
+      "r:00008",
+      "r:00006",
+      "r:01250",
+      "r:01251",
+      "r:01249",
+      "r:01259",
+      "r:01260",
+      "r:01258"
+     ]
+    }
+   },
+   "queries": [
+    {
+     "name": "ownership_loops_and_outside_holdings",
+     "cypher": "MATCH p = (start:Company)-[:CONTROLS*2..8]->(start)\nWHERE ALL(n IN nodes(p)[1..-1] WHERE n.id > start.id AND single(other IN nodes(p)[1..-1] WHERE other = n))\nUNWIND nodes(p)[0..-1] AS member\nOPTIONAL MATCH (outside)-[holding:CONTROLS]->(member) WHERE NOT outside IN nodes(p)\nRETURN [n IN nodes(p) | n.id] + [outside.id] AS nodes, [n IN nodes(p) | n.name] AS loop, [r IN relationships(p) | r.id] AS edges, [r IN relationships(p) | r.bands] AS bands,\n       member.name AS member, coalesce(outside.name, outside.display) AS outside_holder, holding.id AS outside_link, holding.bands AS outside_bands\nORDER BY edges, member, outside_link",
+     "params": {},
+     "rows": [
+      {
+       "bands": [
+        [
+         "shares_25_50",
+         "votes_25_50"
+        ],
+        [
+         "shares_25_50",
+         "votes_25_50"
+        ],
+        [
+         "shares_25_50",
+         "votes_25_50"
+        ]
+       ],
+       "edges": [
+        "r:00009",
+        "r:00007",
+        "r:00008"
+       ],
+       "loop": [
+        "Quill Ltd",
+        "Anchor Ltd",
+        "Inkwell Ltd",
+        "Quill Ltd"
+       ],
+       "member": "Anchor Ltd",
+       "nodes": [
+        "c:ZZ030005",
+        "c:ZZ030006",
+        "c:ZZ030007",
+        "c:ZZ030005",
+        "p:W0001"
+       ],
+       "outside_bands": [
+        "shares_50_75",
+        "votes_50_75"
+       ],
+       "outside_holder": "Ostrel B.",
+       "outside_link": "r:00006"
+      },
+      {
+       "bands": [
+        [
+         "shares_25_50",
+         "votes_25_50"
+        ],
+        [
+         "shares_25_50",
+         "votes_25_50"
+        ],
+        [
+         "shares_25_50",
+         "votes_25_50"
+        ]
+       ],
+       "edges": [
+        "r:00009",
+        "r:00007",
+        "r:00008"
+       ],
+       "loop": [
+        "Quill Ltd",
+        "Anchor Ltd",
+        "Inkwell Ltd",
+        "Quill Ltd"
+       ],
+       "member": "Inkwell Ltd",
+       "nodes": [
+        "c:ZZ030005",
+        "c:ZZ030006",
+        "c:ZZ030007",
+        "c:ZZ030005",
+        null
+       ],
+       "outside_bands": null,
+       "outside_holder": null,
+       "outside_link": null
+      },
+      {
+       "bands": [
+        [
+         "shares_25_50",
+         "votes_25_50"
+        ],
+        [
+         "shares_25_50",
+         "votes_25_50"
+        ],
+        [
+         "shares_25_50",
+         "votes_25_50"
+        ]
+       ],
+       "edges": [
+        "r:00009",
+        "r:00007",
+        "r:00008"
+       ],
+       "loop": [
+        "Quill Ltd",
+        "Anchor Ltd",
+        "Inkwell Ltd",
+        "Quill Ltd"
+       ],
+       "member": "Quill Ltd",
+       "nodes": [
+        "c:ZZ030005",
+        "c:ZZ030006",
+        "c:ZZ030007",
+        "c:ZZ030005",
+        null
+       ],
+       "outside_bands": null,
+       "outside_holder": null,
+       "outside_link": null
+      },
+      {
+       "bands": [
+        [
+         "shares_25_50",
+         "votes_25_50"
+        ],
+        [
+         "shares_25_50",
+         "votes_25_50"
+        ]
+       ],
+       "edges": [
+        "r:01250",
+        "r:01251"
+       ],
+       "loop": [
+        "Ivy Media Ltd",
+        "Kestrel Brook Storage Ltd",
+        "Ivy Media Ltd"
+       ],
+       "member": "Ivy Media Ltd",
+       "nodes": [
+        "c:ZZ031239",
+        "c:ZZ031240",
+        "c:ZZ031239",
+        "p:W0321"
+       ],
+       "outside_bands": [
+        "votes_25_50"
+       ],
+       "outside_holder": "Ugo B.",
+       "outside_link": "r:01249"
+      },
+      {
+       "bands": [
+        [
+         "shares_25_50",
+         "votes_25_50"
+        ],
+        [
+         "shares_25_50",
+         "votes_25_50"
+        ]
+       ],
+       "edges": [
+        "r:01250",
+        "r:01251"
+       ],
+       "loop": [
+        "Ivy Media Ltd",
+        "Kestrel Brook Storage Ltd",
+        "Ivy Media Ltd"
+       ],
+       "member": "Kestrel Brook Storage Ltd",
+       "nodes": [
+        "c:ZZ031239",
+        "c:ZZ031240",
+        "c:ZZ031239",
+        null
+       ],
+       "outside_bands": null,
+       "outside_holder": null,
+       "outside_link": null
+      },
+      {
+       "bands": [
+        [
+         "shares_25_50",
+         "votes_25_50"
+        ],
+        [
+         "shares_25_50",
+         "votes_25_50"
+        ]
+       ],
+       "edges": [
+        "r:01259",
+        "r:01260"
+       ],
+       "loop": [
+        "Eddy Gate Fitness Ltd",
+        "Aspen Mill Labs LLP",
+        "Eddy Gate Fitness Ltd"
+       ],
+       "member": "Aspen Mill Labs LLP",
+       "nodes": [
+        "c:ZZ031245",
+        "c:ZZ031246",
+        "c:ZZ031245",
+        null
+       ],
+       "outside_bands": null,
+       "outside_holder": null,
+       "outside_link": null
+      },
+      {
+       "bands": [
+        [
+         "shares_25_50",
+         "votes_25_50"
+        ],
+        [
+         "shares_25_50",
+         "votes_25_50"
+        ]
+       ],
+       "edges": [
+        "r:01259",
+        "r:01260"
+       ],
+       "loop": [
+        "Eddy Gate Fitness Ltd",
+        "Aspen Mill Labs LLP",
+        "Eddy Gate Fitness Ltd"
+       ],
+       "member": "Eddy Gate Fitness Ltd",
+       "nodes": [
+        "c:ZZ031245",
+        "c:ZZ031246",
+        "c:ZZ031245",
+        "p:W0324"
+       ],
+       "outside_bands": [
+        "shares_50_75",
+        "votes_50_75",
+        "appoints_directors"
+       ],
+       "outside_holder": "Walid B.",
+       "outside_link": "r:01258"
+      }
+     ]
+    },
+    {
+     "name": "ownership_loop_count",
+     "cypher": "MATCH p = (start:Company)-[:CONTROLS*2..8]->(start)\nWHERE ALL(n IN nodes(p)[1..-1] WHERE n.id > start.id AND single(other IN nodes(p)[1..-1] WHERE other = n))\nRETURN count(p) AS loops",
+     "params": {},
+     "rows": [
+      {
+       "loops": 3
+      }
+     ]
+    },
+    {
+     "name": "anchor_loop_length",
+     "cypher": "MATCH p = (a:Company {id: $id})-[:CONTROLS*2..8]->(a)\nWHERE ALL(n IN nodes(p)[1..-1] WHERE n <> a AND single(other IN nodes(p)[1..-1] WHERE other = n))\nRETURN length(p) AS links ORDER BY links",
+     "params": {
+      "id": "c:ZZ030006"
+     },
+     "rows": [
+      {
+       "links": 3
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "shown": "3",
+     "query": 1,
+     "row": 0,
+     "column": "loops",
+     "value": 3
+    }
+   ]
+  },
+  {
+   "id": "recorded-c01",
+   "question": "Show me a chart of companies by amount held outside the UK",
+   "type": "chart",
+   "language": "en",
+   "answer": "United States holds the most companies from outside the UK: 42.",
+   "summary": "This data holds 488 companies, 243 people and 69 entities; 491 ownership links and 218 officer links join them. Zorvex Q. holds the most companies directly, 120; Harlow Corporate Services Limited is an officer of the most, 41. It has 3 ownership loops, and 85 companies are held from outside the UK. Owners are registered in 20 countries.",
+   "subject": null,
+   "lit": [],
+   "turn": {
+    "id": "C01",
+    "n": 18
+   },
+   "accepted_card": false,
+   "view": {
+    "lead": "United States holds the most companies from outside the UK: 42.",
+    "blocks": [
+     {
+      "k": "bars",
+      "title": "Companies held from outside the UK, by country",
+      "mode": "count",
+      "bars": [
+       {
+        "label": "United States",
+        "value": 42,
+        "text": "42",
+        "aria": "United States: 42 companies",
+        "others": false,
+        "lit": {
+         "nodes": [
+          "c:ZZ030018",
+          "c:ZZ030019",
+          "c:ZZ030020",
+          "c:ZZ030021",
+          "c:ZZ030022",
+          "c:ZZ030023",
+          "c:ZZ030024",
+          "c:ZZ030025",
+          "c:ZZ030026",
+          "c:ZZ030027",
+          "c:ZZ030028",
+          "c:ZZ030029",
+          "c:ZZ030030",
+          "c:ZZ030031",
+          "c:ZZ030032",
+          "c:ZZ030033",
+          "c:ZZ030034",
+          "c:ZZ030035",
+          "c:ZZ030036",
+          "c:ZZ030037",
+          "c:ZZ030038",
+          "c:ZZ030039",
+          "c:ZZ030040",
+          "c:ZZ030041",
+          "c:ZZ030042",
+          "c:ZZ030043",
+          "c:ZZ030044",
+          "c:ZZ030045",
+          "c:ZZ030046",
+          "c:ZZ030047",
+          "c:ZZ030048",
+          "c:ZZ030049",
+          "c:ZZ030050",
+          "c:ZZ030051",
+          "c:ZZ030052",
+          "c:ZZ030053",
+          "c:ZZ030054",
+          "c:ZZ030055",
+          "c:ZZ030056",
+          "c:ZZ030057",
+          "c:ZZ030058",
+          "c:ZZ030059"
+         ],
+         "edges": []
+        }
+       },
+       {
+        "label": "Germany",
+        "value": 7,
+        "text": "7",
+        "aria": "Germany: 7 companies",
+        "others": false,
+        "lit": {
+         "nodes": [
+          "c:ZZ030175",
+          "c:ZZ030176",
+          "c:ZZ030177",
+          "c:ZZ030178",
+          "c:ZZ030179",
+          "c:ZZ030180",
+          "c:ZZ031997"
+         ],
+         "edges": []
+        }
+       },
+       {
+        "label": "Luxembourg",
+        "value": 7,
+        "text": "7",
+        "aria": "Luxembourg: 7 companies",
+        "others": false,
+        "lit": {
+         "nodes": [
+          "c:ZZ030001",
+          "c:ZZ030002",
+          "c:ZZ030003",
+          "c:ZZ030004",
+          "c:ZZ035001",
+          "c:ZZ035002",
+          "c:ZZ035003"
+         ],
+         "edges": []
+        }
+       },
+       {
+        "label": "Cayman Islands",
+        "value": 5,
+        "text": "5",
+        "aria": "Cayman Islands: 5 companies",
+        "others": false,
+        "lit": {
+         "nodes": [
+          "c:ZZ030630",
+          "c:ZZ030631",
+          "c:ZZ030632",
+          "c:ZZ030633",
+          "c:ZZ030634"
+         ],
+         "edges": []
+        }
+       },
+       {
+        "label": "Switzerland",
+        "value": 5,
+        "text": "5",
+        "aria": "Switzerland: 5 companies",
+        "others": false,
+        "lit": {
+         "nodes": [
+          "c:ZZ030720",
+          "c:ZZ030721",
+          "c:ZZ030722",
+          "c:ZZ030723",
+          "c:ZZ031859"
+         ],
+         "edges": []
+        }
+       },
+       {
+        "label": "British Virgin Islands",
+        "value": 3,
+        "text": "3",
+        "aria": "British Virgin Islands: 3 companies",
+        "others": false,
+        "lit": {
+         "nodes": [
+          "c:ZZ035001",
+          "c:ZZ035002",
+          "c:ZZ035003"
+         ],
+         "edges": []
+        }
+       },
+       {
+        "label": "Netherlands",
+        "value": 3,
+        "text": "3",
+        "aria": "Netherlands: 3 companies",
+        "others": false,
+        "lit": {
+         "nodes": [
+          "c:ZZ031058",
+          "c:ZZ031059",
+          "c:ZZ031060"
+         ],
+         "edges": []
+        }
+       },
+       {
+        "label": "United Arab Emirates",
+        "value": 3,
+        "text": "3",
+        "aria": "United Arab Emirates: 3 companies",
+        "others": false,
+        "lit": {
+         "nodes": [
+          "c:ZZ031813",
+          "c:ZZ031814",
+          "c:ZZ032022"
+         ],
+         "edges": []
+        }
+       },
+       {
+        "label": "Others (9 places)",
+        "value": 13,
+        "text": "13",
+        "aria": "Others (9 places): 13 companies",
+        "others": true,
+        "lit": {
+         "nodes": [
+          "c:ZZ031799",
+          "c:ZZ031800",
+          "c:ZZ031773",
+          "c:ZZ031774",
+          "c:ZZ031741",
+          "c:ZZ031742",
+          "c:ZZ031838",
+          "c:ZZ032069",
+          "c:ZZ032096",
+          "c:ZZ032128",
+          "c:ZZ031895",
+          "c:ZZ031955",
+          "c:ZZ031884"
+         ],
+         "edges": []
+        }
+       }
+      ],
+      "scope": "Companies reached through up to 8 control links by an owner outside the UK, counted in each country. A company held from two countries counts in each. 17 more companies have an owner outside the UK whose country is not stated."
+     }
+    ],
+    "footer": "Relate runs the queries, right in your browser.",
+    "lit": {
+     "nodes": [],
+     "edges": []
+    }
+   },
+   "queries": [
+    {
+     "name": "companies by country of owner outside the UK",
+     "cypher": "MATCH (e:Entity)-[:CONTROLS*1..8]->(c:Company) WHERE e.country_class <> 'uk' RETURN CASE WHEN e.country IN ['USA', 'U.S.A.', 'Delaware', 'State of Delaware'] THEN 'United States' ELSE coalesce(e.country, '') END AS country, count(DISTINCT c) AS companies ORDER BY companies DESC, country",
+     "params": {},
+     "rows": [
+      {
+       "companies": 42,
+       "country": "United States"
+      },
+      {
+       "companies": 17,
+       "country": ""
+      },
+      {
+       "companies": 7,
+       "country": "Germany"
+      },
+      {
+       "companies": 7,
+       "country": "Luxembourg"
+      },
+      {
+       "companies": 5,
+       "country": "Cayman Islands"
+      },
+      {
+       "companies": 5,
+       "country": "Switzerland"
+      },
+      {
+       "companies": 3,
+       "country": "British Virgin Islands"
+      },
+      {
+       "companies": 3,
+       "country": "Netherlands"
+      },
+      {
+       "companies": 3,
+       "country": "United Arab Emirates"
+      },
+      {
+       "companies": 2,
+       "country": "Cyprus"
+      },
+      {
+       "companies": 2,
+       "country": "Malta"
+      },
+      {
+       "companies": 2,
+       "country": "Singapore"
+      },
+      {
+       "companies": 2,
+       "country": "Spain"
+      },
+      {
+       "companies": 1,
+       "country": "France"
+      },
+      {
+       "companies": 1,
+       "country": "Hong Kong"
+      },
+      {
+       "companies": 1,
+       "country": "Ireland"
+      },
+      {
+       "companies": 1,
+       "country": "Italy"
+      },
+      {
+       "companies": 1,
+       "country": "Norway"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "shown": "United States",
+     "query": 0,
+     "row": 0,
+     "column": "country",
+     "value": "United States"
+    },
+    {
+     "shown": "42",
+     "query": 0,
+     "row": 0,
+     "column": "companies",
+     "value": 42
+    }
+   ],
+   "card_note": "The AI asked for this breakdown in its live run, but its own card was not a chart; the page drew the chart and wrote the sentence."
+  },
+  {
+   "id": "recorded-c02",
+   "question": "Bar chart of companies by filed status, as shares",
+   "type": "chart",
+   "language": "en",
+   "answer": "Active is the most common filed status in this file, with 465 companies.",
+   "summary": "This data holds 488 companies, 243 people and 69 entities; 491 ownership links and 218 officer links join them. Zorvex Q. holds the most companies directly, 120; Harlow Corporate Services Limited is an officer of the most, 41. It has 3 ownership loops, and 85 companies are held from outside the UK. Owners are registered in 20 countries.",
+   "subject": null,
+   "lit": [],
+   "turn": {
+    "id": "C02",
+    "n": 19
+   },
+   "accepted_card": false,
+   "view": {
+    "lead": "Active is the most common filed status in this file, with 465 companies.",
+    "blocks": [
+     {
+      "k": "bars",
+      "title": "Companies by filed status",
+      "mode": "share",
+      "bars": [
+       {
+        "label": "Active",
+        "value": 465,
+        "text": "95.3%",
+        "aria": "Active: 465 companies, 95.3%",
+        "others": false,
+        "lit": {
+         "nodes": [
+          "c:ZZ030001",
+          "c:ZZ030002",
+          "c:ZZ030003",
+          "c:ZZ030004",
+          "c:ZZ030005",
+          "c:ZZ030006",
+          "c:ZZ030007",
+          "c:ZZ030008",
+          "c:ZZ030009",
+          "c:ZZ030010",
+          "c:ZZ030011",
+          "c:ZZ030012",
+          "c:ZZ030013",
+          "c:ZZ030014",
+          "c:ZZ030015",
+          "c:ZZ030016",
+          "c:ZZ030017",
+          "c:ZZ030018",
+          "c:ZZ030020",
+          "c:ZZ030021",
+          "c:ZZ030022",
+          "c:ZZ030023",
+          "c:ZZ030024",
+          "c:ZZ030025",
+          "c:ZZ030026",
+          "c:ZZ030027",
+          "c:ZZ030028",
+          "c:ZZ030029",
+          "c:ZZ030030",
+          "c:ZZ030031",
+          "c:ZZ030032",
+          "c:ZZ030033",
+          "c:ZZ030034",
+          "c:ZZ030035",
+          "c:ZZ030036",
+          "c:ZZ030037",
+          "c:ZZ030038",
+          "c:ZZ030039",
+          "c:ZZ030041",
+          "c:ZZ030042",
+          "c:ZZ030043",
+          "c:ZZ030044",
+          "c:ZZ030045",
+          "c:ZZ030046",
+          "c:ZZ030047",
+          "c:ZZ030048",
+          "c:ZZ030049",
+          "c:ZZ030050",
+          "c:ZZ030051",
+          "c:ZZ030052",
+          "c:ZZ030053",
+          "c:ZZ030054",
+          "c:ZZ030055",
+          "c:ZZ030056",
+          "c:ZZ030057",
+          "c:ZZ030058",
+          "c:ZZ030059",
+          "c:ZZ030060",
+          "c:ZZ030061",
+          "c:ZZ030063",
+          "c:ZZ030064",
+          "c:ZZ030065",
+          "c:ZZ030066",
+          "c:ZZ030067",
+          "c:ZZ030068",
+          "c:ZZ030069",
+          "c:ZZ030070",
+          "c:ZZ030071",
+          "c:ZZ030072",
+          "c:ZZ030073",
+          "c:ZZ030074",
+          "c:ZZ030075",
+          "c:ZZ030076",
+          "c:ZZ030077",
+          "c:ZZ030078",
+          "c:ZZ030079",
+          "c:ZZ030080",
+          "c:ZZ030082",
+          "c:ZZ030083",
+          "c:ZZ030084",
+          "c:ZZ030085",
+          "c:ZZ030094",
+          "c:ZZ030175",
+          "c:ZZ030176",
+          "c:ZZ030177",
+          "c:ZZ030178",
+          "c:ZZ030179",
+          "c:ZZ030180",
+          "c:ZZ030311",
+          "c:ZZ030312",
+          "c:ZZ030330",
+          "c:ZZ030331",
+          "c:ZZ030332",
+          "c:ZZ030345",
+          "c:ZZ030346",
+          "c:ZZ030347",
+          "c:ZZ030348",
+          "c:ZZ030349",
+          "c:ZZ030350",
+          "c:ZZ030351",
+          "c:ZZ030352",
+          "c:ZZ030353",
+          "c:ZZ030378",
+          "c:ZZ030379",
+          "c:ZZ030380",
+          "c:ZZ030381",
+          "c:ZZ030395",
+          "c:ZZ030396",
+          "c:ZZ030397",
+          "c:ZZ030398",
+          "c:ZZ030399",
+          "c:ZZ030437",
+          "c:ZZ030438",
+          "c:ZZ030439",
+          "c:ZZ030440",
+          "c:ZZ030441",
+          "c:ZZ030442",
+          "c:ZZ030526",
+          "c:ZZ030527",
+          "c:ZZ030528",
+          "c:ZZ030529",
+          "c:ZZ030533",
+          "c:ZZ030534",
+          "c:ZZ030535",
+          "c:ZZ030553",
+          "c:ZZ030554",
+          "c:ZZ030555",
+          "c:ZZ030556",
+          "c:ZZ030613",
+          "c:ZZ030614",
+          "c:ZZ030615",
+          "c:ZZ030616",
+          "c:ZZ030617",
+          "c:ZZ030618",
+          "c:ZZ030630",
+          "c:ZZ030631",
+          "c:ZZ030632",
+          "c:ZZ030633",
+          "c:ZZ030634",
+          "c:ZZ030679",
+          "c:ZZ030680",
+          "c:ZZ030681",
+          "c:ZZ030720",
+          "c:ZZ030721",
+          "c:ZZ030722",
+          "c:ZZ030723",
+          "c:ZZ030763",
+          "c:ZZ030765",
+          "c:ZZ030766",
+          "c:ZZ030816",
+          "c:ZZ030817",
+          "c:ZZ030818",
+          "c:ZZ030819",
+          "c:ZZ030820",
+          "c:ZZ030826",
+          "c:ZZ030827",
+          "c:ZZ030828",
+          "c:ZZ030829",
+          "c:ZZ030839",
+          "c:ZZ030840",
+          "c:ZZ030841",
+          "c:ZZ030843",
+          "c:ZZ031004",
+          "c:ZZ031005",
+          "c:ZZ031006",
+          "c:ZZ031007",
+          "c:ZZ031008",
+          "c:ZZ031058",
+          "c:ZZ031059",
+          "c:ZZ031154",
+          "c:ZZ031155",
+          "c:ZZ031156",
+          "c:ZZ031157",
+          "c:ZZ031158",
+          "c:ZZ031159",
+          "c:ZZ031160",
+          "c:ZZ031162",
+          "c:ZZ031163",
+          "c:ZZ031164",
+          "c:ZZ031165",
+          "c:ZZ031166",
+          "c:ZZ031167",
+          "c:ZZ031168",
+          "c:ZZ031169",
+          "c:ZZ031170",
+          "c:ZZ031172",
+          "c:ZZ031173",
+          "c:ZZ031174",
+          "c:ZZ031175",
+          "c:ZZ031176",
+          "c:ZZ031177",
+          "c:ZZ031178",
+          "c:ZZ031179",
+          "c:ZZ031180",
+          "c:ZZ031181",
+          "c:ZZ031182",
+          "c:ZZ031201",
+          "c:ZZ031202",
+          "c:ZZ031203",
+          "c:ZZ031204",
+          "c:ZZ031206",
+          "c:ZZ031214",
+          "c:ZZ031215",
+          "c:ZZ031216",
+          "c:ZZ031217",
+          "c:ZZ031218",
+          "c:ZZ031219",
+          "c:ZZ031239",
+          "c:ZZ031240",
+          "c:ZZ031245",
+          "c:ZZ031246",
+          "c:ZZ031312",
+          "c:ZZ031313",
+          "c:ZZ031419",
+          "c:ZZ031466",
+          "c:ZZ031479",
+          "c:ZZ031481",
+          "c:ZZ031482",
+          "c:ZZ031483",
+          "c:ZZ031484",
+          "c:ZZ031506",
+          "c:ZZ031507",
+          "c:ZZ031508",
+          "c:ZZ031509",
+          "c:ZZ031510",
+          "c:ZZ031511",
+          "c:ZZ031512",
+          "c:ZZ031513",
+          "c:ZZ031514",
+          "c:ZZ031515",
+          "c:ZZ031516",
+          "c:ZZ031517",
+          "c:ZZ031518",
+          "c:ZZ031519",
+          "c:ZZ031520",
+          "c:ZZ031521",
+          "c:ZZ031522",
+          "c:ZZ031523",
+          "c:ZZ031524",
+          "c:ZZ031525",
+          "c:ZZ031526",
+          "c:ZZ031527",
+          "c:ZZ031528",
+          "c:ZZ031529",
+          "c:ZZ031530",
+          "c:ZZ031532",
+          "c:ZZ031533",
+          "c:ZZ031534",
+          "c:ZZ031535",
+          "c:ZZ031536",
+          "c:ZZ031537",
+          "c:ZZ031538",
+          "c:ZZ031539",
+          "c:ZZ031540",
+          "c:ZZ031541",
+          "c:ZZ031542",
+          "c:ZZ031543",
+          "c:ZZ031544",
+          "c:ZZ031545",
+          "c:ZZ031546",
+          "c:ZZ031547",
+          "c:ZZ031548",
+          "c:ZZ031549",
+          "c:ZZ031550",
+          "c:ZZ031551",
+          "c:ZZ031552",
+          "c:ZZ031553",
+          "c:ZZ031554",
+          "c:ZZ031555",
+          "c:ZZ031556",
+          "c:ZZ031557",
+          "c:ZZ031558",
+          "c:ZZ031559",
+          "c:ZZ031561",
+          "c:ZZ031562",
+          "c:ZZ031563",
+          "c:ZZ031564",
+          "c:ZZ031565",
+          "c:ZZ031566",
+          "c:ZZ031567",
+          "c:ZZ031568",
+          "c:ZZ031569",
+          "c:ZZ031570",
+          "c:ZZ031571",
+          "c:ZZ031572",
+          "c:ZZ031573",
+          "c:ZZ031574",
+          "c:ZZ031575",
+          "c:ZZ031576",
+          "c:ZZ031577",
+          "c:ZZ031578",
+          "c:ZZ031579",
+          "c:ZZ031580",
+          "c:ZZ031581",
+          "c:ZZ031582",
+          "c:ZZ031583",
+          "c:ZZ031584",
+          "c:ZZ031585",
+          "c:ZZ031586",
+          "c:ZZ031588",
+          "c:ZZ031589",
+          "c:ZZ031590",
+          "c:ZZ031591",
+          "c:ZZ031592",
+          "c:ZZ031593",
+          "c:ZZ031595",
+          "c:ZZ031596",
+          "c:ZZ031597",
+          "c:ZZ031598",
+          "c:ZZ031599",
+          "c:ZZ031600",
+          "c:ZZ031601",
+          "c:ZZ031602",
+          "c:ZZ031603",
+          "c:ZZ031604",
+          "c:ZZ031605",
+          "c:ZZ031606",
+          "c:ZZ031607",
+          "c:ZZ031608",
+          "c:ZZ031609",
+          "c:ZZ031610",
+          "c:ZZ031611",
+          "c:ZZ031612",
+          "c:ZZ031613",
+          "c:ZZ031614",
+          "c:ZZ031615",
+          "c:ZZ031616",
+          "c:ZZ031618",
+          "c:ZZ031619",
+          "c:ZZ031620",
+          "c:ZZ031621",
+          "c:ZZ031622",
+          "c:ZZ031624",
+          "c:ZZ031625",
+          "c:ZZ031690",
+          "c:ZZ031691",
+          "c:ZZ031692",
+          "c:ZZ031693",
+          "c:ZZ031694",
+          "c:ZZ031695",
+          "c:ZZ031698",
+          "c:ZZ031715",
+          "c:ZZ031716",
+          "c:ZZ031717",
+          "c:ZZ031718",
+          "c:ZZ031719",
+          "c:ZZ031720",
+          "c:ZZ031723",
+          "c:ZZ031725",
+          "c:ZZ031729",
+          "c:ZZ031730",
+          "c:ZZ031741",
+          "c:ZZ031742",
+          "c:ZZ031773",
+          "c:ZZ031774",
+          "c:ZZ031799",
+          "c:ZZ031800",
+          "c:ZZ031813",
+          "c:ZZ031814",
+          "c:ZZ031838",
+          "c:ZZ031859",
+          "c:ZZ031895",
+          "c:ZZ031955",
+          "c:ZZ031997",
+          "c:ZZ032022",
+          "c:ZZ032069",
+          "c:ZZ032096",
+          "c:ZZ032128",
+          "c:ZZ032165",
+          "c:ZZ032173",
+          "c:ZZ032176",
+          "c:ZZ032189",
+          "c:ZZ032202",
+          "c:ZZ032204",
+          "c:ZZ032220",
+          "c:ZZ032227",
+          "c:ZZ032278",
+          "c:ZZ032298",
+          "c:ZZ032448",
+          "c:ZZ032489",
+          "c:ZZ032511",
+          "c:ZZ032530",
+          "c:ZZ032545",
+          "c:ZZ032592",
+          "c:ZZ032608",
+          "c:ZZ032613",
+          "c:ZZ032639",
+          "c:ZZ032754",
+          "c:ZZ032756",
+          "c:ZZ032803",
+          "c:ZZ032815",
+          "c:ZZ032847",
+          "c:ZZ032916",
+          "c:ZZ032973",
+          "c:ZZ033083",
+          "c:ZZ033123",
+          "c:ZZ033128",
+          "c:ZZ033168",
+          "c:ZZ033172",
+          "c:ZZ033175",
+          "c:ZZ033182",
+          "c:ZZ033186",
+          "c:ZZ033203",
+          "c:ZZ033249",
+          "c:ZZ033317",
+          "c:ZZ033333",
+          "c:ZZ033398",
+          "c:ZZ033420",
+          "c:ZZ033440",
+          "c:ZZ033532",
+          "c:ZZ033535",
+          "c:ZZ033578",
+          "c:ZZ033603",
+          "c:ZZ033607",
+          "c:ZZ033618",
+          "c:ZZ033687",
+          "c:ZZ033743",
+          "c:ZZ033755",
+          "c:ZZ033766",
+          "c:ZZ033770",
+          "c:ZZ033773",
+          "c:ZZ033801",
+          "c:ZZ033803",
+          "c:ZZ033824",
+          "c:ZZ033838",
+          "c:ZZ033853",
+          "c:ZZ033956",
+          "c:ZZ033977",
+          "c:ZZ034010",
+          "c:ZZ034013",
+          "c:ZZ034054",
+          "c:ZZ034064",
+          "c:ZZ034069",
+          "c:ZZ034079",
+          "c:ZZ034097",
+          "c:ZZ034114",
+          "c:ZZ034115",
+          "c:ZZ034127",
+          "c:ZZ034148",
+          "c:ZZ034175",
+          "c:ZZ034190",
+          "c:ZZ034207",
+          "c:ZZ034209",
+          "c:ZZ034270",
+          "c:ZZ034308",
+          "c:ZZ034376",
+          "c:ZZ034433",
+          "c:ZZ034501",
+          "c:ZZ034520",
+          "c:ZZ034574",
+          "c:ZZ034602",
+          "c:ZZ034610",
+          "c:ZZ034645",
+          "c:ZZ034655",
+          "c:ZZ034669",
+          "c:ZZ034730",
+          "c:ZZ034737",
+          "c:ZZ034815",
+          "c:ZZ034853",
+          "c:ZZ034876",
+          "c:ZZ034934",
+          "c:ZZ034989",
+          "c:ZZ035001",
+          "c:ZZ035002",
+          "c:ZZ035003"
+         ],
+         "edges": []
+        }
+       },
+       {
+        "label": "Liquidation",
+        "value": 14,
+        "text": "2.9%",
+        "aria": "Liquidation: 14 companies, 2.9%",
+        "others": false,
+        "lit": {
+         "nodes": [
+          "c:ZZ030019",
+          "c:ZZ030040",
+          "c:ZZ030310",
+          "c:ZZ030764",
+          "c:ZZ030842",
+          "c:ZZ031205",
+          "c:ZZ031213",
+          "c:ZZ031480",
+          "c:ZZ031560",
+          "c:ZZ031587",
+          "c:ZZ031594",
+          "c:ZZ031623",
+          "c:ZZ032792",
+          "c:ZZ034819"
+         ],
+         "edges": []
+        }
+       },
+       {
+        "label": "Dissolved",
+        "value": 9,
+        "text": "1.8%",
+        "aria": "Dissolved: 9 companies, 1.8%",
+        "others": false,
+        "lit": {
+         "nodes": [
+          "c:ZZ030062",
+          "c:ZZ030081",
+          "c:ZZ031060",
+          "c:ZZ031171",
+          "c:ZZ031375",
+          "c:ZZ031531",
+          "c:ZZ031617",
+          "c:ZZ031884",
+          "c:ZZ034181"
+         ],
+         "edges": []
+        }
+       }
+      ],
+      "scope": "All companies in this file, by their filed status."
+     }
+    ],
+    "footer": "Relate runs the queries, right in your browser.",
+    "lit": {
+     "nodes": [],
+     "edges": []
+    }
+   },
+   "queries": [
+    {
+     "name": "companies by filed status",
+     "cypher": "MATCH (c:Company) RETURN c.status AS status, count(c) AS companies ORDER BY companies DESC, status",
+     "params": {},
+     "rows": [
+      {
+       "companies": 465,
+       "status": "active"
+      },
+      {
+       "companies": 14,
+       "status": "liquidation"
+      },
+      {
+       "companies": 9,
+       "status": "dissolved"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "shown": "Active",
+     "query": 0,
+     "row": 0,
+     "column": "status",
+     "value": "active"
+    },
+    {
+     "shown": "465",
+     "query": 0,
+     "row": 0,
+     "column": "companies",
+     "value": 465
+    }
+   ],
+   "card_note": "The AI asked for this breakdown in its live run, but its own card was not a chart; the page drew the chart and wrote the sentence."
+  }
+ ],
+ "recorded": {
+  "model": "claude-haiku-5-5",
+  "date": "2026-12-05"
+ },
+ "store": {
+  "snapshot_name": "demo",
+  "manifest_sha256": "455b31ee8698d1eaa6c2314a2befea0ee9760d905b232c1fe77ea9ba1ce68eaf",
+  "relate": "1.0.1"
+ }
+}

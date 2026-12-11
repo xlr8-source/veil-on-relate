@@ -1,0 +1,77 @@
+/* The one header of both Explore panels (MODE-PANELS, direction A, Orbit 19 Nov). An opaque band in the panel's own colour with a hairline
+   under it: whatever scrolls in the panel is cut at the band's own edge, so it reads as passing under the band, never as vanishing into the
+   decorated field. One row: the mark (the V and Archie, or the Without AI node mark), then the label and one plain line. The band is a
+   minimum height, never a fixed one: on a phone the line wraps to two lines and the band grows; it never cuts the line. Tokens only. */
+.mode-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  min-height: 68px;
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  background: var(--p1);
+  color: var(--text);
+  border-bottom: 1px solid var(--hair);
+  /* the corners follow the panel it heads: 12 px in a card, square in the phone sheet */
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+}
+
+/* the slot: the figures sit side by side, a hair apart; the slot never shrinks, the words do */
+.mode-head-mark {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  line-height: 0;
+}
+
+.mode-head-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mode-head-label {
+  margin: 0;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  line-height: var(--lh-meta);
+  color: var(--text);
+}
+
+.mode-head-line {
+  margin: 0;
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--muted);
+  overflow-wrap: break-word;
+}
+
+/* R2 W5b: the tab runtime's status under the line (Relate starting, or not running in this tab): the same quiet meta type as the line */
+.mode-head-status {
+  margin: 0;
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--muted);
+  overflow-wrap: break-word;
+}
+
+/* a short wide screen (1366 x 657 and the like): a tighter band, so the Without AI answer keeps its three rows above the query (RV19b),
+   measured in the browser (52 px loses a row there) */
+@media (max-height: 700px) and (min-width: 40.0625rem) {
+  .mode-head {
+    min-height: 48px;
+    padding-block: var(--space-1);
+  }
+}
+
+/* the phone: a little shorter (the sheet at half needs the room), the line free to take a second line */
+@media (max-width: 40rem) {
+  .mode-head {
+    min-height: 56px;
+    padding: var(--space-2) var(--space-4);
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "envelope": {
+    "schema": "ubograph-envelope/1",
+    "tool": "find_company",
+    "args": {
+      "q": "Brindle Mill"
+    },
+    "ok": true,
+    "data": {
+      "count": 1,
+      "matches": [
+        "c:ZZ000501"
+      ]
+    },
+    "evidence": {
+      "nodes": [
+        {
+          "id": "c:ZZ000501",
+          "label": "Company",
+          "name": "Brindle Mill Foods Ltd",
+          "number": "ZZ000501",
+          "status": "active"
+        }
+      ],
+      "edges": []
+    },
+    "truncated": false,
+    "cypher": [
+      {
+        "name": "find_company",
+        "text": "MATCH (c:Company)\nWHERE c.name CONTAINS $q\nRETURN c LIMIT 5",
+        "params": {
+          "q": "Brindle Mill"
+        }
+      }
+    ],
+    "elapsed_ms": 3,
+    "error": null
+  },
+  "ui": {
+    "format": "ubograph-ui/1",
+    "source": {
+      "kind": "tool",
+      "tools": [
+        "find_company"
+      ],
+      "digests": [
+        "5656b86747da1ee131a793b6043ad98cbaef241c04a73fb0706c2cd71ea8e2d1"
+      ]
+    },
+    "caption": "One company matches that name.",
+    "components": [
+      {
+        "kind": "table",
+        "key": "c0",
+        "title": "Matches",
+        "refs": {
+          "nodes": [
+            "c:ZZ000501",
+            "c:ZZ000503"
+          ],
+          "edges": []
+        },
+        "truncated": false,
+        "variant": "list",
+        "columns": [
+          {
+            "key": "rank",
+            "label": "Rank",
+            "type": "rank",
+            "sortable": false
+          },
+          {
+            "key": "name",
+            "label": "Name",
+            "type": "node",
+            "sortable": true
+          },
+          {
+            "key": "number",
+            "label": "Number",
+            "type": "text",
+            "sortable": true
+          }
+        ],
+        "rows": [
+          {
+            "key": "m0",
+            "node": "c:ZZ000501",
+            "cells": {
+              "rank": 1,
+              "name": {
+                "id": "c:ZZ000501",
+                "label": "Company",
+                "text": "Brindle Mill Foods Ltd",
+                "sub": "ZZ000501",
+                "badge": "You asked"
+              },
+              "number": "ZZ000501"
+            },
+            "on_click": {
+              "do": "run",
+              "command": {
+                "op": "focus",
+                "node": {
+                  "id": "c:ZZ000501"
+                }
+              }
+            },
+            "on_hover": null
+          },
+          {
+            "key": "m1",
+            "node": "c:ZZ000503",
+            "cells": {
+              "rank": 2,
+              "name": {
+                "id": "c:ZZ000503",
+                "label": "Company",
+                "text": "Fennel Quay Trading Ltd",
+                "sub": "ZZ000503",
+                "badge": null
+              },
+              "number": "ZZ000503"
+            },
+            "on_click": {
+              "do": "run",
+              "command": {
+                "op": "focus",
+                "node": {
+                  "id": "c:ZZ000503"
+                }
+              }
+            },
+            "on_hover": null
+          }
+        ],
+        "sort": {
+          "key": "rank",
+          "order": "asc"
+        },
+        "total": 2
+      },
+      {
+        "kind": "cypher_block",
+        "key": "c1",
+        "title": "Cypher",
+        "refs": {
+          "nodes": [],
+          "edges": []
+        },
+        "truncated": false,
+        "queries": [
+          {
+            "name": "find_company",
+            "text": "MATCH (c:Company)\nWHERE c.name CONTAINS $q\nRETURN c LIMIT 5",
+            "params": {
+              "q": "Brindle Mill"
+            },
+            "params_cut": [],
+            "origin": "typed",
+            "count": 1
+          }
+        ],
+        "shaping": [],
+        "copy_text": "// find_company\n// params: {\"q\":\"Brindle Mill\"}\nMATCH (c:Company)\nWHERE c.name CONTAINS $q\nRETURN c LIMIT 5",
+        "none_reason": null
+      }
+    ],
+    "sync": {
+      "highlight": {
+        "nodes": [
+          "c:ZZ000501"
+        ],
+        "edges": []
+      },
+      "glow": [],
+      "focus": "c:ZZ000501"
+    },
+    "mascot": null
+  }
+}

@@ -1,0 +1,714 @@
+[
+  {
+    "id": "C01",
+    "question": "Show me a chart of companies by amount held outside the UK",
+    "language": "en",
+    "file": "demo",
+    "by": "country",
+    "as": "count",
+    "top": 8,
+    "whole": null,
+    "ordinal": false,
+    "groups_all": [
+      {
+        "label": "United States",
+        "value": 42
+      },
+      {
+        "label": "Germany",
+        "value": 7
+      },
+      {
+        "label": "Luxembourg",
+        "value": 7
+      },
+      {
+        "label": "Cayman Islands",
+        "value": 5
+      },
+      {
+        "label": "Switzerland",
+        "value": 5
+      },
+      {
+        "label": "British Virgin Islands",
+        "value": 3
+      },
+      {
+        "label": "Netherlands",
+        "value": 3
+      },
+      {
+        "label": "United Arab Emirates",
+        "value": 3
+      },
+      {
+        "label": "Cyprus",
+        "value": 2
+      },
+      {
+        "label": "Malta",
+        "value": 2
+      },
+      {
+        "label": "Singapore",
+        "value": 2
+      },
+      {
+        "label": "Spain",
+        "value": 2
+      },
+      {
+        "label": "France",
+        "value": 1
+      },
+      {
+        "label": "Hong Kong",
+        "value": 1
+      },
+      {
+        "label": "Ireland",
+        "value": 1
+      },
+      {
+        "label": "Italy",
+        "value": 1
+      },
+      {
+        "label": "Norway",
+        "value": 1
+      }
+    ],
+    "expected_bars": [
+      {
+        "label": "United States",
+        "value": 42,
+        "text": "42",
+        "others": false
+      },
+      {
+        "label": "Germany",
+        "value": 7,
+        "text": "7",
+        "others": false
+      },
+      {
+        "label": "Luxembourg",
+        "value": 7,
+        "text": "7",
+        "others": false
+      },
+      {
+        "label": "Cayman Islands",
+        "value": 5,
+        "text": "5",
+        "others": false
+      },
+      {
+        "label": "Switzerland",
+        "value": 5,
+        "text": "5",
+        "others": false
+      },
+      {
+        "label": "British Virgin Islands",
+        "value": 3,
+        "text": "3",
+        "others": false
+      },
+      {
+        "label": "Netherlands",
+        "value": 3,
+        "text": "3",
+        "others": false
+      },
+      {
+        "label": "United Arab Emirates",
+        "value": 3,
+        "text": "3",
+        "others": false
+      },
+      {
+        "label": "Others (9 places)",
+        "value": 13,
+        "text": "13",
+        "others": true
+      }
+    ],
+    "unknown": 17,
+    "crossed": 3
+  },
+  {
+    "id": "C02",
+    "question": "Bar chart of companies by filed status, as shares",
+    "language": "en",
+    "file": "demo",
+    "by": "status",
+    "as": "share",
+    "top": 8,
+    "whole": 488,
+    "ordinal": false,
+    "groups_all": [
+      {
+        "label": "Active",
+        "value": 465
+      },
+      {
+        "label": "Liquidation",
+        "value": 14
+      },
+      {
+        "label": "Dissolved",
+        "value": 9
+      }
+    ],
+    "expected_bars": [
+      {
+        "label": "Active",
+        "value": 465,
+        "text": "95.3%",
+        "others": false
+      },
+      {
+        "label": "Liquidation",
+        "value": 14,
+        "text": "2.9%",
+        "others": false
+      },
+      {
+        "label": "Dissolved",
+        "value": 9,
+        "text": "1.8%",
+        "others": false
+      }
+    ],
+    "unknown": null,
+    "crossed": null
+  },
+  {
+    "id": "C03",
+    "question": "Montre-moi un graphique des sociétés par décennie de constitution",
+    "language": "fr",
+    "file": "demo",
+    "by": "year",
+    "as": "count",
+    "top": 8,
+    "whole": 488,
+    "ordinal": true,
+    "groups_all": [
+      {
+        "label": "1980s",
+        "value": 24
+      },
+      {
+        "label": "1990s",
+        "value": 139
+      },
+      {
+        "label": "2000s",
+        "value": 122
+      },
+      {
+        "label": "2010s",
+        "value": 120
+      },
+      {
+        "label": "2020s",
+        "value": 83
+      }
+    ],
+    "expected_bars": [
+      {
+        "label": "1980s",
+        "value": 24,
+        "text": "24",
+        "others": false
+      },
+      {
+        "label": "1990s",
+        "value": 139,
+        "text": "139",
+        "others": false
+      },
+      {
+        "label": "2000s",
+        "value": 122,
+        "text": "122",
+        "others": false
+      },
+      {
+        "label": "2010s",
+        "value": 120,
+        "text": "120",
+        "others": false
+      },
+      {
+        "label": "2020s",
+        "value": 83,
+        "text": "83",
+        "others": false
+      }
+    ],
+    "unknown": null,
+    "crossed": null
+  },
+  {
+    "id": "C05",
+    "question": "Chart how many companies share a registered address",
+    "language": "en",
+    "file": "demo",
+    "by": "address",
+    "as": "count",
+    "top": 8,
+    "whole": 488,
+    "ordinal": true,
+    "groups_all": [
+      {
+        "label": "Own address",
+        "value": 282
+      },
+      {
+        "label": "2 to 4",
+        "value": 128
+      },
+      {
+        "label": "5 to 19",
+        "value": 48
+      },
+      {
+        "label": "20 or more",
+        "value": 30
+      }
+    ],
+    "expected_bars": [
+      {
+        "label": "Own address",
+        "value": 282,
+        "text": "282",
+        "others": false
+      },
+      {
+        "label": "2 to 4",
+        "value": 128,
+        "text": "128",
+        "others": false
+      },
+      {
+        "label": "5 to 19",
+        "value": 48,
+        "text": "48",
+        "others": false
+      },
+      {
+        "label": "20 or more",
+        "value": 30,
+        "text": "30",
+        "others": false
+      }
+    ],
+    "unknown": null,
+    "crossed": null
+  },
+  {
+    "id": "C06",
+    "question": "Bar chart of companies by sector",
+    "language": "en",
+    "file": "demo",
+    "by": "sector",
+    "as": "count",
+    "top": 8,
+    "whole": null,
+    "ordinal": false,
+    "groups_all": [
+      {
+        "label": "Professional and technical",
+        "value": 117
+      },
+      {
+        "label": "Wholesale and retail",
+        "value": 79
+      },
+      {
+        "label": "Real estate",
+        "value": 63
+      },
+      {
+        "label": "Financial and insurance",
+        "value": 61
+      },
+      {
+        "label": "Accommodation and food",
+        "value": 60
+      },
+      {
+        "label": "Transport and storage",
+        "value": 57
+      },
+      {
+        "label": "Construction",
+        "value": 53
+      },
+      {
+        "label": "Info and communication",
+        "value": 49
+      },
+      {
+        "label": "Agriculture and fishing",
+        "value": 29
+      },
+      {
+        "label": "Health and social work",
+        "value": 28
+      },
+      {
+        "label": "Administrative and support",
+        "value": 27
+      },
+      {
+        "label": "Other services",
+        "value": 27
+      },
+      {
+        "label": "Manufacturing",
+        "value": 26
+      },
+      {
+        "label": "Arts and recreation",
+        "value": 21
+      }
+    ],
+    "expected_bars": [
+      {
+        "label": "Professional and technical",
+        "value": 117,
+        "text": "117",
+        "others": false
+      },
+      {
+        "label": "Wholesale and retail",
+        "value": 79,
+        "text": "79",
+        "others": false
+      },
+      {
+        "label": "Real estate",
+        "value": 63,
+        "text": "63",
+        "others": false
+      },
+      {
+        "label": "Financial and insurance",
+        "value": 61,
+        "text": "61",
+        "others": false
+      },
+      {
+        "label": "Accommodation and food",
+        "value": 60,
+        "text": "60",
+        "others": false
+      },
+      {
+        "label": "Transport and storage",
+        "value": 57,
+        "text": "57",
+        "others": false
+      },
+      {
+        "label": "Construction",
+        "value": 53,
+        "text": "53",
+        "others": false
+      },
+      {
+        "label": "Info and communication",
+        "value": 49,
+        "text": "49",
+        "others": false
+      },
+      {
+        "label": "Others (6 sectors)",
+        "value": 158,
+        "text": "158",
+        "others": true
+      }
+    ],
+    "unknown": null,
+    "crossed": null
+  },
+  {
+    "id": "C07",
+    "question": "Show me a chart of companies held from outside the UK, by country",
+    "language": "en",
+    "file": "upload",
+    "by": "country",
+    "as": "count",
+    "top": 8,
+    "whole": null,
+    "ordinal": false,
+    "groups_all": [
+      {
+        "label": "Isle of Man",
+        "value": 20
+      },
+      {
+        "label": "Liechtenstein",
+        "value": 17
+      },
+      {
+        "label": "Bermuda",
+        "value": 12
+      },
+      {
+        "label": "United States",
+        "value": 11
+      },
+      {
+        "label": "Anguilla",
+        "value": 8
+      },
+      {
+        "label": "Belgium",
+        "value": 5
+      },
+      {
+        "label": "Poland",
+        "value": 5
+      },
+      {
+        "label": "Gibraltar",
+        "value": 4
+      },
+      {
+        "label": "Israel",
+        "value": 3
+      },
+      {
+        "label": "Portugal",
+        "value": 3
+      },
+      {
+        "label": "Sweden",
+        "value": 3
+      },
+      {
+        "label": "Canada",
+        "value": 2
+      },
+      {
+        "label": "Monaco",
+        "value": 2
+      },
+      {
+        "label": "Austria",
+        "value": 1
+      },
+      {
+        "label": "Bahamas",
+        "value": 1
+      },
+      {
+        "label": "British Virgin Islands",
+        "value": 1
+      },
+      {
+        "label": "Cayman Islands",
+        "value": 1
+      },
+      {
+        "label": "Denmark",
+        "value": 1
+      },
+      {
+        "label": "Greece",
+        "value": 1
+      },
+      {
+        "label": "Turks and Caicos Islands",
+        "value": 1
+      }
+    ],
+    "expected_bars": [
+      {
+        "label": "Isle of Man",
+        "value": 20,
+        "text": "20",
+        "others": false
+      },
+      {
+        "label": "Liechtenstein",
+        "value": 17,
+        "text": "17",
+        "others": false
+      },
+      {
+        "label": "Bermuda",
+        "value": 12,
+        "text": "12",
+        "others": false
+      },
+      {
+        "label": "United States",
+        "value": 11,
+        "text": "11",
+        "others": false
+      },
+      {
+        "label": "Anguilla",
+        "value": 8,
+        "text": "8",
+        "others": false
+      },
+      {
+        "label": "Belgium",
+        "value": 5,
+        "text": "5",
+        "others": false
+      },
+      {
+        "label": "Poland",
+        "value": 5,
+        "text": "5",
+        "others": false
+      },
+      {
+        "label": "Gibraltar",
+        "value": 4,
+        "text": "4",
+        "others": false
+      },
+      {
+        "label": "Others (12 places)",
+        "value": 20,
+        "text": "20",
+        "others": true
+      }
+    ],
+    "unknown": 6,
+    "crossed": 0
+  },
+  {
+    "id": "C08",
+    "question": "Graphique des sociétés par statut, en pourcentage",
+    "language": "fr",
+    "file": "upload",
+    "by": "status",
+    "as": "share",
+    "top": 8,
+    "whole": 647,
+    "ordinal": false,
+    "groups_all": [
+      {
+        "label": "Active",
+        "value": 589
+      },
+      {
+        "label": "Dissolved",
+        "value": 29
+      },
+      {
+        "label": "Liquidation",
+        "value": 29
+      }
+    ],
+    "expected_bars": [
+      {
+        "label": "Active",
+        "value": 589,
+        "text": "91.0%",
+        "others": false
+      },
+      {
+        "label": "Dissolved",
+        "value": 29,
+        "text": "4.5%",
+        "others": false
+      },
+      {
+        "label": "Liquidation",
+        "value": 29,
+        "text": "4.5%",
+        "others": false
+      }
+    ],
+    "unknown": null,
+    "crossed": null
+  },
+  {
+    "id": "C10",
+    "question": "Chart the companies by the length of their longest control chain",
+    "language": "en",
+    "file": "upload",
+    "by": "depth",
+    "as": "count",
+    "top": 8,
+    "whole": 160,
+    "ordinal": true,
+    "groups_all": [
+      {
+        "label": "3 links",
+        "value": 111
+      },
+      {
+        "label": "4 links",
+        "value": 35
+      },
+      {
+        "label": "5 links",
+        "value": 7
+      },
+      {
+        "label": "6 links",
+        "value": 4
+      },
+      {
+        "label": "7 links",
+        "value": 2
+      },
+      {
+        "label": "8 links",
+        "value": 1
+      }
+    ],
+    "expected_bars": [
+      {
+        "label": "3 links",
+        "value": 111,
+        "text": "111",
+        "others": false
+      },
+      {
+        "label": "4 links",
+        "value": 35,
+        "text": "35",
+        "others": false
+      },
+      {
+        "label": "5 links",
+        "value": 7,
+        "text": "7",
+        "others": false
+      },
+      {
+        "label": "6 links",
+        "value": 4,
+        "text": "4",
+        "others": false
+      },
+      {
+        "label": "7 links",
+        "value": 2,
+        "text": "2",
+        "others": false
+      },
+      {
+        "label": "8 links",
+        "value": 1,
+        "text": "1",
+        "others": false
+      }
+    ],
+    "unknown": null,
+    "crossed": null
+  }
+]

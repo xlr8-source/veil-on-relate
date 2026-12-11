@@ -1,0 +1,25 @@
+{
+  "target": "pack_line",
+  "why": "a register officers path in a value",
+  "schema_rejects": true,
+  "data": [
+    "Company",
+    {
+      "accounts": null,
+      "address_shared": "1",
+      "category": "private-limited-company",
+      "exempt": false,
+      "id": "c:ZZ000101",
+      "incorporated": "2011-02-11",
+      "name": "See /officers/abc",
+      "number": "ZZ000101",
+      "officers_status": "fetched",
+      "origin": "united-kingdom",
+      "sic": [
+        "47110"
+      ],
+      "statements": [],
+      "status": "active"
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+.report {
+  --report-head-height: 12rem;
+  min-width: 0;
+  line-height: 1.45;
+}
+.report-explore { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.report-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--hair);
+  background: var(--ground);
+}
+.report-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-3);
+}
+.report-heading :is(h1, h2), .report section h3, .report p { margin: 0; }
+.report-heading h2 { font-size: var(--fs-title); line-height: var(--lh-title); overflow-wrap: anywhere; }
+.report-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-meta);
+  font-weight: 650;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+/* the subject's kind wears its colour on the graph: a company blue, a holding amber, a person or officer violet */
+.report-label::before { content: ""; width: 8px; height: 8px; border-radius: var(--radius-round); background: var(--live-text); }
+.report[data-kind="company"] .report-label::before { background: var(--node-company); }
+.report[data-kind="holding"] .report-label::before { background: var(--node-holding); }
+.report-label:empty::before { display: none; }
+.report-label span { padding: 0 var(--space-2); border-radius: var(--radius-xs); background: var(--p3); font-weight: 600; text-transform: none; }
+.report section h3 { font-size: var(--fs-body-strong); font-weight: 650; line-height: var(--lh-title); }
+.report .report-run, .report-evidence {
+  font-size: var(--fs-meta);
+}
+.report-evidence summary { color: var(--text); }
+.report button, .report select, .report input {
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-control);
+  background: var(--p1);
+  min-height: 2rem;
+  padding: 0 var(--space-3);
+}
+.report button, .report-evidence summary, .report select { cursor: pointer; }
+.report button:hover { border-color: var(--edge); }
+.report button[aria-pressed="true"] { border-color: var(--live-strong); color: var(--live-text); font-weight: 650; }
+.report :is(input, select, button, a, summary, h3[tabindex]):focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: 1px; } /* h3: where a Jump to section pick sends a keyboard reader's focus (OWNER-1026) */
+.report-picker { position: relative; margin-top: var(--space-3); }
+.report-field-label { display: block; margin-bottom: var(--space-1); font-size: var(--fs-meta); font-weight: 600; color: var(--muted); }
+.report-picker input { width: 100%; }
+.report-picker input::placeholder { color: var(--faint); }
+/* menus and the search's matches float over the report on the popup surface, and show every choice at once (no inner scroll) */
+.report-options, .report-menu-list {
+  position: absolute;
+  z-index: 3;
+  margin: var(--space-1) 0 0;
+  padding: var(--space-1);
+  list-style: none;
+  background: var(--p1);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-popup);
+}
+.report-options { inset: 100% 0 auto; }
+.report-options li:not(:has(button)) { padding: var(--space-2); color: var(--muted); }
+.report :is(.report-options, .report-menu-list) button {
+  display: block;
+  width: 100%;
+  min-height: 2rem;
+  padding: var(--space-1) var(--space-2);
+  text-align: left;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  overflow-wrap: anywhere;
+}
+.report :is(.report-options, .report-menu-list) button:hover { background: var(--p3); }
+.report :is(.report-options, .report-menu-list) small { color: var(--muted); margin-inline-start: var(--space-2); font-size: var(--fs-meta); }
+.report-menu-list button[aria-pressed="true"] { color: var(--live-text); background: var(--live-soft); }
+.report-menus { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); font-size: var(--fs-meta); }
+/* BACK-951: Back sits before the title; with no step behind it, it is shown dimmed and does nothing (aria-disabled keeps it in the Tab order) */
+.report-back { display: inline-flex; align-items: center; gap: var(--space-1); align-self: center; font-size: var(--fs-meta); font-weight: 600; }
+.report .report-back[aria-disabled="true"] { cursor: default; color: var(--muted); border-color: var(--hair); opacity: 0.6; }
+.report-menu > button { display: inline-flex; align-items: center; gap: var(--space-1); font-weight: 600; }
+.report-menu > button[aria-expanded="true"] { border-color: var(--live-strong); color: var(--live-text); }
+.report-menu > button svg { transition: transform var(--dur-fast) var(--ease-out); }
+.report-menu > button[aria-expanded="true"] svg { transform: rotate(180deg); }
+/* placed against the header (its containing block), so an open menu never widens its own row */
+.report-menu-list { inset-inline-start: var(--space-4); width: max-content; max-width: min(20rem, calc(100% - 2 * var(--space-4))); }
+.report-menu-list nav { columns: 2; column-gap: var(--space-1); }
+.report-menu-list nav button { break-inside: avoid; }
+.report-sections { padding: var(--space-3) var(--space-4) 0; min-width: 0; }
+.report-hint {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--live-soft);
+  color: var(--text);
+  font-size: var(--fs-meta);
+}
+.report-hint::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: var(--radius-round); background: var(--live-strong); }
+.report-hint-touch { display: none; }
+@media (hover: none) {
+  .report-hint-hover { display: none; }
+  .report-hint-touch { display: inline; }
+}
+/* a section that can light the graph shows it can: the hover tints it with the chain's violet, a pinned one keeps the mark */
+.report section {
+  margin-inline: calc(-1 * var(--space-3));
+  padding: var(--space-4) var(--space-3);
+  border-radius: var(--radius-card);
+  border-top: 1px solid var(--hair);
+  scroll-margin-top: var(--report-head-height);
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+.report-hint + section, .report-hint + p + section { border-top-color: transparent; }
+.report section[data-lit]:hover, .report section[data-lit="pinned"] { background: var(--live-soft); border-top-color: transparent; box-shadow: inset 3px 0 0 var(--live-strong); }
+.report section[data-lit]:hover + section, .report section[data-lit="pinned"] + section { border-top-color: transparent; }
+.report section > * + * { margin-top: var(--space-2); }
+.report section p:empty { display: none; }
+.report-companies-sort, .report-companies-pager {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-meta);
+}
+.report-companies-sort { flex-wrap: wrap; }
+/* OWNER-1020: the start state (no subject: the search, one hint, Browse companies) is one column that fills the pane. The list takes what the head, the hint, the title row
+   and the pager leave, and the pager sits at the bottom. Rows are one fixed height (--report-row, also a 44 px touch target) and Report.tsx's CompanyBrowser
+   reads how many of them the list's height holds, so no row is cut and no empty area is left: the slack under the last whole row goes into the rows (the 1fr). */
+.report { --report-row: 2.75rem; }
+.report-explore[data-start] { display: flex; flex-direction: column; }
+.report-explore[data-start] .report-head, .report-explore[data-start] .report-hint { flex: none; }
+.report-explore[data-start] .report-sections { display: flex; flex: 1 1 0; flex-direction: column; min-height: 0; width: 100%; box-sizing: border-box; }
+/* the title, Sort by, the list (the one row that grows) and the pager are one column; on a phone the title and Sort by share a row (below) */
+.report-companies { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-2) var(--space-3); flex: 1 1 0; min-height: 0; }
+.report .report-companies > * { margin-top: 0; }
+.report-companies > h3 { white-space: nowrap; }
+.report-companies-sort { min-width: 0; }
+.report-companies-sort select { min-width: 0; }
+.report-companies-list {
+  display: grid;
+  grid-template-rows: repeat(var(--report-rows, 8), minmax(var(--report-row), 1fr));
+  gap: var(--space-1);
+  align-self: stretch;
+  min-height: var(--report-row);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  overflow: clip;
+  overflow-clip-margin: var(--space-1); /* the focus ring of a row at the list's edge */
+}
+.report-companies-list li { min-height: var(--report-row); min-width: 0; }
+.report-companies-list button {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding-block: 0;
+  text-align: left;
+}
+.report-companies-list :is(span, small) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.report-companies-list small { color: var(--muted); font-size: var(--fs-meta); }
+.report .report-companies-pager p { min-width: 0; margin-inline-end: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.report-companies-pager button { flex: none; }
+.report section[data-status="empty"] > p, .report section[data-status="waiting"] > p { color: var(--muted); }
+.report-rows { margin: 0; padding-left: 1.15em; overflow-wrap: anywhere; }
+.report-rows li::marker { color: var(--live-text); }
+.report-rows meter { margin-inline: var(--space-2); max-width: 100%; }
+.report-depth { display: inline-flex; align-items: center; gap: var(--space-2); }
+.report .report-pin { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--live-text); border-color: var(--live-strong); font-weight: 600; }
+.report .report-pin::before { content: ""; width: 8px; height: 8px; border-radius: var(--radius-round); box-shadow: inset 0 0 0 1.5px currentColor; }
+.report .report-pin[aria-pressed="true"] { background: var(--live-strong); border-color: var(--live-strong); color: var(--on-live-strong); }
+.report .report-pin[aria-pressed="true"]::before { background: currentColor; }
+.report-evidence summary { padding: var(--space-1) 0; color: var(--relate-ink); font-weight: 600; }
+.report-evidence pre {
+  max-width: 100%;
+  margin: var(--space-2) 0 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--relate-term);
+  color: var(--relate-term-ink);
+  font-size: var(--fs-meta);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.report-evidence p { overflow-wrap: anywhere; }
+.report .report-run { color: var(--relate-ink); }
+.report .report-foot { padding-block: var(--space-3); color: var(--muted); font-size: var(--fs-meta); }
+/* OWNER-1026: the section a "Jump to section" pick landed on is lit for one second: a soft accent background and outline that fade out (the theme's own tokens, so both themes).
+   The fade is written twice under two names: Report.tsx flips data-flash on every pick, the name changes, and the browser starts it again. */
+.report section.report-flash { outline: 2px solid transparent; outline-offset: -2px; animation: report-flash var(--hold-jump) var(--ease-out) both; }
+.report section.report-flash[data-flash="again"] { animation-name: report-flash-again; }
+@keyframes report-flash { from { background-color: var(--live-soft); outline-color: var(--live-strong); } to { background-color: transparent; outline-color: transparent; } }
+@keyframes report-flash-again { from { background-color: var(--live-soft); outline-color: var(--live-strong); } to { background-color: transparent; outline-color: transparent; } }
+@media (prefers-reduced-motion: reduce) {
+  .report section, .report-menu > button svg { transition: none; }
+  /* held still for the same second, then off */
+  .report section.report-flash, .report section.report-flash[data-flash="again"] { animation: none; background-color: var(--live-soft); outline-color: var(--live-strong); }
+}
+@media (max-width: 720px) {
+  .report { --report-head-height: 16rem; }
+  /* the start state in the phone sheet (half is about 430 px of pane): the Examples button sits beside the search box, and the list's section is tighter */
+  .report-explore[data-start] .report-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-2); align-items: end; }
+  .report-explore[data-start] .report-head > * { grid-column: 1 / -1; }
+  .report-explore[data-start] .report-head > .report-picker:has(+ .report-menus) { grid-column: 1; }
+  .report-explore[data-start] .report-head > .report-menus { grid-column: 2; margin-top: 0; }
+  .report-explore[data-start] .report-companies { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; padding-block: var(--space-2) var(--space-3); }
+  .report-explore[data-start] .report-companies > h3 { grid-column: 1; grid-row: 1; }
+  /* OWNER-1024: the title keeps its width and Sort by takes the rest, its select shrinking to it ("Most owners or controllers" is wider than the old two choices) */
+  .report-explore[data-start] .report-companies-sort { grid-column: 2; grid-row: 1; justify-self: end; max-width: 100%; flex-wrap: nowrap; white-space: nowrap; }
+  .report-explore[data-start] .report-companies-sort select { text-overflow: ellipsis; }
+  .report-explore[data-start] .report-companies > :is(.report-companies-list, .report-companies-pager, p) { grid-column: 1 / -1; grid-row: auto; }
+  .report-heading h2 { font-size: var(--fs-body); }
+  .report button, .report select, .report input, .report-evidence summary { min-height: 44px; }
+  .report-evidence summary { align-content: center; }
+}

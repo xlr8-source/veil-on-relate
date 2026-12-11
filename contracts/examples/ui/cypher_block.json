@@ -1,0 +1,82 @@
+{
+  "format": "ubograph-ui/1",
+  "source": {
+    "kind": "step",
+    "tools": [
+      "view_select"
+    ],
+    "digests": [
+      "b318fc03859c4ba435bcebbe0e69265fc6c504e1ec79c6bd8a041bc685129f73"
+    ]
+  },
+  "caption": "Three queries ran.",
+  "components": [
+    {
+      "kind": "cypher_block",
+      "key": "c0",
+      "title": "Cypher",
+      "refs": {
+        "nodes": [],
+        "edges": []
+      },
+      "truncated": false,
+      "queries": [
+        {
+          "name": "select_by_ids",
+          "text": "MATCH (c:Company)\nWHERE c.id IN $ids\nRETURN c LIMIT $limit",
+          "params": {
+            "ids": [
+              "c:ZZ000501",
+              "c:ZZ000502",
+              "c:ZZ000503"
+            ],
+            "limit": 200
+          },
+          "params_cut": [
+            {
+              "key": "ids",
+              "total": 340
+            }
+          ],
+          "origin": "agent",
+          "count": 1
+        },
+        {
+          "name": "describe",
+          "text": "MATCH (c:Company) WHERE c.id = $id\nRETURN c, COUNT { ()-[:CONTROLS]->(c) } AS controllers",
+          "params": {
+            "id": "c:ZZ000501"
+          },
+          "params_cut": [],
+          "origin": "translator",
+          "count": 3
+        },
+        {
+          "name": "typed_by_you",
+          "text": "MATCH (c:Company {id: $id})\nRETURN c",
+          "params": {
+            "id": "c:ZZ000502"
+          },
+          "params_cut": [],
+          "origin": "user",
+          "count": 1
+        }
+      ],
+      "shaping": [
+        "Then the app kept the first 200 rows.",
+        "Then the app sorted them by name."
+      ],
+      "copy_text": "// select_by_ids\n// params: {\"ids\":[\"c:ZZ000501\",\"c:ZZ000502\",\"c:ZZ000503\"],\"limit\":200}\nMATCH (c:Company)\nWHERE c.id IN $ids\nRETURN c LIMIT $limit\n\n// describe\n// params: {\"id\":\"c:ZZ000501\"}\nMATCH (c:Company) WHERE c.id = $id\nRETURN c, COUNT { ()-[:CONTROLS]->(c) } AS controllers\n\n// typed_by_you\n// params: {\"id\":\"c:ZZ000502\"}\nMATCH (c:Company {id: $id})\nRETURN c",
+      "none_reason": null
+    }
+  ],
+  "sync": {
+    "highlight": {
+      "nodes": [],
+      "edges": []
+    },
+    "glow": [],
+    "focus": null
+  },
+  "mascot": null
+}

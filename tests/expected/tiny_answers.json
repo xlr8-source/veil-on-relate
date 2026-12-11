@@ -1,0 +1,538 @@
+{
+  "format": "ubograph-tiny-answers/1",
+  "snapshot": "tiny",
+  "about": "The answers table of design 6.3, encoded. It is the spec: the oracle, the Cypher tools and every golden must agree with it. Items are ranked as owners_of ranks them (weakest desc, layers asc, top id). node_ids run from the top down to the asked company. A path_between node_ids list runs from a to b.",
+  "owners_of": [
+    {
+      "args": {
+        "id": "c:ZZ000101"
+      },
+      "expect": {
+        "tops": [
+          {
+            "top": "e:E1",
+            "reason": "entity",
+            "layers": 3,
+            "weakest": 2,
+            "node_ids": [
+              "e:E1",
+              "c:ZZ000103",
+              "c:ZZ000102",
+              "c:ZZ000101"
+            ],
+            "rel_ids": [
+              "r:001",
+              "r:002",
+              "r:003"
+            ]
+          },
+          {
+            "top": "p:P1",
+            "reason": "person",
+            "layers": 1,
+            "weakest": 1,
+            "node_ids": [
+              "p:P1",
+              "c:ZZ000101"
+            ],
+            "rel_ids": [
+              "r:004"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "id": "c:ZZ000104"
+      },
+      "expect": {
+        "tops": [
+          {
+            "top": "p:P2",
+            "reason": "person",
+            "layers": 3,
+            "weakest": 2,
+            "node_ids": [
+              "p:P2",
+              "c:ZZ000107",
+              "c:ZZ000105",
+              "c:ZZ000104"
+            ],
+            "rel_ids": [
+              "r:005",
+              "r:006",
+              "r:008"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "id": "c:ZZ000108"
+      },
+      "expect": {
+        "tops": [
+          {
+            "top": "p:P3",
+            "reason": "person",
+            "layers": 2,
+            "weakest": 3,
+            "node_ids": [
+              "p:P3",
+              "c:ZZ000110",
+              "c:ZZ000108"
+            ],
+            "rel_ids": [
+              "r:010",
+              "r:013"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "id": "c:ZZ000113"
+      },
+      "expect": {
+        "tops": [
+          {
+            "top": "c:ZZ000112",
+            "reason": "loop",
+            "layers": 2,
+            "weakest": 2,
+            "node_ids": [
+              "c:ZZ000112",
+              "c:ZZ000111",
+              "c:ZZ000113"
+            ],
+            "rel_ids": [
+              "r:015",
+              "r:016"
+            ],
+            "loop": [
+              "c:ZZ000112",
+              "c:ZZ000111"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "id": "c:ZZ000118"
+      },
+      "expect": {
+        "tops": [
+          {
+            "top": "e:E1",
+            "reason": "entity",
+            "layers": 2,
+            "weakest": 2,
+            "node_ids": [
+              "e:E1",
+              "c:ZZ000103",
+              "c:ZZ000118"
+            ],
+            "rel_ids": [
+              "r:001",
+              "r:021"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "id": "c:ZZ000120"
+      },
+      "expect": {
+        "tops": [],
+        "status": "none_registered",
+        "statements": [
+          "no-individual-or-entity-with-signficant-control"
+        ]
+      }
+    },
+    {
+      "args": {
+        "id": "c:ZZ000121"
+      },
+      "expect": {
+        "tops": [
+          {
+            "top": "c:ZZ000122",
+            "reason": "undisclosed",
+            "layers": 1,
+            "weakest": 3,
+            "node_ids": [
+              "c:ZZ000122",
+              "c:ZZ000121"
+            ],
+            "rel_ids": [
+              "r:023"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "id": "c:ZZ000123"
+      },
+      "expect": {
+        "tops": [
+          {
+            "top": "p:P4",
+            "reason": "protected_person",
+            "layers": 1,
+            "weakest": 3,
+            "node_ids": [
+              "p:P4",
+              "c:ZZ000123"
+            ],
+            "rel_ids": [
+              "r:024"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "id": "c:ZZ000124"
+      },
+      "expect": {
+        "tops": [
+          {
+            "top": "e:E3",
+            "reason": "entity",
+            "layers": 1,
+            "weakest": 1,
+            "node_ids": [
+              "e:E3",
+              "c:ZZ000124"
+            ],
+            "rel_ids": [
+              "r:025"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "id": "c:ZZ000125",
+        "max_depth": 8
+      },
+      "expect": {
+        "tops": [
+          {
+            "top": "c:ZZ000133",
+            "reason": "depth_limit",
+            "layers": 8,
+            "weakest": 3,
+            "node_ids": [
+              "c:ZZ000133",
+              "c:ZZ000132",
+              "c:ZZ000131",
+              "c:ZZ000130",
+              "c:ZZ000129",
+              "c:ZZ000128",
+              "c:ZZ000127",
+              "c:ZZ000126",
+              "c:ZZ000125"
+            ],
+            "rel_ids": [
+              "r:033",
+              "r:032",
+              "r:031",
+              "r:030",
+              "r:029",
+              "r:028",
+              "r:027",
+              "r:026"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "cycles_all": {
+    "args": {},
+    "expect": {
+      "includes": [
+        [
+          "c:ZZ000111",
+          "c:ZZ000112"
+        ],
+        [
+          "c:ZZ000114",
+          "c:ZZ000115",
+          "c:ZZ000116"
+        ]
+      ]
+    }
+  },
+  "outside_uk": [
+    {
+      "args": {
+        "id": "c:ZZ000117"
+      },
+      "expect": {
+        "items": [
+          {
+            "entity": "e:E2",
+            "country_class": "cd_ot",
+            "layers": 1
+          }
+        ]
+      }
+    },
+    {
+      "args": {
+        "id": "c:ZZ000101"
+      },
+      "expect": {
+        "items": [
+          {
+            "entity": "e:E1",
+            "country_class": "foreign",
+            "layers": 3
+          }
+        ]
+      }
+    }
+  ],
+  "siblings": [
+    {
+      "args": {
+        "id": "c:ZZ000102"
+      },
+      "expect": {
+        "groups": [
+          {
+            "via": "c:ZZ000103",
+            "siblings": [
+              "c:ZZ000118",
+              "c:ZZ000119"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "group_of": [
+    {
+      "args": {
+        "id": "c:ZZ000101"
+      },
+      "expect": {
+        "members": [
+          "c:ZZ000101",
+          "c:ZZ000102",
+          "c:ZZ000103",
+          "c:ZZ000118",
+          "c:ZZ000119"
+        ]
+      }
+    }
+  ],
+  "path_between": [
+    {
+      "args": {
+        "a": "c:ZZ000101",
+        "b": "c:ZZ000118"
+      },
+      "expect": {
+        "found": true,
+        "hops": 3,
+        "node_ids": [
+          "c:ZZ000101",
+          "c:ZZ000102",
+          "c:ZZ000103",
+          "c:ZZ000118"
+        ],
+        "rel_ids": [
+          "r:003",
+          "r:002",
+          "r:021"
+        ]
+      }
+    },
+    {
+      "args": {
+        "a": "c:ZZ000101",
+        "b": "c:ZZ000117"
+      },
+      "expect": {
+        "found": false
+      }
+    }
+  ],
+  "find_company": [
+    {
+      "args": {
+        "q": "alder holdngs"
+      },
+      "expect": {
+        "top3_contains": [
+          "c:ZZ000102",
+          "e:E3"
+        ]
+      }
+    },
+    {
+      "args": {
+        "q": "ZZ000101"
+      },
+      "expect": {
+        "exact": "c:ZZ000101"
+      }
+    },
+    {
+      "args": {
+        "q": "northgate secretaries"
+      },
+      "expect": {
+        "top1": "e:E4",
+        "never": [
+          "p:P5",
+          "p:P6"
+        ]
+      }
+    }
+  ],
+  "possible_matches": [
+    {
+      "args": {
+        "id": "e:E3"
+      },
+      "expect": {
+        "matches": [
+          "c:ZZ000102"
+        ]
+      }
+    }
+  ],
+  "officers_of": [
+    {
+      "args": {
+        "id": "c:ZZ000101"
+      },
+      "expect": {
+        "ids": [
+          "p:P5",
+          "p:P6"
+        ],
+        "status": "listed"
+      }
+    },
+    {
+      "args": {
+        "id": "c:ZZ000118"
+      },
+      "expect": {
+        "ids": [
+          "c:ZZ000103",
+          "e:E4"
+        ],
+        "status": "listed"
+      }
+    },
+    {
+      "args": {
+        "id": "c:ZZ000120"
+      },
+      "expect": {
+        "ids": [],
+        "status": "none_active"
+      }
+    },
+    {
+      "args": {
+        "id": "c:ZZ000134"
+      },
+      "expect": {
+        "ids": [],
+        "status": "not_fetched"
+      }
+    }
+  ],
+  "officer_roles": [
+    {
+      "args": {
+        "id": "e:E4"
+      },
+      "expect": {
+        "companies": [
+          "c:ZZ000118",
+          "c:ZZ000119"
+        ]
+      }
+    },
+    {
+      "args": {
+        "id": "p:P5"
+      },
+      "expect": {
+        "companies": [
+          "c:ZZ000101"
+        ]
+      }
+    }
+  ],
+  "signals": [
+    {
+      "args": {
+        "id": "c:ZZ000118"
+      },
+      "expect": {
+        "contains": [
+          "controller_is_officer",
+          "corporate_officer"
+        ]
+      }
+    },
+    {
+      "args": {
+        "id": "c:ZZ000124"
+      },
+      "expect": {
+        "contains": [
+          "nominee_officer",
+          "officer_unnamed"
+        ]
+      }
+    },
+    {
+      "args": {
+        "id": "c:ZZ000134"
+      },
+      "expect": {
+        "contains": [
+          "officers_not_fetched"
+        ]
+      }
+    }
+  ],
+  "invariants": {
+    "officer_rels_do_not_change_digest_of": [
+      "owners_of",
+      "cycles_of",
+      "cycles_all",
+      "outside_uk",
+      "siblings",
+      "group_of",
+      "path_between",
+      "next_hop"
+    ],
+    "owners_of_c18_same_with_and_without_officer_rels": true,
+    "persons_never_found_by_search": [
+      "p:P5",
+      "p:P6"
+    ]
+  }
+}

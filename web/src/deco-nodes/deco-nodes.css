@@ -1,0 +1,23 @@
+/* The decorative field (RV39, RV40): the hero's faint background nodes and links on other surfaces. The layer fills its parent, sits
+   under the parent's content (z-index -1 inside the parent's own stacking context), takes no pointer and is still. Its colours are the
+   hero's tokens, so the themes need no separate rule here. One look on every surface (Orbit, 27 Nov: Home's "Your turn" box and the AI chat
+   panel are the same): the layer is at half weight by this ONE rule, so no node sits at full strength under a word (MODE-PANELS 2c, RV40),
+   and no page and no panel restyles it. */
+.deco-nodes { position: absolute; inset: 0; z-index: -1; display: block; overflow: hidden; border-radius: inherit; opacity: .5; pointer-events: none; user-select: none; }
+.dn-svg { position: absolute; display: block; max-width: none; }
+.deco-nodes[data-anchor="center"] > .dn-svg { left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.deco-nodes[data-anchor="top"] > .dn-svg { left: 50%; top: 0; transform: translateX(-50%); }
+.deco-nodes[data-anchor="bottom"] > .dn-svg { left: 50%; bottom: 0; transform: translateX(-50%); }
+.deco-nodes[data-anchor="corner"] > .dn-svg { left: 0; top: 0; }
+/* The hero's quiet connections everywhere. On a tinted surface (all of them) a quarter of the node colour is blended over the panel, to match
+   the hero on its ground. */
+.dn-edge { fill: none; stroke: var(--deco-link); stroke-width: var(--deco-link-width); }
+.dn-node { fill: var(--node); }
+.deco-nodes[data-ground="tint"] .dn-edge { stroke: color-mix(in srgb, var(--node) 25%, transparent); }
+
+/* Explore, the chat panel (RV40): the two fields need no rule here. They lie in the chat's body, between its two opaque bands (MODE-PANELS),
+   and the figures that once stood in the field are the mark of the header band, so no hole is left for them. */
+/* system colours would put full-strength dots behind words: the decoration is dropped */
+@media (forced-colors: active) {
+  .deco-nodes { display: none; }
+}

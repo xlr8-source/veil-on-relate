@@ -1,0 +1,25 @@
+{
+  "format": "ubograph-web-graph/1",
+  "snapshot": {
+    "name": "demo",
+    "kind": "invented",
+    "manifest_sha256": "455b31ee8698d1eaa6c2314a2befea0ee9760d905b232c1fe77ea9ba1ce68eaf"
+  },
+  "counts": {
+    "nodes": 800,
+    "edges": 709,
+    "companies": 488,
+    "entities": 69,
+    "persons": 243
+  },
+  "layout": {
+    "algorithm": "forceatlas2 (graphology-layout-forceatlas2), start from fnv1a of the node id",
+    "iterations": 400,
+    "sha256": "2e921e0025a1d773b3de0636fa6e24a4ed773ac434ba802a0fb66b0499bcfc66"
+  },
+  "download": {
+    "file": "download/relate-demo-world-5674f9f3.zip",
+    "bytes": 158158,
+    "sha256": "5674f9f3ec3937edb39570bb7b2e5fd841b8e3c48841225cf9da3586c7bf0fac"
+  }
+}

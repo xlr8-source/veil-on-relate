@@ -1,0 +1,182 @@
+{
+  "format": "ubograph-ui/1",
+  "source": {
+    "kind": "step",
+    "tools": [
+      "next_hop",
+      "view_classify"
+    ],
+    "digests": [
+      "3efb9111b5cd51d1167c28eba87cbb84349976733bab3b113e0b7040a06677ce",
+      "90ff6098d75ca98d4628f6770a843d0c3602c7fb12435737adbcbeb0e3ad3dfe"
+    ]
+  },
+  "caption": "Two direct controllers, one of them a person.",
+  "components": [
+    {
+      "kind": "band_chart",
+      "key": "c0",
+      "title": "Direct controllers",
+      "refs": {
+        "nodes": [
+          "c:ZZ000502",
+          "p:P502"
+        ],
+        "edges": [
+          "r:503",
+          "r:504"
+        ]
+      },
+      "truncated": false,
+      "mode": "band",
+      "scale_max": 10000,
+      "bars": [
+        {
+          "key": "b0",
+          "node": {
+            "id": "p:P502",
+            "label": "Person",
+            "text": "Omar K.",
+            "sub": "Moroccan, lives in United Kingdom",
+            "badge": null
+          },
+          "label": "Omar K.",
+          "lo": 2501,
+          "hi": 5000,
+          "value": null,
+          "text": "more than 25 up to 50 percent",
+          "edge_ids": [
+            "r:504"
+          ],
+          "on_click": {
+            "do": "zoom",
+            "node": "p:P502"
+          }
+        },
+        {
+          "key": "b1",
+          "node": {
+            "id": "c:ZZ000502",
+            "label": "Company",
+            "text": "Hollow Oak Group Ltd",
+            "sub": "ZZ000502",
+            "badge": null
+          },
+          "label": "Hollow Oak Group Ltd",
+          "lo": 5001,
+          "hi": 7499,
+          "value": null,
+          "text": "more than 50 and under 75 percent",
+          "edge_ids": [
+            "r:503"
+          ],
+          "on_click": {
+            "do": "zoom",
+            "node": "c:ZZ000502"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "band_chart",
+      "key": "c1",
+      "title": "Companies by class",
+      "refs": {
+        "nodes": [
+          "c:ZZ000502",
+          "c:ZZ000503"
+        ],
+        "edges": []
+      },
+      "truncated": false,
+      "mode": "count",
+      "scale_max": 38,
+      "bars": [
+        {
+          "key": "k0",
+          "node": null,
+          "label": "Held in the UK",
+          "lo": 0,
+          "hi": 38,
+          "value": 38,
+          "text": "38 companies",
+          "edge_ids": [],
+          "on_click": null
+        },
+        {
+          "key": "k1",
+          "node": null,
+          "label": "Outside the UK",
+          "lo": 0,
+          "hi": 12,
+          "value": 12,
+          "text": "12 companies",
+          "edge_ids": [],
+          "on_click": {
+            "do": "highlight",
+            "nodes": [
+              "c:ZZ000502",
+              "c:ZZ000503"
+            ],
+            "edges": []
+          }
+        }
+      ]
+    },
+    {
+      "kind": "cypher_block",
+      "key": "c2",
+      "title": "Cypher",
+      "refs": {
+        "nodes": [],
+        "edges": []
+      },
+      "truncated": false,
+      "queries": [
+        {
+          "name": "next_hop_up",
+          "text": "MATCH (x)-[r:CONTROLS]->(c:Company {id: $id})\nRETURN x, r LIMIT 201",
+          "params": {
+            "id": "c:ZZ000501"
+          },
+          "params_cut": [],
+          "origin": "typed",
+          "count": 1
+        },
+        {
+          "name": "classify",
+          "text": "MATCH (c:Company)\nWHERE c.id IN $ids\nRETURN c.origin AS class, count(*) AS n",
+          "params": {
+            "ids": [
+              "c:ZZ000502",
+              "c:ZZ000503"
+            ]
+          },
+          "params_cut": [],
+          "origin": "typed",
+          "count": 1
+        }
+      ],
+      "shaping": [
+        "Then the app counted the companies per class."
+      ],
+      "copy_text": "// next_hop_up\n// params: {\"id\":\"c:ZZ000501\"}\nMATCH (x)-[r:CONTROLS]->(c:Company {id: $id})\nRETURN x, r LIMIT 201\n\n// classify\n// params: {\"ids\":[\"c:ZZ000502\",\"c:ZZ000503\"]}\nMATCH (c:Company)\nWHERE c.id IN $ids\nRETURN c.origin AS class, count(*) AS n",
+      "none_reason": null
+    }
+  ],
+  "sync": {
+    "highlight": {
+      "nodes": [
+        "c:ZZ000502",
+        "p:P502"
+      ],
+      "edges": [
+        "r:503",
+        "r:504"
+      ]
+    },
+    "glow": [],
+    "focus": null
+  },
+  "mascot": null
+}

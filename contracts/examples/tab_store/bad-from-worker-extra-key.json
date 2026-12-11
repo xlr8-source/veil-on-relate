@@ -1,0 +1,11 @@
+{
+  "target": "from_worker",
+  "why": "an unknown key on a closed message",
+  "schema_rejects": true,
+  "data": {
+    "v": 1,
+    "id": 1,
+    "op": "closed",
+    "extra": true
+  }
+}

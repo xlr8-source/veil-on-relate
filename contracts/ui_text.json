@@ -1,0 +1,1257 @@
+{
+  "format": "ubograph-ui-text/1",
+  "titles": {
+    "chain_card_owners": "Who controls it",
+    "chain_card_path": "Path between the two",
+    "chain_card_outside_uk": "Held outside the UK",
+    "band_chart_band": "Direct controllers",
+    "band_chart_count": "Companies by class",
+    "table_ranked": "Ranked by effective control",
+    "table_list": "Matches",
+    "table_facts": "Facts",
+    "table_signals": "Signals",
+    "table_rows": "Query rows",
+    "mini_graph_loop": "Ownership loop",
+    "mini_graph_tree": "Related companies",
+    "mini_graph_columns": "Side by side",
+    "mini_graph_force": "Neighbourhood",
+    "cypher_block": "Cypher",
+    "answer": "Answer",
+    "notice": "Note"
+  },
+  "columns": {
+    "rank": "Rank",
+    "name": "Name",
+    "number": "Number",
+    "country": "Country",
+    "who": "Who",
+    "stake": "Own stake",
+    "fact": "Fact",
+    "value": "Value",
+    "signal": "Signal",
+    "evidence": "Evidence",
+    "date": "Date",
+    "controllers": "Controllers",
+    "held": "Companies held directly",
+    "officer_of": "Companies they are an officer of"
+  },
+  "bands": {
+    "25_50": "more than 25 up to 50 percent",
+    "50_75": "more than 50 and under 75 percent",
+    "75_100": "75 percent or more",
+    "more_than_25": "more than 25 percent",
+    "appoints_directors": "right to appoint directors",
+    "significant_influence": "significant influence",
+    "other": "another kind of control",
+    "range": "between {lo} and {hi} percent",
+    "more_than_50": "more than 50 percent",
+    "either": "{a}, or {b}",
+    "every_link": "Each link: {band}",
+    "worked_through": "{range} worked out through all {n} links",
+    "board_row": "25-50% of shares, plus the right to appoint most directors",
+    "board_row_50_75": "50-75% of shares, plus the right to appoint most directors",
+    "board_row_75_100": "75% or more of shares, plus the right to appoint most directors",
+    "board_row_more_than_25": "more than 25% of shares, plus the right to appoint most directors",
+    "board_control": "control through shares and the right to appoint most directors ({range})",
+    "board_control_right_only": "control through the right to appoint most directors ({range})"
+  },
+  "control": {
+    "holds": "{holder} holds control of {company} through {basis}",
+    "none": "No single person or company holds control in this data.",
+    "of_shares": "{band} of shares",
+    "right_only": "the right to appoint most directors"
+  },
+  "register_test": {
+    "ubo": "beneficial owner (by the register's test)",
+    "ubo_demo": "beneficial owner (by the register's test)",
+    "connected": "connected",
+    "connected_because": "connected: {reason}",
+    "not_person": "not a person, so the test does not apply",
+    "reasons": {
+      "under_half": "a link in the chain is under half",
+      "no_share_band": "a link in the chain has no share band",
+      "influence_only": "a link is significant influence only",
+      "last_link": "the last link is not more than 25 percent",
+      "direct": "the link is not more than 25 percent"
+    },
+    "lines": {
+      "under_half": "A link in the chain is under half and shows no right to appoint directors. The register's test does not count this owner through it.",
+      "no_share_band": "A link in the chain shows no share band and no right to appoint directors. The register's test does not count this owner through it.",
+      "influence_only": "A link in the chain is significant influence only, which is not a majority stake. The register's test does not count this owner through it.",
+      "last_link": "The last link into the company is not more than 25 percent and shows no right to appoint directors. The register's test does not count this owner.",
+      "direct": "The link into the company is not more than 25 percent and shows no right that counts. The register's test does not count this owner."
+    }
+  },
+  "classes": {
+    "uk": "Held in the UK",
+    "cd_ot": "Crown dependencies and overseas territories",
+    "foreign": "Outside the UK",
+    "unknown": "Class not known"
+  },
+  "count_text": "{count} companies",
+  "badges": {
+    "top": "Top",
+    "target": "You asked",
+    "outside_uk": "Outside the UK"
+  },
+  "claims": {
+    "supported": "Backed by this data",
+    "unsupported": "No record in this data",
+    "invalid": "Does not match this data"
+  },
+  "claims_recorded": {
+    "supported": "Example data, not the register",
+    "unsupported": "Example data, no record found for this",
+    "invalid": "Example data, does not match the record"
+  },
+  "cypher": {
+    "relate_line": "ran in Relate, {ms} ms",
+    "copy": "Copy",
+    "queries_count": "Ran {count} times",
+    "none_restored_view": "No query ran: this view was restored.",
+    "none_no_rows": "The query ran and found nothing.",
+    "list_cut": "{shown} of {total} shown",
+    "list_first": "First {shown} shown"
+  },
+  "landing": {
+    "how": {
+      "recorded": "A recorded result of this query. make verify runs it in the terminal.",
+      "starting": "A recorded result of this query. Relate is starting in your tab.",
+      "live": "Relate ran this query in your tab: {rows} paths, {ms}\u00a0ms."
+    }
+  },
+  "notices": {
+    "not_found": "No company in this snapshot matches that name. I do not guess.",
+    "person_across_companies": "This person has no key that links companies in this data, so I cannot follow them to other companies.",
+    "not_in_data": "The data does not hold that, so I will not answer it.",
+    "read_only": "Only read queries run here.",
+    "budget_low": "The shared question budget is nearly used up. Curated replays still work.",
+    "failed": "That did not work. Try again, or pick a replay."
+  },
+  "quota": {
+    "left": "Questions left today: {left} of {cap}",
+    "cap": 50
+  },
+  "features": {
+    "ubo": "Ultimate beneficial owners, as worked out from this data",
+    "ubo_ranking": "UBOs ranked by companies they ultimately own or control"
+  },
+  "labels": {
+    "ubo": "Ultimate beneficial owner, as worked out from this data",
+    "connected": "Connected",
+    "officer": "Officer",
+    "not_ranked": "registered as a PSC of 100+ companies (often a formation or nominee service)"
+  },
+  "ranking_notice": "Rankings follow this data's stated control test. They say nothing about wrongdoing.",
+  "reach_threshold_notice": "Fictional people linked to over 100 companies appear on each company. They stand for formation or nominee services, not beneficial owners.",
+  "data_notice": "Every company, person and holding here is invented. The world is built to mirror patterns found in public ownership registers: long chains, loops, offshore holders, nominee officers and formation agents. Any likeness to a real company or person is chance.",
+  "explore": {
+    "live_examples": {
+      "top_owners": "Who holds the most companies?",
+      "loops_anywhere": "Are there ownership loops anywhere?",
+      "held_outside_uk": "Which companies are held from outside the UK?"
+    },
+    "data_facts": {
+      "counted_in": "Counted by Relate in",
+      "count_time": "Relate count time"
+    }
+  },
+  "corrections_line": "If a name here matches a real company or person, report it privately and we will review it.",
+  "corrections_link": "{repo_url}/security/advisories/new",
+  "genui": {
+    "flags_caveat": "Flags are signals to check, not proof of wrongdoing. This data holds no sanctions or PEP lists.",
+    "weak_signal": "Weak signal",
+    "ask_chip": "Ask: {question}",
+    "source": "Source",
+    "checked_against": "Checked against",
+    "no_source": "No source recorded",
+    "no_facts": "No fact in this answer was listed with a source.",
+    "cut": "Part of the result is shown.",
+    "show_on_graph": "Show on graph",
+    "show_proof": "Show proof",
+    "show_cypher": "Show Cypher",
+    "hide_cypher": "Hide Cypher",
+    "copied": "Copied",
+    "copy_failed": "Could not copy",
+    "owners_kicker_demo": "Beneficial owner (by the register's test, in the demo data)",
+    "connected_kicker_demo": "Connected, in the demo data",
+    "owners_kicker_recorded": "Beneficial owner (by the register's test, in an earlier small example set)",
+    "connected_kicker_recorded": "Connected, in an earlier small example set",
+    "effective": "Effective control, from the control bands",
+    "range_note": "a range from the bands, not an exact figure",
+    "link": "link",
+    "links": "links",
+    "top_first": "top first",
+    "unknown_part": "This part of the answer could not be shown.",
+    "sort_by": "Sort by",
+    "zoom_to": "Zoom to",
+    "no_rows": "No rows.",
+    "effective_demo": "Effective control, from the control bands",
+    "range_note_demo": "a range from the bands, not an exact figure",
+    "badge_target_landing": "Asked about",
+    "badge_top_owner": "Top owner",
+    "origin_typed_label": "fixed query",
+    "source_owners_query": "the owners query",
+    "source_other_query": "the query",
+    "source_demo": "demo data",
+    "source_recorded": "an earlier small example set",
+    "copy_cypher": "Copy Cypher",
+    "record": "Record",
+    "edge_controls": "has significant control of",
+    "edge_officer": "is an officer of",
+    "node": "node",
+    "nodes": "nodes",
+    "origins": {
+      "typed": "typed",
+      "agent": "agent",
+      "translator": "translated",
+      "user": "yours"
+    }
+  },
+  "analytics": {
+    "scope": {
+      "demo": "in the demo data"
+    },
+    "address_scope": {
+      "demo": "in this fictional data"
+    },
+    "company_status": {
+      "active": "active",
+      "dissolved": "dissolved",
+      "liquidation": "in liquidation",
+      "receivership": "in receivership",
+      "administration": "in administration",
+      "voluntary-arrangement": "under a voluntary arrangement",
+      "converted-closed": "converted or closed",
+      "insolvency-proceedings": "in insolvency proceedings",
+      "open": "open",
+      "closed": "closed",
+      "registered": "registered",
+      "removed": "removed",
+      "other": "another status in this data"
+    },
+    "company_category": {
+      "private-limited-company": "Private limited company",
+      "plc": "Public limited company",
+      "llp": "Limited liability partnership",
+      "private-unlimited": "Private unlimited company",
+      "limited-partnership": "Limited partnership",
+      "royal-charter": "Royal charter company",
+      "oversea-company": "Overseas company",
+      "scottish-partnership": "Scottish partnership",
+      "other": "Another company type in this data"
+    },
+    "states": {
+      "loading": "Loading this page's data.",
+      "error_title": "Could not load the data for this page.",
+      "error_detail": "Nothing on this page is shown from a partial load.",
+      "retry": "Retry",
+      "no_dataset": "That dataset is not in this build, so this page shows the fictional demo data instead."
+    },
+    "run_on_relate": {
+      "name": "Run on Relate",
+      "group_label": "Run on Relate for {title}",
+      "state": {
+        "recorded": "Recorded",
+        "live": "Live",
+        "not_run": "Not run",
+        "not_built": "Not built"
+      },
+      "state_sr": {
+        "recorded": "Recorded when this snapshot was built",
+        "live": "Live just now",
+        "not_run": "Not run: over the time limit",
+        "not_built": "Not built in this version"
+      },
+      "capability_prefix": "Relate capability: ",
+      "facts_recorded": "{capability} · {rows} · {ms} ms",
+      "facts_not_run": "{capability} · no run recorded",
+      "facts_not_built": "{capability} · no query yet",
+      "recorded": "Recorded when this snapshot was built: Relate {relate} returned {rows} in {ms} ms.",
+      "live_tab": "Ran just now in this tab: Relate {relate} returned {rows} in {ms} ms.",
+      "live_local": "Ran just now on your machine: Relate {relate} returned {rows} in {ms} ms.",
+      "not_run_too_slow": "Not run on Relate. When this snapshot was built, this query went over our {limit} second limit, so no run is recorded. The result on this card is the page's own walk of the same links.",
+      "not_built": "Not built in this version. No Relate query runs for this yet, so there is no query, row count or time to show.",
+      "rows": {
+        "none": "no rows",
+        "one": "1 row",
+        "many": "{n} rows"
+      },
+      "copy": {
+        "label": "Copy Cypher",
+        "done": "Cypher copied",
+        "failed": "Could not copy. Select the Cypher text and copy it by hand."
+      },
+      "readonly_tag": "read-only",
+      "params_label": "Parameters",
+      "capability_label": "Capability",
+      "rows_label": "Rows",
+      "rows_line": "{rows} returned by Relate, before the page shaped them for this card.",
+      "shaping": "What was done with the rows",
+      "checked_label": "Checked",
+      "matches_checked": "The page works this card out from the same links. Our tests compare its result with the recorded Relate rows for every company in this data.",
+      "how_title": "How Relate got this",
+      "also_read": "Also read",
+      "signals_also_read": "Signals also use the holders, chains, loops and owners outside the UK on this page. Each of those cards would show its own run.",
+      "capability": {
+        "path_query": {
+          "label": "Path query",
+          "line": "Follows control links of any length, up to 8 steps, in one query."
+        },
+        "shortest_path": {
+          "label": "Shortest path",
+          "line": "Finds the fewest control links between two companies."
+        },
+        "one_hop": {
+          "label": "One-hop match",
+          "line": "Reads the control links one step from a company."
+        },
+        "index_lookup": {
+          "label": "Company lookup",
+          "line": "Looks up a company by its ID, or lists the companies with no controller."
+        },
+        "vector_search": {
+          "label": "Vector search",
+          "line": "Compares names as vectors in a vector index and returns the closest ones."
+        },
+        "fulltext_search": {
+          "label": "Full-text search",
+          "line": "Matches words against a full-text index of company names."
+        },
+        "aggregation": {
+          "label": "Count",
+          "line": "Counts nodes by label and links by type, with two queries."
+        },
+        "geospatial": {
+          "label": "Geospatial",
+          "line": "Would place registered offices by location."
+        },
+        "read_only_guard": {
+          "label": "Read-only check (EXPLAIN)",
+          "line": "Would plan an agent's own query with EXPLAIN and refuse it if it writes."
+        }
+      }
+    },
+    "statements": {
+      "all-beneficial-owners-identified": "All beneficial owners are identified",
+      "at-least-one-beneficial-owner-unidentified": "At least one beneficial owner is not identified",
+      "awaiting-confirmation-from-psc": "Waiting for the controller to confirm",
+      "no-beneficial-owner-identified": "No beneficial owner is identified",
+      "no-individual-or-entity-with-signficant-control": "The company says no one has significant control",
+      "no-individual-or-entity-with-signficant-control-partnership": "The partnership says no one has significant control",
+      "nobody-has-become-or-ceased-to-be-a-beneficial-owner": "No one has become or stopped being a beneficial owner",
+      "psc-contacted-but-no-response": "The controller was contacted and has not replied",
+      "psc-contacted-but-no-response-partnership": "Partnership: the controller was contacted and has not replied",
+      "psc-details-not-confirmed": "The controller's details are not confirmed yet",
+      "psc-details-not-confirmed-partnership": "Partnership: the controller's details are not confirmed yet",
+      "psc-exists-but-not-identified": "The company believes someone has control but has not identified them",
+      "psc-exists-but-not-identified-partnership": "The partnership believes someone has control but has not identified them",
+      "psc-has-failed-to-confirm-changed-details": "The controller has not confirmed changed details",
+      "psc-has-failed-to-confirm-changed-details-partnership": "Partnership: the controller has not confirmed changed details",
+      "restrictions-notice-issued-to-psc": "A restrictions notice was issued to the controller",
+      "restrictions-notice-issued-to-psc-partnership": "Partnership: a restrictions notice was issued to the controller",
+      "somebody-has-become-or-ceased-to-be-a-beneficial-owner": "Someone has become or stopped being a beneficial owner",
+      "steps-to-find-psc-not-yet-completed": "Steps to find the controller are not finished",
+      "steps-to-find-psc-not-yet-completed-partnership": "Partnership: steps to find the controller are not finished",
+      "information-not-provided-for-at-least-one-beneficial-owner": "Information is missing for at least one beneficial owner",
+      "at-least-one-beneficial-owner-unidentified-and-information-not-provided-for-at-least-one-beneficial-owner": "At least one beneficial owner is not identified and information is missing for another",
+      "other": "Another statement in this data",
+      "none_filed": "No statement and no controller listed"
+    },
+    "signals": {
+      "no_psc_registered": "No controller is in this data for this company.",
+      "psc_statement": "Statement in this data: {statement}.",
+      "undisclosed_controller": "A company at the top of a chain has not identified its own controller.",
+      "single_controller_75": "One holder controls 75 percent or more of this company.",
+      "chain_depth_3plus": "A chain of control runs through 3 or more layers.",
+      "in_cycle": "This company is part of an ownership loop.",
+      "controlled_through_loop": "A company on one of its chains is part of an ownership loop.",
+      "control_outside_uk": "A chain of control starts at an owner registered outside the UK.",
+      "controller_unnamed": "An owner appears without a name in this data.",
+      "address_shared_20plus": "The registered office is shared with 20 or more companies {address_scope}.",
+      "status_not_active": "The company status is {status}.",
+      "slice_edge": "More companies it controls exist but are not in this snapshot."
+    },
+    "signals_note": "Signals are facts in this data, not a finding of wrongdoing.",
+    "similar_note": "A similar name is not a link between them.",
+    "data_notice_snapshot": "Every company, person and holding here is invented. The world is built to mirror patterns found in public ownership registers: long chains, loops, offshore holders, nominee officers and formation agents. Any likeness to a real company or person is chance.",
+    "privacy": {
+      "replay_only": "Questions are not sent anywhere: the chat plays worked examples.",
+      "hosted": "Typed questions go to our server and on to the model provider.",
+      "byok": "Typed questions go from your browser only to the provider you chose.",
+      "voice": "Voice input uses your browser's speech service, and only after you agree. The browser sends your audio to its provider (Google in Chrome).",
+      "data_demo": "Fictional demo data. Every company and person here is invented."
+    },
+    "insights": {
+      "title": "Insights",
+      "open_explore": "Open Explore",
+      "kicker_demo": "Fictional demo data · {companies} companies",
+      "lede": "This page looks across every company in this data. Who is the beneficial owner of the most companies? Where does ownership run in a loop? Where does it leave the UK? Where is no controller named? Relate ran each block's query when this snapshot was built. The build recorded the result count and time of each run.",
+      "notice_demo": "Fictional demo data. Every company and person on this page is invented.",
+      "glance": {
+        "title": "At a glance",
+        "companies": "companies",
+        "people": "people linked as controllers, counted once per company",
+        "links": "control links",
+        "loops": "ownership loops",
+        "none": "None found"
+      },
+      "ubo": {
+        "title": "Top beneficial owners",
+        "what": "People who count as the beneficial owner of two or more companies {scope}, by our rule. They are ranked by how many.",
+        "chip": "Top {shown} of {total}",
+        "columns": {
+          "rank": "#",
+          "person": "Person",
+          "majority": "Majority in",
+          "companies": "Companies"
+        },
+        "majority_of": "{majority} of {companies}",
+        "majority_phone": "Majority in {majority} of {companies}",
+        "more": {
+          "one": "and 1 more company",
+          "many": "and {n} more companies"
+        },
+        "layers": {
+          "one": "1 link",
+          "many": "{n} links"
+        },
+        "empty": "No person is a beneficial owner of more than one company {scope}.",
+        "how_title": "How we count",
+        "how": "A person counts as a beneficial owner when even the low end of the chain's band is over 25 percent. A person who holds significant influence or control directly also counts. Each chain is judged on its own: stakes held through separate routes are not added up yet. This is our rule for reading this data, not the legal test."
+      },
+      "loops": {
+        "title": "Ownership loops",
+        "what": "Companies that own each other in a circle, so the chain never reaches a person.",
+        "chip": {
+          "one": "1 loop",
+          "many": "{n} loops"
+        },
+        "row": {
+          "one": "1 company in a loop",
+          "many": "{n} companies in a loop"
+        },
+        "open": "Open",
+        "note_demo": "A loop is a pattern in this data, not proof of anything.",
+        "empty": "No ownership loop {scope}.",
+        "chip_cut": "{shown} of {total} loops",
+        "cut": "Only the first {shown} loops are listed, smallest first. The snapshot holds {total}."
+      },
+      "offshore": {
+        "title": "Owners outside the UK",
+        "what": "UK companies whose chain starts at an owner registered outside the UK, by the country it gives.",
+        "chip": {
+          "one": "1 company",
+          "many": "{n} companies"
+        },
+        "owners": {
+          "one": "1 owner",
+          "many": "{n} owners"
+        },
+        "other_countries": "Other countries",
+        "longest": "The five longest chains",
+        "chain": {
+          "one": "top owner {name} · 1 link",
+          "many": "top owner {name} · {n} links"
+        },
+        "empty": "No owner registered outside the UK {scope}."
+      },
+      "groups": {
+        "title": "Largest groups",
+        "what": "Companies linked to each other by company-to-company control, counted as one group. People never join a group.",
+        "chip": "Top {shown} of {total}",
+        "members": "{n} companies",
+        "cut_below": {
+          "one": "1 more company they control is not in this snapshot",
+          "many": "{n} more companies they control are not in this snapshot"
+        },
+        "empty": "No company group {scope}."
+      },
+      "unidentified": {
+        "title": "No identified controller",
+        "what": "Companies with no control link into them, by what appears in this data instead.",
+        "chip": {
+          "one": "1 company",
+          "many": "{n} companies"
+        },
+        "empty": "Every company {scope} names a controller."
+      },
+      "closing": "Each card above would show its Run on Relate: the Cypher, the capability, the rows and the time. The build recorded the rows and time of each run when this snapshot was built.",
+      "closing_link": "See what Relate does on this site"
+    },
+    "company": {
+      "back": "Back to Insights",
+      "kicker": "Company {number}",
+      "lede": "{category}, incorporated {date}.",
+      "sic_one": "Nature of business: SIC code {code}.",
+      "sic_many": "Nature of business: SIC codes {code}.",
+      "show_on_graph": "Show on graph",
+      "ask": "Ask about it",
+      "trace": "Trace owners in Explore",
+      "open_explore": "Open Explore",
+      "owners": {
+        "title": "Who controls it",
+        "what": "All control chains in this data, from the top owner down to this company.",
+        "chip": {
+          "one": "1 chain",
+          "many": "{n} chains"
+        },
+        "kicker_ubo": "Chain {n} · beneficial owner by our rule",
+        "kicker_outside": "Chain {n} · owner based outside the UK",
+        "kicker_other": "Chain {n}",
+        "range_title": "Chain {n}, from the control bands",
+        "range_note": "a range, not an exact figure",
+        "note": "Each chain is judged on its own. Stakes held through separate routes are not added up yet.",
+        "chip_truncated": "{shown} of {total} chains",
+        "truncated": "Part of the result is shown. The {shown} strongest chains are here. Open it on the graph to see the rest."
+      },
+      "glance": {
+        "title": "At a glance",
+        "status": "Status",
+        "type": "Type",
+        "incorporated": "Incorporated",
+        "office": "Registered office",
+        "registered_in": "Registered in",
+        "office_shared": {
+          "1": "Only this company at this address",
+          "2-4": "2 to 4 companies at this address",
+          "5-19": "5 to 19 companies at this address",
+          "20+": "20 or more companies at this address"
+        },
+        "signals": "Signals",
+        "signals_empty": "No signal for this company."
+      },
+      "pscs": {
+        "title": "People with significant control",
+        "columns": {
+          "person": "Person",
+          "control": "Control",
+          "rule": "By our rule",
+          "also": "Also controls, in this data"
+        },
+        "labels": {
+          "ubo": "Beneficial owner",
+          "connected": "Registered, not a beneficial owner by our rule",
+          "not_ranked": "Not ranked",
+          "protected": "Protected person"
+        },
+        "not_shown": "Not shown for this registration",
+        "also_none": "No other company in this data",
+        "also_more": {
+          "one": "and 1 more company",
+          "many": "and {n} more companies"
+        },
+        "rule_note": "Our rule: a person is a beneficial owner when even the low end of the band is over 25 percent. Significant influence held directly also counts. It is not the legal test.",
+        "empty": "No person is labelled as a PSC in this data."
+      },
+      "holders": {
+        "title": "Direct holders",
+        "kind": {
+          "person": "Person",
+          "company": "UK company",
+          "entity": "Registered in {country}"
+        },
+        "empty": "No holder is in this data for this company."
+      },
+      "outside": {
+        "title": "Owners outside the UK",
+        "note": "Country shown in this data."
+      },
+      "loops": {
+        "title": "Loops through it"
+      },
+      "group": {
+        "title": "Its group"
+      },
+      "similar": {
+        "title": "Similar names",
+        "empty": "No other company or entity {scope} has a name this close."
+      }
+    },
+    "relate": {
+      "title": "Built on Relate",
+      "kicker": "Relate · the graph database behind this site",
+      "lede": "Every company, person and control link of this snapshot is in one Relate graph store. When this snapshot was built, Relate ran the queries behind the chains, loops and rankings. The build recorded the result count and time of each run.",
+      "steps_title": "How a number on this site is made today",
+      "steps": [
+        {
+          "title": "The snapshot is built",
+          "line": "from the source files, frozen with a manifest"
+        },
+        {
+          "title": "Relate opens the store",
+          "line": "Relate {relate} on the build machine, in writable memory"
+        },
+        {
+          "title": "Relate runs the snapshot queries",
+          "line": "path queries, vector search and counts; rows and time recorded"
+        },
+        {
+          "title": "The build records the runs",
+          "line": "a result count and an elapsed time for each run"
+        }
+      ],
+      "store": {
+        "title": "The store",
+        "nodes": "nodes: companies, people and other owners",
+        "links": "control links between them",
+        "queries": "queries recorded for this snapshot",
+        "version": "Relate version that ran them",
+        "line": "Recorded when this snapshot was built, {date}. {dataset_line}. Manifest {sha}",
+        "dataset_demo": "Fictional demo data"
+      },
+      "why": {
+        "title": "Why an embedded graph database fits this problem",
+        "cards": [
+          {
+            "title": "Ownership is a chain of unknown length",
+            "body": "One path query follows control links up to eight steps. A table database needs one join per step."
+          },
+          {
+            "title": "The data is one dated snapshot",
+            "body": "An embedded store is a folder of files that travels with it. There is no database server to host, secure or keep in sync."
+          },
+          {
+            "title": "Read-only is enough",
+            "body": "The terminal verifier opens the downloadable demo file read-only. Explore runs its fixed queries in a separate browser store."
+          }
+        ]
+      },
+      "where": {
+        "title": "What runs where",
+        "build": {
+          "kicker": "Today",
+          "title": "On the build machine",
+          "body": "Relate {relate} loads the snapshot into a writable in-memory store. It runs the snapshot queries and records the result counts and the time."
+        },
+        "tab": {
+          "kicker": "Today",
+          "title": "In your browser tab",
+          "body": "The browser loads data exported from the demo file. On Explore, Relate runs the fixed questions in your tab once it has started. Our tests compare them with the recorded Relate rows."
+        },
+        "later": {
+          "kicker": "Not built yet",
+          "title": "The graph and the AI in your tab",
+          "body": "On Explore, Trace's answers already run on Relate in your tab once it has started. The graph and Ask's answers do not run on it there yet."
+        }
+      },
+      "measured": {
+        "title": "Measured by this page",
+        "intro": "Taken just now by your browser's clock while this page loaded. These are page numbers, not Relate numbers.",
+        "load": "to load this page's data",
+        "fetched": "of data fetched",
+        "nodes": "nodes counted in the files",
+        "links": "links counted in the files",
+        "line": "Measured by this page with performance.now() around the data load. They change on every visit."
+      },
+      "features": {
+        "title": "How each feature uses Relate",
+        "used_on": "Used on {pages}",
+        "pages": {
+          "insights": "Insights",
+          "explore": "Explore"
+        },
+        "sentence": {
+          "ubo_ranking": "Follows every person's control links to rank who is the beneficial owner of the most companies.",
+          "chains": "Follows every control chain into a company, from the top owner down.",
+          "loops": "Finds companies that own each other in a circle.",
+          "outside": "Finds chains that start at an owner registered outside the UK.",
+          "group": "Joins companies linked by control into groups.",
+          "path": "Finds the fewest control links between two companies.",
+          "similar_names": "Compares company names as vectors and returns the closest.",
+          "search": "Matches words against a full-text index of names.",
+          "store": "The file you download and the store in your tab hold the same companies, people and links; the tab copy leaves out a few fields, such as a company's district and an ownership link's notified date. The tab store is read-only when the browser can cache it, and writable memory otherwise.",
+          "agent_lock": "Would plan an agent's own query with EXPLAIN and refuse it if it writes.",
+          "map": "Would place registered offices by location."
+        }
+      },
+      "not_built": {
+        "title": "Not built in this version",
+        "intro": "No query, rows or time are shown for them."
+      },
+      "take": {
+        "title": "Take the store",
+        "build_it": "Build it yourself: make store",
+        "open_title": "Open it yourself",
+        "open_steps": [
+          "Install the Relate CLI {relate}.",
+          "Open the store read-only.",
+          "Paste the Cypher and its parameters from any card. You should get the same rows."
+        ]
+      },
+      "privacy": {
+        "title": "Your privacy",
+        "questions": "Questions",
+        "voice": "Voice",
+        "data": "The data"
+      }
+    }
+  },
+  "tab_runtime": {
+    "phase": {
+      "wasm": "Loading Relate.",
+      "fetch": "Fetching the data.",
+      "verify": "Reading the data.",
+      "nodes": "Adding companies, entities and people.",
+      "rels": "Adding the control links.",
+      "index": "Building the indexes.",
+      "open": "Opening the store.",
+      "check": "Counting what was added."
+    },
+    "restarting": {
+      "timeout": "A query took too long. Restarting Relate in this tab.",
+      "trap": "Relate stopped on an error. Restarting it in this tab.",
+      "crash": "Relate stopped in this tab. Restarting it."
+    },
+    "error": {
+      "unsupported": "This browser cannot run Relate in the tab.",
+      "wasm_unavailable": "Relate could not be loaded in this tab.",
+      "csp_blocked": "This site blocked Relate from starting in this tab.",
+      "fetch_failed": "The data for Relate could not be fetched.",
+      "bad_pack": "The data for Relate was damaged, so it was not used.",
+      "build_failed": "Relate could not build its store in this tab.",
+      "out_of_memory": "This tab ran out of memory while building the store.",
+      "engine_error": "Relate returned an error for this query.",
+      "refused": "This query was refused before it ran.",
+      "timeout": "This query went over the time limit and was stopped.",
+      "trap": "Relate stopped on an error while running this query.",
+      "too_large": "This result is larger than the tab allows.",
+      "bad_params": "The query parameters are not valid.",
+      "busy": "Too many queries are waiting. Try again in a moment.",
+      "closed": "The store was closed before this query finished.",
+      "unstable": "Relate kept stopping in this tab, so it was switched off."
+    },
+    "retry": "Retry",
+    "starting": "Relate is starting in this tab.",
+    "page_answers": "Until Relate is running in this tab, this page answers with its own code."
+  },
+  "relate": {
+    "result": {
+      "pick_company": "Pick a company for this question.",
+      "not_company": "That is not a company from the list. Pick one from the list.",
+      "layers": "Layers must be a whole number from {min} to {max}.",
+      "same_pair": "Pick two different companies.",
+      "not_found": "No company with that id is in this graph.",
+      "empty": {
+        "owners": "No owner found within {layers}.",
+        "path": "No link between these two companies within {n} layers.",
+        "loops": "No ownership loop found within {layers}.",
+        "outside": "No owner outside the UK found within {layers}.",
+        "group": "This company has no linked companies in this graph."
+      },
+      "failed": "That did not work. Try again.",
+      "no_share": "Influence, no share in this data",
+      "notice_title": "Note",
+      "cypher_title": "Cypher",
+      "title": {
+        "owners": "Who controls it",
+        "path": "How they are linked",
+        "loops": "Ownership loops",
+        "outside": "Held outside the UK",
+        "group": "In the same group"
+      },
+      "col": {
+        "rank": "Rank",
+        "who": "Who",
+        "stake": "Own stake",
+        "test": "Register's test",
+        "through": "Worked out through the chain",
+        "layers": "Layers",
+        "loop": "Loop",
+        "country": "Registered in",
+        "company": "Company",
+        "hops": "Steps away"
+      },
+      "shaping": {
+        "owners": [
+          "Then the page kept the strongest chain to each owner."
+        ],
+        "outside": [
+          "Then the page kept the strongest chain to each owner."
+        ]
+      }
+    },
+    "panel": {
+      "mode_line": {
+        "page": {
+          "label": "Fixed queries",
+          "line": "Worked out on this page."
+        },
+        "relate_local": {
+          "label": "Relate only",
+          "line": "Relate runs the query you pick, on your machine."
+        },
+        "relate_tab": {
+          "label": "Relate only",
+          "line": "Relate runs the query you pick, in your browser tab."
+        }
+      },
+      "ran_by": {
+        "page": "Worked out in this page",
+        "relate_local": "Relate ran this on your machine in {ms} ms",
+        "relate_tab": "Relate ran this in your browser tab in {ms} ms"
+      },
+      "ran_by_under_1ms": {
+        "relate_tab": "Relate ran this in your browser tab in <1 ms"
+      },
+      "cypher_note": {
+        "page": "Fixed query for Relate, not run on this page",
+        "relate": "Fixed query for Relate",
+        "ran": {
+          "relate_local": "Fixed query, run by Relate on your machine",
+          "relate_tab": "Fixed query, run by Relate in your browser tab"
+        }
+      },
+      "picker_label": "Pick a question",
+      "picker": {
+        "owners": "Owners",
+        "path": "Link",
+        "loops": "Loops",
+        "outside": "Outside UK",
+        "group": "Group"
+      },
+      "form_label": "The question",
+      "run": {
+        "page": "Show the answer",
+        "relate": "Run in Relate"
+      },
+      "company_placeholder": "Type a company name",
+      "no_match": "No company matches that name.",
+      "matches": "{n} companies match.",
+      "one_match": "One company matches.",
+      "layers_fewer": "One layer fewer",
+      "layers_more": "One layer more",
+      "answer_label": "Answer",
+      "empty": "Pick a question and a company. The graph lights the answer.",
+      "loading": "The graph is loading.",
+      "more": "{n} more, all lit on the graph.",
+      "list_stops": "The list stops at the first {shown}.",
+      "all_lit": "{n} results, all lit on the graph."
+    }
+  },
+  "graph": {
+    "card": {
+      "relate": "Read by Relate in your tab, {ms} ms"
+    },
+    "run_line": {
+      "under_1": "<1",
+      "start": "Start Relate in this tab"
+    },
+    "key": {
+      "key": "Key",
+      "key_name": "Graph key",
+      "marks_name": "Link and answer marks",
+      "controls": "Owns or controls",
+      "officer": "Is an officer of",
+      "answer_mark": "In this answer",
+      "path_mark": "Link on the answer path"
+    }
+  },
+  "agent": {
+    "relate_line": "Relate runs the queries, right in your browser.",
+    "scope_line": "I can only help with ownership and control, beneficial owners, KYB checks, flags and Cypher for this page's data.",
+  "identity": {
+    "en": "I'm this page's AI assistant. I answer questions about who owns, controls and runs the companies in the file open on this page. I help with ownership chains, beneficial owners, KYB checks, flags and Cypher over this graph. Relate runs the queries, right in your browser. I write each answer from what they return. I do not give legal advice or judge people. I do not check sanctions lists or the news. I do not change the data or answer questions outside this file.",
+    "fr": "Je suis l'assistant IA de cette page. Je réponds aux questions sur qui possède, contrôle et dirige les sociétés du fichier ouvert sur cette page. Je couvre les chaînes de détention, les bénéficiaires effectifs, les contrôles KYB, les signaux et Cypher sur ce graphe. Relate exécute les requêtes, directement dans votre navigateur. Je rédige chaque réponse à partir de leurs résultats. Je ne donne pas de conseil juridique et je ne juge personne. Je ne consulte ni listes de sanctions ni actualités. Je ne modifie pas les données et je ne réponds pas hors de ce fichier."
+  },
+  "identity_try": {
+    "en": "Try asking",
+    "fr": "Essayez"
+  },
+  "identity_examples": {
+    "en": [
+      "Tell me everything about {name}",
+      "Who controls {name}?",
+      "What does {name} hold?"
+    ],
+    "fr": [
+      "Dis-moi tout sur {name}",
+      "Qui contrôle {name} ?",
+      "Que détient {name} ?"
+    ]
+  },
+  "identity_fallback": {
+    "en": [
+      "Find companies in a loop of ownership.",
+      "Which owners hold the most companies?",
+      "How many companies are in this file?"
+    ],
+    "fr": [
+      "Trouve les sociétés prises dans une boucle de détention.",
+      "Quels détenteurs possèdent le plus de sociétés ?",
+      "Combien de sociétés compte ce fichier ?"
+    ]
+  },
+    "whole": {
+      "title": {
+        "dataset_stats": "The whole graph in numbers",
+        "top_owners": "Who holds the most companies",
+        "loops_anywhere": "Ownership loops in the graph",
+        "held_outside_uk": "Companies held from outside the UK",
+        "suggest_companies": "Companies worth opening first",
+        "countries": "Countries owners are registered in",
+        "top_officers": "Who is an officer of the most companies",
+        "find_anyone": "Names that match",
+        "neighbours_of": "Links touching this node",
+        "owner_view": "What this owner holds, and who shares its companies",
+        "company_view": "Everything the register holds about this company"
+      },
+      "scope": {
+        "dataset_stats": "Counted over the whole graph this page shows.",
+        "top_owners": "Ranked by companies held directly, over the whole graph this page shows.",
+        "loops_anywhere": "{total} ownership loops in the whole graph this page shows, shortest first.",
+        "loops_anywhere_one": "1 ownership loop in the whole graph this page shows, shortest first.",
+        "loops_anywhere_cut": "At least {total} ownership loops in the whole graph this page shows, shortest first.",
+        "held_outside_uk": "{total} companies in the whole graph this page shows have an owner registered outside the UK, nearest first.",
+        "held_outside_uk_one": "1 company in the whole graph this page shows has an owner registered outside the UK, nearest first.",
+        "suggest_companies": "A fixed mix of companies from the whole graph this page shows, each with the reason it is here.",
+        "top_officers": "Ranked by the companies each is an officer of, counting officer links only, over the whole graph this page shows.",
+        "find_anyone": "Company, person and entity names searched over the whole graph this page shows.",
+        "neighbours_of": "Links touching this node, over the whole graph this page shows. Ownership or control: {control}. Officer: {officer}.",
+        "owner_view": "Its holdings, its offices and its holders, then who else holds or is an officer of the same companies. Then who holds each company it lists.",
+        "company_view": "The company's holders, direct holdings, officers and sister companies, over the whole graph this page shows."
+      },
+      "col": {
+        "reason": "Why it is here",
+        "entities": "Entities",
+        "spellings": "As registered",
+        "kind": "Kind",
+        "link": "Link",
+        "share": "What is held",
+        "shared": "Companies in common",
+        "via": "Through",
+        "role": "Role",
+        "appointed": "Appointed",
+        "company": "Company"
+      },
+      "link": {
+        "holds": "holds this one",
+        "officer_of": "is an officer of this one",
+        "held_by": "is held by this one",
+        "has_officer": "has this one as an officer",
+        "holds_theirs": "holds a company this one holds or serves"
+      },
+      "view": {
+        "shares": "holds or is an officer of the same companies",
+        "sister": "is held by a holder of this one",
+        "none": "None in this data."
+      },
+      "read": {
+        "control": "control links only",
+        "both": "control and officer links",
+        "officers": "officer links only",
+        "group": "companies linked through other companies only"
+      },
+      "reason": {
+        "deepest": "Held through {n} layers of owners.",
+        "loop": "On an ownership loop of {n} layers.",
+        "loop_one": "On an ownership loop of 1 layer.",
+        "abroad": "Has an owner registered in {country}."
+      },
+      "fact": {
+        "companies": "Companies",
+        "people": "People",
+        "entities": "Entities (owners that are not people)",
+        "control_links": "Ownership or control links",
+        "officer_links": "Officer links",
+        "countries": "Countries owners are registered in (grouped from {n} spellings as registered)"
+      },
+      "shaping": {
+        "dataset_stats": "Then the page counted each kind of node and link, and put the countries entities state under one name each.",
+        "top_owners": "Then the page counted each company once for each holder and ranked the holders.",
+        "loops_anywhere": "Then the page kept each loop once, starting at its smallest company id.",
+        "held_outside_uk": "Then the page kept the nearest owner registered outside the UK for each company."
+      },
+      "empty": {
+        "top_owners": "No company in this graph has a holder.",
+        "loops_anywhere": "No ownership loop is in this graph.",
+        "held_outside_uk": "No company in this graph has an owner registered outside the UK.",
+        "suggest_companies": "No company in this graph stands out for any of these reasons.",
+        "top_officers": "No company in this graph has an officer.",
+        "find_anyone": "No company, person or entity in this graph has a name that matches.",
+        "find_anyone_unnamed": "That is the placeholder shown for an entity with no published name, not a name. A name search cannot find those entities.",
+        "neighbours_of": "No ownership or control link and no officer link in this graph touches this node.",
+        "owner_view": "No ownership or control link and no officer link in this graph touches this owner.",
+        "company_view": "No ownership or control link and no officer link in this graph touches this company."
+      },
+      "refused": {
+        "not_found": "No node with that id is in this graph.",
+        "text": "This question needs a name or an id of 1 to {max} characters.",
+        "number": "The number must be a whole number from {min} to {max}.",
+        "setting": "This question does not take that setting."
+      }
+    }
+  },
+  "data_label": {
+    "tag": "Fictional data",
+    "short": "Fictional data: invented companies and people, built to mirror ownership patterns found in public registers.",
+    "long": "Every company, person and holding here is invented. The world is built to mirror patterns found in public ownership registers: long chains, loops, offshore holders, nominee officers and formation agents. Any likeness to a real company or person is chance."
+  },
+  "insights": {
+    "title": "Insights",
+    "intro": "Flags across {companies} companies and {links} control links. A flag is a reason to look closer, never proof of wrongdoing.",
+    "jump": {
+      "label": "Jump to",
+      "dataset": "Dataset",
+      "loops": "Loops",
+      "chains": "Long chains",
+      "offshore": "Offshore",
+      "address": "Addresses",
+      "phoenix": "Phoenix",
+      "holdings": "Dormant or micro",
+      "people": "People",
+      "queue": "Ranked list"
+    },
+    "kpi": {
+      "of_all": "{percent} of {total} companies",
+      "flagged": {
+        "name": "Flagged companies",
+        "detail": "carry at least one of the {flags} flags"
+      },
+      "loops": {
+        "name": "Ownership loops",
+        "detail": "{companies} companies sit in a loop"
+      },
+      "offshore": {
+        "name": "Offshore-controlled",
+        "detail": "via {controllers} offshore controllers"
+      },
+      "no_controller": {
+        "name": "No recorded controller",
+        "detail": "{unidentified} say a controller exists but is unidentified"
+      },
+      "address": {
+        "name": "Crowded addresses",
+        "detail": "at addresses shared by {bucket}"
+      },
+      "phoenix": {
+        "name": "Phoenix-style groups",
+        "detail": "{companies} companies, in {mixed} of {groups} groups"
+      },
+      "label": "Headline figures"
+    },
+    "strip": {
+      "title": "What does the dataset look like?",
+      "status": {
+        "name": "Company status",
+        "caption": "Share of the {total} companies by status.",
+        "center": "companies",
+        "words": {
+          "active": "Active",
+          "liquidation": "Liquidation",
+          "dissolved": "Dissolved"
+        }
+      },
+      "years": {
+        "name": "Incorporations by year",
+        "caption": "Companies formed each year. Most in {max_year} with {max}, fewest in {min_year} with {min}."
+      },
+      "sectors": {
+        "name": "Sector mix",
+        "same": "No sector stands out",
+        "caption": "The {flagged} flagged companies against all {total}. Top {shown} of {sectors} sectors.",
+        "all": "All",
+        "flagged": "Flagged",
+        "gap": "Each gap is under {points} point.",
+        "names": {
+          "A": "Agriculture and fishing",
+          "B": "Mining and quarrying",
+          "C": "Manufacturing",
+          "D": "Energy supply",
+          "E": "Water and waste",
+          "F": "Construction",
+          "G": "Wholesale and retail",
+          "H": "Transport and storage",
+          "I": "Accommodation and food",
+          "J": "Info and communication",
+          "K": "Financial and insurance",
+          "L": "Real estate",
+          "M": "Professional and technical",
+          "N": "Administrative and support",
+          "O": "Public administration",
+          "P": "Education",
+          "Q": "Health and social work",
+          "R": "Arts and recreation",
+          "S": "Other services",
+          "T": "Households as employers",
+          "U": "Extraterritorial bodies",
+          "unmapped": "Other or unmapped",
+          "none": "No sector given"
+        },
+        "caption_all": "All {total} companies by sector. Top {shown} of {sectors} sectors."
+      },
+      "bands": {
+        "name": "Control share bands",
+        "caption": "Filed bands on {numeric} of {links} control links ({none} have none).",
+        "shares": "Shares",
+        "votes": "Votes",
+        "band": "{from} to {to}%"
+      }
+    },
+    "tiles": {
+      "title": "Where are the flags?",
+      "lead": "Show in list on a tile filters the list below.",
+      "of_all": "{percent} of {total} companies",
+      "top": "Most flags, {where}",
+      "loops": {
+        "name": "Ownership loops",
+        "rule": "Control that leads back to the company it started from. A loop can also be a filing error, so open it and judge.",
+        "bars": "Loops by length",
+        "bar": "{links} links, {companies} companies",
+        "top": "in a loop"
+      },
+      "chains": {
+        "name": "Long chains",
+        "rule": "A person reaches it through {min} or more links. {exact} at exactly {min}, {deeper} at {from} to {max}. Depth alone is not a reason for concern.",
+        "bars": "The {deeper} companies at {from} to {max} links",
+        "bar": "{links} links",
+        "top": "on a long chain"
+      },
+      "offshore": {
+        "name": "Offshore control",
+        "rule": "Controlled, directly or through others, by one of {controllers} entities in a Crown Dependency or Overseas Territory.",
+        "map": "Controllers by place, sized by companies reached",
+        "key_offshore": "Offshore",
+        "other": "Other non-UK",
+        "scale": "{min} to {max} companies",
+        "offshore_line": "Offshore:",
+        "beyond": "Off this map:",
+        "reach": "{places} non-UK jurisdictions reach {companies} companies.",
+        "unknown": "Controller country not stated for {companies} companies."
+      },
+      "address": {
+        "name": "Crowded addresses",
+        "rule": "Shared by {bucket} companies. A shared address can be a legitimate agent.",
+        "bars": "Companies by address sharing",
+        "top": "at a crowded address",
+        "rule_rate": "{rate} carry another flag, against {base} at single-company addresses.",
+        "range": "{from} to {to}",
+        "crowded": "Crowded",
+        "missing": "No address"
+      },
+      "phoenix": {
+        "name": "Phoenix-style groups",
+        "rule": "A group that mixes active companies with dissolved or liquidated ones. A pattern only: the data holds no transfer history.",
+        "bars": "Groups by status mix",
+        "mix_liquidation": "Active and liquidation",
+        "mix_dissolved": "Active and dissolved",
+        "mix_both": "All three statuses",
+        "largest": "Largest mixed groups",
+        "active_of": "{active} active of {size}",
+        "share": "{percent} of {groups} groups",
+        "top": "in a group"
+      },
+      "holdings": {
+        "name": "Dormant or micro holdings",
+        "rule": "A dormant or micro-entity company that controls {min} or more companies below it. {dormant} dormant, {micro} micro-entity.",
+        "bars": "By companies below",
+        "micro": "Micro-entity",
+        "dormant": "Dormant",
+        "below": "{count} below",
+        "under": "Under {min}",
+        "widest": "Widest reach",
+        "top": "as a holding",
+        "range": "{from} to {to} below",
+        "plus": "{from}+ below"
+      },
+      "unit": {
+        "loops": "loops",
+        "companies": "companies",
+        "groups": "groups"
+      },
+      "flags_one": "{count} flag",
+      "flags_many": "{count} flags",
+      "show": "Show in list"
+    },
+    "flags": {
+      "loop": "Ownership loop",
+      "chain": "Long chain",
+      "offshore": "Offshore",
+      "address": "Crowded address",
+      "phoenix": "Phoenix-style group",
+      "holding": "Dormant or micro holding",
+      "psc": "Unidentified controller",
+      "match": "Possible duplicate",
+      "officer": "Nominee or busy officer",
+      "weak": "weak signal"
+    },
+    "reasons": {
+      "loop": "Sits on a control loop that leads back to itself.",
+      "chain": "A person reaches it through {min} or more links.",
+      "offshore": "An offshore entity controls it, directly or through others.",
+      "address": "It shares its address with {bucket} companies.",
+      "phoenix": "Its group mixes active companies with dissolved or liquidated ones.",
+      "holding": "A dormant or micro-entity company that controls {min} or more companies below it.",
+      "psc": "It says a controller exists but is unidentified.",
+      "match": "An entity may be the same as this company.",
+      "officer": "A nominee or a busy officer is on its board."
+    },
+    "queue": {
+      "title": "Which companies first?",
+      "lead": "Every company in the file, ranked by how many of the {flags} flags it carries. A count, not a risk score.",
+      "all": "All companies",
+      "none": "No flags",
+      "rank": "#",
+      "company": "Company",
+      "flags": "Flags",
+      "count": "{count} of {flags}",
+      "showing": "Showing {shown} of {total} companies.",
+      "order": "Most flags first, then by ID. Highest count in the data: {max} of {flags}.",
+      "weak_key": "Dashed",
+      "weak_key_text": "weak signal",
+      "note": "Flags have equal weight and are not calibrated.",
+      "empty": "No company carries this flag.",
+      "filters": "Filter by flag",
+      "count_head": "Flag count"
+    },
+    "pane": {
+      "title": "Selected company",
+      "count": "{count} of {flags} flags",
+      "graph": "Ownership around this company",
+      "open": "Open in Explore",
+      "more": "and more",
+      "none": "No company selected.",
+      "list": "Control links around this company",
+      "copy": "Copy name",
+      "copied": "Copied",
+      "copyFailed": "Copy unavailable"
+    },
+    "query": {
+      "toggle": "Relate query",
+      "hide": "Hide the query",
+      "ran": "ran in Relate, {ms} ms",
+      "close": "Close"
+    },
+    "tip": {
+      "note": "{count} ({percent} of the chart)"
+    },
+    "door": {
+      "live_tab": "Data door: live. Relate runs these queries in this tab.",
+      "live_local": "Data door: live. Relate runs these queries on this computer.",
+      "recorded": "Data door: recorded rows. Relate is not running.",
+      "pending": "Data door: loading the recorded rows. Relate is not running.",
+      "waiting": "Data door: waiting for Relate to start.",
+      "off": "Data door: none. Relate is not running."
+    },
+    "states": {
+      "waiting": "Waiting for Relate to start.",
+      "not_run": "Not run yet.",
+      "empty": "The query ran and found nothing.",
+      "failed": "This read failed. Try again.",
+      "too_large": "This answer was too large to draw.",
+      "read_only": "Relate needs a read-only store here, so nothing was run.",
+      "retry": "Retry",
+      "recorded": "Relate is not running. These are the recorded Relate rows of the demo data.",
+      "recorded_wait": "Relate is not running. Loading the recorded Relate rows of the demo data.",
+      "unavailable": "Unavailable",
+      "start": "Start Relate in this tab",
+      "stale": "Relate in this tab holds a different copy of the data.",
+      "no_relate": "Relate could not start in this tab, so there is nothing to show.",
+      "recorded_tag": "Recorded rows"
+    },
+    "label": {
+      "loaded": "The data loaded in this tab."
+    },
+    "intro_plain": "A flag is a reason to look closer, never proof of wrongdoing."
+  }
+}

@@ -1,0 +1,189 @@
+/* The phone bottom sheet (P1b). Everything here is inside the one phone query, (max-width: 40rem) = PHONE_MQ in graph/phone.ts (a test holds the
+   two together): above it the chat is the side column and none of these elements exist. Tokens only; the one new token is --scrim.
+   The sheet is a fixed box. Its HEIGHT is the visible part of it: half and full are heights; below half it keeps half's height and slides down.
+   The head (handle, tabs, close, store line) is the one part a finger drags. The thread inside the chat is the one scroller; the foot (chips and
+   the field) never scrolls and sits on the keyboard's top edge (--kb). The page behind is one screen and never scrolls. */
+@media (max-width: 40rem) {
+  .explore-sheet {
+    position: fixed;
+    z-index: 30;
+    inset-inline: 0;
+    bottom: var(--kb, 0px);
+    height: var(--sheet-h);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: var(--p1);
+    color: var(--text);
+    border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+    box-shadow: 0 -1px 0 var(--hair), 0 -10px 28px -10px var(--sh-3);
+    transform: translateY(0);
+    visibility: visible;
+    transition: height var(--dur-move) var(--ease-settle), transform var(--dur-move) var(--ease-settle);
+  }
+  /* closed: out of sight below the screen at half's height, and out of reach until the slide has finished */
+  .explore-sheet[data-snap="closed"] {
+    height: var(--sheet-half);
+    transform: translateY(100%);
+    visibility: hidden;
+    box-shadow: none;
+    transition: height 0s, transform var(--dur-move) var(--ease-settle), visibility 0s linear var(--dur-move);
+  }
+  /* a finger on the sheet moves it directly: no transition while it is held */
+  .explore-sheet[data-dragging] { transition: none; }
+
+  /* behind the sheet: invisible at half (the lit chain is the point), 24% dark at full. Either way a tap on it closes the sheet. */
+  .sheet-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 29;
+    background: var(--scrim);
+    opacity: 0;
+    pointer-events: none;
+    touch-action: none;
+    transition: opacity var(--dur-move) var(--ease-standard);
+  }
+  .sheet-scrim[data-snap="half"], .sheet-scrim[data-snap="full"] { pointer-events: auto; }
+  .sheet-scrim[data-snap="full"] { opacity: 1; }
+  html:has(.explore-sheet:not([data-snap="closed"])) { overscroll-behavior: none; }
+
+  /* ---- the head: the one dragging surface ---- */
+  .sheet-head { flex: none; padding: 0 var(--space-3) var(--space-1); touch-action: none; user-select: none; -webkit-user-select: none; }
+  .sheet-handle { display: grid; place-items: center; width: 100%; height: 24px; padding: 0; border: 0; background: transparent; color: var(--edge); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .sheet-handle:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: calc(var(--focus-width) * -1); border-radius: var(--radius-control); }
+  .sheet-grip { display: block; width: 40px; height: 4px; border-radius: 2px; background: currentColor; }
+  .sheet-bar { display: flex; align-items: center; gap: var(--space-2); }
+  .sheet-bar .explore-tabs { flex: 1 1 0; width: auto; min-width: 0; margin: 0; }
+  .sheet-bar .explore-tab { flex: 1; height: 40px; }
+  .sheet-close {
+    position: relative;
+    isolation: isolate;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: var(--p1);
+    color: var(--text);
+    box-shadow: var(--elev-1);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .sheet-close:active { transform: translateY(1px) scale(var(--build-scale)); }
+  .sheet-close:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+  /* the sheet's name for a reader: read on open, never drawn (the tabs already say which mode is open) */
+  .sheet-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .sheet-title:focus { outline: none; }
+  /* ---- the body: the chat panel fills what is left; the sheet is its surface, so the panel drops its own card look ---- */
+  .explore-sheet .explore-chat-panel { flex: 1; min-height: 0; }
+  .explore-sheet .explore-mode-panel { min-height: 0; }
+  .explore-sheet .chat-panel { height: auto; flex: 1; border-radius: 0; box-shadow: none; background: transparent; }
+  /* the header band (the pair and the mode's words) is the same band as on a wide screen, 56 px here (chat/modeHead.css); the empty thread
+     keeps only a thin padding, so the welcome line has the most room it can. At half it is whole on a 390 x 844 phone; on a shorter one
+     (360 x 740, 375 x 667) the thread at half is shorter than the line, so the line starts at the thread's top and the rest is reached by
+     scroll (chat.css centres it with auto margins, never a bare centre, so no line is out of reach); at full it is whole */
+  .explore-sheet .chat-panel[data-empty="true"] .chat-thread { padding-block: var(--space-1); }
+  /* at half the thread needs the room: the chips lose their label line (the group keeps its name for assistive tech) and their padding; the
+     cue row of the foot band gives them their room under the hairline */
+  .explore-sheet .chat-chips-label { display: none; }
+  .explore-sheet .chat-chips { padding-block: 0 var(--space-1); }
+  .explore-sheet .chat-panel[data-empty="true"] .chat-chips { padding-top: var(--space-1); }
+  /* the chat body's brand field is at half strength here as on every screen (deco-nodes.css, MODE-PANELS 2c): the sheet needs no rule for it */
+  /* Without AI: the field lies in the tab panel round the form (explore.css), so it stays put while the form scrolls over it; at half
+     strength like the chat's (deco-nodes.css), in the sheet's square corners */
+  .explore-sheet #explore-panel-relate { border-radius: 0; }
+  /* at half the panel is short, so the field's fading front reaches the question tabs: their row stands on the panel colour (the cards
+     below are opaque already), so no node sits behind a tab's words */
+  .explore-sheet .relate-picker { background: var(--p1); }
+  /* at half, once the answer is there, the thread needs every px it can get: the chips become ONE row that scrolls sideways (they stay: without AI
+     they are the only way to ask) and the store line steps aside. The row keeps room round the chips for the focus ring (the scroller would
+     clip it), shows no scrollbar, and is reached by finger and by Tab alike. At full there is room, so nothing changes there. */
+  .explore-sheet[data-snap="half"] .chat-panel:not([data-empty="true"]) .chat-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x;
+    scrollbar-width: none;
+    scroll-padding-inline: var(--space-4);
+    padding-block: calc(var(--focus-width) + var(--focus-offset) + 2px);
+  }
+  .explore-sheet[data-snap="half"] .chat-panel:not([data-empty="true"]) .chat-chips::-webkit-scrollbar { display: none; }
+  .explore-sheet[data-snap="half"] .chat-panel:not([data-empty="true"]) .chat-chip { flex: none; white-space: nowrap; }
+  /* RV19c: while a chip is still past the end edge (data-more="end", measured by the panel) the row says so: a fade and a chevron pinned to that
+     edge, never a silent clip. It takes no room (its width and the gap are cancelled by its start margin), is silent for a reader (empty alt
+     text) and lets a tap through to the chip beneath. Scrolled to the end, the attribute goes and so does the cue. A sticky box stops at the
+     row's padding edge, so the negative inset carries it over the 16 px side padding to the visible edge itself. */
+  .explore-sheet[data-snap="half"] .chat-panel:not([data-empty="true"]) .chat-chips[data-more="end"]::after {
+    content: "\203A" / "";
+    position: sticky;
+    inset-inline-end: calc(var(--space-4) * -1);
+    flex: none;
+    align-self: stretch;
+    display: grid;
+    place-items: center end;
+    width: var(--space-8);
+    margin-inline-start: calc((var(--space-8) + var(--space-2)) * -1);
+    padding-inline-end: var(--space-1);
+    color: var(--text);
+    font-size: var(--fs-title);
+    font-weight: 600;
+    line-height: 1;
+    background: linear-gradient(to right, transparent, var(--p1) 55%);
+    pointer-events: none;
+  }
+  /* the "more below" chevron is a row of the foot band (chat.css), never over the thread, so it needs no move here (P1b-fix2 replaced) */
+  /* the foot sits above the home indicator; with the keyboard up it sits on the keyboard instead */
+  .explore-sheet .chat-foot { flex: none; padding-bottom: max(var(--space-2), env(safe-area-inset-bottom)); }
+  .explore-sheet[data-kb] .chat-foot { padding-bottom: var(--space-1); }
+  /* with the keyboard up the sheet is short: the try-asking chips step aside so the thread and the field keep the room */
+  .explore-sheet[data-kb] .chat-chips { display: none; }
+
+  /* ---- the opener: bottom right, in the thumb's reach, level with the size control to its left ---- */
+  .sheet-opener {
+    position: absolute;
+    z-index: 3;
+    inset-inline-end: var(--space-3);
+    bottom: calc(max(var(--space-2), env(safe-area-inset-bottom)) + 2px);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    width: 7.5rem;
+    height: 48px;
+    padding: 0 var(--space-3);
+    border: 0;
+    border-radius: 24px;
+    background: var(--live-strong);
+    color: var(--on-live-strong);
+    font: inherit;
+    font-size: var(--fs-body);
+    font-weight: 600;
+    box-shadow: var(--elev-2);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform var(--dur-fast) var(--ease-settle);
+  }
+  .sheet-opener:active { transform: translateY(1px) scale(var(--build-scale)); }
+  .sheet-opener:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+  .sheet-opener-icon { display: block; flex: none; }
+}
+
+/* reduced motion: the sheet and the scrim jump (the finger-follow during a drag is direct manipulation, not an animation) */
+@media (max-width: 40rem) and (prefers-reduced-motion: reduce) {
+  .explore-sheet, .explore-sheet[data-snap="closed"], .sheet-scrim, .sheet-opener { transition: none; }
+}
+
+/* forced colours: system colours only; the sheet's top edge, the handle, the opener's border and the open tab all stay visible */
+@media (max-width: 40rem) and (forced-colors: active) {
+  .explore-sheet { border-top: 1px solid CanvasText; box-shadow: none; }
+  .sheet-grip { background: ButtonText; }
+  .sheet-handle { color: ButtonText; }
+  .sheet-close, .sheet-opener { border: 1px solid ButtonText; background: ButtonFace; color: ButtonText; box-shadow: none; }
+  .sheet-scrim { background: transparent; }
+}

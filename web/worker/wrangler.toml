@@ -1,0 +1,21 @@
+# The door Worker (design STEP3-BUILD sec 3 and sec 8). Deploy only by the owner, after 3b, with the checklist in docs/DEPLOY-WORKER.md.
+# Secrets never live in this file. Set them with `wrangler secret put <NAME>` from web/worker/:
+#   ANTHROPIC_API_KEY (the separate, spend-limited site workspace key), SIG_KEY and IP_SALT (32 random bytes as hex each),
+#   TURNSTILE_SECRET (managed widget, checked on the first turn of each hosted question).
+name = "ubograph-door"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+
+[[durable_objects.bindings]]
+name = "BUDGET"
+class_name = "Budget"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Budget"]
+
+# Non-secret settings only. The door ships closed: it opens only with LIVE = "on", today inside LIVE_FROM..LIVE_UNTIL (UTC dates,
+# inclusive) and ALLOWED_ORIGINS set to the exact https origin(s) of the site, comma separated. Any bad or missing value = closed.
+# DAILY_BUDGET_MICRO (optional) may only lower the allowance's daily budget.
+[vars]
+LIVE = "off"

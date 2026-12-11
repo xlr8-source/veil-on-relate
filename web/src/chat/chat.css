@@ -1,0 +1,1096 @@
+/*
+ * The chat panel. Colour, radius, spacing, type and motion come from the theme tokens; no colour or time is written here.
+ * The field itself is the theme's .ask-box (theme/ask.css, the --input-* tokens). Two layers on top of it:
+ *   1. generic rules: size, shape, colour pairs and the five states of the mic and the send button (checked for contrast in chatCss.test.ts);
+ *   2. one block keyed on the style hook `data-input-style="neumorphic"`: the owner's pick (round 2, option 2, true neumorphic), the same
+ *      field as the hero's ask box (RV25): no plate behind it, the round send knob inside it, raised by two soft shadows at rest (every
+ *      state) and pressed in on focus, the knobs the same. Its edge at rest is shadow only (owner-accepted, see docs/ACCESSIBILITY.md); the system contrast preference brings back a
+ *      1 px edge through --chat-edge, and forced colours give real system-colour edges.
+ * Box-shadow never animates (swapped at once). Only opacity and transform move.
+ * The panel is as high as its cell. The thread is the one scroller: it takes the rest of the height and may shrink (min-height 0), the foot never
+ * scrolls. Only .chat-sr, the mic's rings and the voice popover are absolutely placed (explore.test.tsx pins it).
+ * MODE-PANELS (direction A): the panel is one surface with two opaque bands, the header (modeHead.css: the pair, the mode's label and line)
+ * and the foot (the "more below" row, the chips, the field). Each band draws a hairline on its inner edge, so what scrolls in the thread
+ * passes cleanly under a band at both ends and nothing is ever drawn over a bubble. The page's decoration lies in the body between them.
+ */
+.chat-panel {
+  isolation: isolate; /* a backdrop the page hands in (RV40) lies over the panel's ground and under everything in it; the page gives it its box (the panel stays unpositioned, explore.test.tsx) */
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  background: var(--p1);
+  color: var(--text);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-float);
+  font-family: var(--font-ui);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+/* the header band is drawn by modeHead.css for both panels; in the chat its mark is the pair, the V then Archie (Archie only with the brand
+   switch on), the V in a 44 px square and Archie as high as the V's drawn body (paneMascot.ts), a hair apart */
+.chat-head .mode-head-mark {
+  gap: var(--space-1);
+}
+
+/* the V's wrapper: it exists to be the box the idle loop watches (on screen or not); it adds no size, no box and no gap */
+.chat-head-v {
+  display: inline-flex;
+  line-height: 0;
+}
+
+/* the body: the box between the two bands. The page's decoration takes this box (RV40); the panel stays the stacking context, so the
+   decoration lies over the panel's ground and under the thread */
+.chat-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* the brand field behind the thread is the shared decorative layer (deco-nodes.css): its half weight is that one rule, not the chat's. Only the
+   panels carry decorative nodes (D-58): none lies on the page ground round them. */
+
+/* the empty panel (nothing asked yet): the welcome line stands in the middle of the body, under the band. Its auto block margins centre it
+   where it fits and fall to 0 where it does not, so on a short phone the line starts at the thread's top and every line stays reachable by
+   scroll (a bare justify-content: center on the scroller would push the overflow above its start edge, out of reach: review MUST-1) */
+.chat-panel[data-empty="true"] .chat-thread {
+  align-items: center;
+}
+.chat-panel[data-empty="true"] .chat-welcome { margin-block: auto; }
+
+.chat-thread {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4); /* the room under the last turn: scrolled to the end, the last bubble stands whole above the foot's hairline */
+  overflow-y: auto;
+  overflow-x: clip; /* RV26 guard: a card that is too wide never gives the thread a sideways scrollbar */
+  overscroll-behavior: contain;
+  position: relative; /* the offsetParent of the answers: a new answer scrolls to its own top */
+}
+
+.chat-thread:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: calc(var(--focus-width) * -1);
+}
+
+.chat-welcome {
+  margin: 0;
+  max-width: 30em;
+  color: var(--muted);
+  text-align: center;
+  text-wrap: balance; /* the one sentence breaks in two even halves, never a lone last word */
+}
+
+.chat-example-intro {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  margin-block: auto;
+}
+
+.chat-key-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.chat-key-btn,
+.chat-keygate-add,
+.chat-keydlg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 var(--space-4);
+  font: inherit;
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  line-height: var(--lh-meta);
+  color: var(--text);
+  background: var(--p1);
+  border: 0;
+  border-radius: var(--radius-control);
+  box-shadow: var(--elev-1);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-settle);
+}
+
+.chat-key-btn:hover,
+.chat-keydlg-btn:hover {
+  transform: translateY(-1px);
+}
+
+.chat-key-btn:active,
+.chat-keygate-add:active,
+.chat-keydlg-btn:active {
+  transform: translateY(1px) scale(var(--build-scale));
+}
+
+.chat-key-btn:focus-visible,
+.chat-keygate-add:focus-visible,
+.chat-keydlg-btn:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+
+/* "Add your AI key" is the Save case button (savecase/saveCase.css): its height, padding, fill, shadow and type, and its hover wash (the same pale fill
+   over the same panel colour, drawn on the button itself: chat.css draws no pseudo-element boxes). keyGateCss.test.ts reads both. */
+.chat-keygate-add {
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  justify-self: end;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.chat-keygate-add:hover {
+  background: linear-gradient(var(--live-soft), var(--live-soft)), var(--p1);
+}
+
+@media (pointer: coarse) {
+  .chat-key-btn,
+  .chat-keygate-add,
+  .chat-keydlg-btn,
+  .chat-keydlg-field {
+    min-height: 44px;
+  }
+}
+
+/* narrow screens: 44 px, as Save case is there */
+@media (max-width: 480px) {
+  .chat-keygate-add {
+    min-height: 44px;
+  }
+}
+
+/* The gate stands where the field would. OWNER-1015: the shell route leads and takes the whole width (its line, the command to copy, where the steps
+   are); the in-tab option is the smaller one, last: its line on the left, the Add button at the right end of the same row (OWNER-1013's place for it).
+   The dock keeps 22 px round a field's shadow; the gate has no field, so it takes the chips' own 16 px edges (--space-4), and the button ends where
+   the chips end. */
+.chat-keygate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  min-width: 0;
+  margin-inline: calc(var(--space-4) - var(--space-5) - 2px);
+}
+
+.chat-keygate-line,
+.chat-keygate-self,
+.chat-keygate-or,
+.chat-keyon {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.chat-keygate-line,
+.chat-keygate-cmd,
+.chat-keygate-self {
+  grid-column: 1 / -1;
+}
+
+.chat-keygate:has(.chat-keygate-add) .chat-keygate-line {
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+/* the command to copy: one inset line in the code face. One click selects all of it (user-select: all); it wraps rather than scrolls. */
+.chat-keygate-cmd {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  font-family: var(--font-code);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--text);
+  background: var(--p2);
+  border-radius: var(--radius-control);
+  box-shadow: inset 0 0 0 1px var(--hair);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  -webkit-user-select: all;
+  user-select: all;
+}
+
+.chat-keygate-self code {
+  font-family: var(--font-code);
+  font-size: inherit;
+  color: var(--text);
+}
+
+/* the pointer ends the shell route; the extra space groups it apart from the in-tab option below */
+.chat-keygate-self {
+  margin-bottom: var(--space-2);
+  text-wrap: pretty;
+}
+
+.chat-keygate-self,
+.chat-keygate-or,
+.chat-keyon {
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--muted);
+}
+
+/* with a key: one quiet line under the field, and Forget key as a text button */
+.chat-keyon {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.chat-keyon-forget {
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.chat-keyon-forget:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+  border-radius: 2px;
+}
+
+/* ---- the key dialog: a native modal <dialog> (the browser's top layer, so the phone sheet cannot clip it), a small raised card over the
+   scrim, never wider than the screen less its margins. ---- */
+.chat-keydlg {
+  box-sizing: border-box;
+  width: min(26rem, calc(100vw - 2 * var(--space-4)));
+  max-width: none;
+  margin: auto;
+  padding: 0;
+  background: var(--p2);
+  color: var(--text);
+  border: 0;
+  border-radius: var(--radius-card);
+  box-shadow: var(--elev-3);
+  text-align: start;
+}
+
+.chat-keydlg::backdrop {
+  background: var(--scrim);
+}
+
+/* the room is on the body, not the dialog: a click on the dialog itself is a click on the scrim, and closes it */
+.chat-keydlg-body {
+  padding: var(--space-5);
+}
+
+.chat-keydlg-form {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.chat-keydlg-title {
+  margin: 0 0 var(--space-1);
+  font-size: var(--fs-body-strong);
+  font-weight: 600;
+  line-height: var(--lh-body);
+}
+
+.chat-keydlg-line {
+  margin: 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.chat-keydlg-line a {
+  color: var(--text);
+  font-weight: 600;
+  text-underline-offset: 2px;
+}
+
+.chat-keydlg-entry {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.chat-keydlg-label {
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  line-height: var(--lh-meta);
+}
+
+.chat-keydlg-field {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  font: inherit;
+  font-family: var(--font-code);
+  color: var(--text);
+  background: var(--well);
+  border: 0;
+  border-radius: var(--radius-control);
+  box-shadow: inset 0 0 0 1px var(--hair), inset 0 1px 2px var(--sh-1);
+  /* the pasted key shows as dots where the browser can (a text field, so no password manager offers to keep it) */
+  -webkit-text-security: disc;
+}
+
+.chat-keydlg-field:focus-visible,
+.chat-keydlg-line a:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+
+.chat-keydlg-alert {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.chat-keydlg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.chat-keydlg-primary {
+  background: var(--live);
+  color: var(--on-live);
+}
+
+.chat-turn {
+  min-width: 0;
+}
+
+.chat-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.chat-user {
+  align-self: flex-end;
+  max-width: 88%;
+}
+
+.chat-bubble {
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  background: var(--live-soft);
+  color: var(--text);
+  border-radius: var(--radius-panel);
+  overflow-wrap: anywhere;
+}
+
+.chat-answer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.chat-caption {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* OWNER-1068: the one paragraph of verified facts that opens an answer, above its cards. Plain weight (the lead of the card under it is the strong line), on the same backing as the caption. */
+.chat-summary {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* "Recorded example": the small label on an example turn (the visitor turn and the answer), so a replay never reads as a live answer */
+.chat-kicker {
+  display: block;
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+}
+
+/* the chat text that lies on the brand field (the label over an answer, the caption, the welcome line) has a soft backing in the panel's
+   colour: solid under the words, a feathered edge of the same colour, no border, so it reads as the panel showing through, not a box. The
+   block is as wide as its words, so the field still shows beside a short label, in the gutters and between messages (Orbit 19 Nov,
+   MODE-PANELS 2d: no node pixel touches a letter). The visitor's bubble and the notices sit on their own opaque cards and need none. */
+.chat-answer > .chat-kicker, .chat-caption, .chat-summary, .chat-welcome, .chat-recorded-h {
+  width: fit-content;
+  background: var(--p1);
+  border-radius: var(--radius-xs);
+  box-shadow: 0 0 0 2px var(--p1), 0 0 var(--space-3) var(--space-1) var(--p1); /* a thin solid ring past the rounded text box, then the soft edge */
+}
+
+/* the thinking row: three calm bars where the answer will be. aria-hidden; the status line says the words */
+.chat-pending {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--p2);
+  border-radius: var(--radius-card);
+  box-shadow: var(--elev-1);
+}
+
+.chat-skel {
+  display: block;
+  height: var(--space-3);
+  background: var(--p3);
+  border-radius: var(--radius-xs);
+}
+
+.chat-skel:nth-child(1) { width: 62%; }
+.chat-skel:nth-child(2) { width: 100%; }
+.chat-skel:nth-child(3) { width: 78%; }
+
+/* the "more below" cue (MODE-PANELS b): the first row of the foot band, a quiet chevron right under the band's hairline, shown only while some
+   of the thread is still under the band. It lives in the band, never over the thread: no fade strip on the last lines, no chip on a bubble.
+   Once the talk has started the row is always there, so the thread never jumps when the cue comes and goes. */
+.chat-more {
+  display: grid;
+  place-items: center;
+  height: var(--space-3);
+  color: var(--muted);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-base) var(--ease-standard);
+}
+
+.chat-more[data-show="true"] {
+  opacity: 1;
+}
+
+/* nothing can scroll in the empty panel, so the row has no job there: it steps aside and the chips take their own room under the hairline
+   (the welcome line keeps the height, which counts in the phone sheet at half) */
+.chat-panel[data-empty="true"] .chat-more {
+  display: none;
+}
+
+.chat-panel[data-empty="true"] .chat-chips {
+  padding-top: var(--space-2);
+}
+
+.chat-more-icon {
+  display: block;
+}
+
+.chat-notice {
+  padding: var(--space-3) var(--space-4);
+  background: var(--p3);
+  color: var(--text);
+  border-radius: var(--radius-card);
+}
+
+.chat-notice[data-level="error"] {
+  background: var(--danger-soft);
+  color: var(--text);
+  box-shadow: inset 3px 0 0 var(--danger);
+}
+
+/* ---- the foot band: the "more below" row, the chips, the dock with the field, the allowance line ----
+   Opaque in the panel's own colour with a hairline on its top edge, the twin of the header band: the thread passes under it. Its bottom
+   corners follow the panel (12 px in a card, square in the phone sheet). */
+.chat-foot {
+  flex: none;
+  padding: 0;
+  background: var(--p1);
+  border-top: 1px solid var(--hair);
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
+}
+
+/* the cue row above gives the chips their room under the hairline */
+.chat-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0 var(--space-4) var(--space-2);
+}
+
+/* after the first answer the one folded row is slimmer, to give the thread the height */
+.chat-chips[data-folded="true"] {
+  padding-block: 0 var(--space-1);
+}
+
+/* the label is its own line above the chips, so every row of chips is a row of chips only and runs the full width; after the first answer the
+   folded row drops it (the group keeps its name for assistive tech) */
+.chat-chips-label {
+  flex: 1 0 100%;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+}
+
+.chat-chips[data-folded="true"] .chat-chips-label {
+  display: none;
+}
+
+/* every chip grows, so each wrapped row runs the full width of the panel: no half-filled row, no empty space on the right */
+.chat-chip {
+  flex: 1 1 auto;
+  text-align: center;
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  background: var(--p3);
+  color: var(--text);
+  border: 0;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--hair);
+  font: inherit;
+  font-size: var(--fs-meta);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.chat-chip-more {
+  font-weight: 600;
+}
+
+/* OWNER-1040: the introduction's example questions sit under its card, one per line, and wrap like text (a file's own names can be long) */
+.chat-examples {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.chat-examples .chat-chip {
+  flex: 0 1 auto;
+  min-height: 32px;
+  height: auto;
+  padding-block: var(--space-1);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.chat-chip:hover {
+  transform: translateY(-1px);
+}
+
+.chat-chip:active {
+  transform: scale(.96);
+}
+
+.chat-chip:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+
+/* OWNER-1034 B: the recorded answers, a list at the end of the thread (the foot band does not grow; only the thread scrolls). It is as wide as the thread's
+   text column, the heading is the chips' label (quiet, small, on its own line) and each row is a chip in the chips' own colours and ring, but one to a line and
+   set from the start of the line, since a question is read, not tapped like a word. The heading lies on the brand field, so it has the soft backing above. */
+.chat-recorded {
+  align-self: stretch;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.chat-recorded-h {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  font-weight: 400;
+}
+
+.chat-recorded-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chat-recorded-row {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--p3);
+  color: var(--text);
+  border: 0;
+  border-radius: var(--radius-control);
+  box-shadow: inset 0 0 0 1px var(--hair);
+  font: inherit;
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  text-align: start;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.chat-recorded-row:hover {
+  transform: translateY(-1px);
+}
+
+.chat-recorded-row:active {
+  transform: scale(.98);
+}
+
+.chat-recorded-row:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+
+.chat-recorded-row:disabled {
+  cursor: default;
+  transform: none;
+}
+
+/* the dock: full width at the foot of the panel, with no plate behind the field (RV25): the field sits on the panel as the hero field sits
+   on the page. The room around the field holds the soft shadows and the 2 px ring with its 2 px offset: 22 px on every side (RV25-T1: the
+   bottom was 14 px, so at 1366x657 the raised shadow sat tight to the panel edge). */
+.ask-dock.chat-dock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: calc(var(--space-5) + 2px);
+  background: none;
+}
+
+.chat-text {
+  text-overflow: ellipsis;
+}
+
+/* the cap message is longer than the question hint: set it a size down so it fits a narrow field whole */
+.chat-field[data-state="disabled"] .chat-text::placeholder {
+  font-size: var(--fs-meta);
+  color: var(--muted);
+}
+
+.chat-field {
+  /* the knob inset: the hero's own formula on the shared tokens (landing.css --ask-pad), 8 px */
+  --chat-pad: calc((var(--input-height) - var(--input-btn)) / 2);
+  gap: var(--space-2);
+}
+
+/* the disabled field (the cap, or no AI on the page): the same raised field as the hero (RV25), the reason in words in --muted (no opacity
+   trick); the input, the knobs and the not-allowed cursor say it is off */
+.ask-box.chat-field[data-state="disabled"] {
+  background: var(--input-bg-off);
+}
+
+/* the field shows its ring on the wrapper (ask.css); a ring on a button inside it is enough then, so there is never a ring in a ring */
+.chat-field:focus-within:has(.chat-btn:focus-visible)::after {
+  opacity: 0;
+}
+
+.chat-note,
+.chat-allowance {
+  margin: 0;
+  text-align: center;
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+.chat-note {
+  color: var(--text);
+}
+
+.chat-allowance {
+  color: var(--muted);
+}
+
+/* at the cap: in the primary text colour and heavier, never a lowered opacity */
+.chat-allowance[data-at-cap="true"] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ---- the meta row under the field: the meter on the right ---- */
+.chat-meta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+/* ---- the allowance meter: ten segments that fill with the real count. The bar is decoration; the words say the number. ---- */
+.chat-meter {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.chat-meter-track {
+  display: flex;
+  gap: var(--space-1);
+  flex: none;
+}
+
+.chat-meter-seg {
+  --chat-fill: 0; /* the markup sets the real share of this segment, 0 to 1 */
+  display: block;
+  width: var(--space-4);
+  height: var(--space-2);
+  overflow: hidden;
+  background: color-mix(in srgb, var(--muted) 28%, var(--input-dock));
+  border-radius: var(--radius-xs);
+}
+
+.chat-meter-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--focus);
+  border-radius: inherit;
+  transform: scaleX(var(--chat-fill));
+  transform-origin: left center;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.chat-meter[data-at-cap="true"] .chat-meter-fill {
+  background: var(--danger);
+}
+
+/* ---- the mic and the send button: five states each (rest, hover, press, focus, disabled), plus the sending press ---- */
+.chat-btn {
+  position: relative;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: var(--input-btn);
+  height: var(--input-btn);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-round);
+  font: inherit;
+  cursor: pointer;
+  outline: 1px solid transparent; /* forced colours turns this into a real edge */
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.chat-btn:hover {
+  transform: scale(1.04);
+}
+
+.chat-btn:active,
+.chat-field[data-state="sending"] .chat-send {
+  transform: scale(.97);
+}
+
+.chat-btn:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+
+.chat-btn:disabled {
+  cursor: not-allowed;
+  transform: none;
+}
+
+.chat-icon {
+  display: block;
+  pointer-events: none;
+}
+
+/* violet is the mic, the chain and the focus ring; the send button is never violet. The mic is a violet ICON on a knob of the field's own
+   colour, not a violet fill. The send button is solid (armed). Sending keeps it solid and pressed in until the answer starts. */
+.chat-mic {
+  background: var(--input-bg);
+  color: var(--input-mic-ink);
+}
+
+.chat-mic:disabled {
+  background: var(--input-bg-off);
+  color: var(--faint);
+}
+
+.chat-send {
+  background: var(--input-send-bg);
+  color: var(--input-send-ink);
+}
+
+/* quiet while the field is empty: the same knob in the field's colour, still reachable */
+.chat-send[aria-disabled="true"] {
+  background: var(--input-idle-bg);
+  color: var(--input-idle-ink);
+  cursor: default;
+}
+
+.chat-send:disabled {
+  background: var(--input-bg-off);
+  color: var(--faint);
+}
+
+/* the mic is listening: a steady ring (::after) sits just off the button, so listening is visible with or without motion.
+   A second ring (::before) breathes out from it where motion is allowed, so the steady ring never blinks off. */
+.chat-mic::before,
+.chat-mic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  outline: var(--focus-width) solid var(--live-strong);
+  outline-offset: var(--focus-offset);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chat-field[data-listening="true"] .chat-mic::after {
+  opacity: 1;
+}
+
+/* on top of the steady ring, a second ring breathes out. Only where motion is allowed; reduced motion keeps the steady ring. */
+@media (prefers-reduced-motion: no-preference) {
+  .chat-field[data-listening="true"] .chat-mic::before {
+    animation: chat-listen var(--cycle-calm) var(--ease-out) infinite;
+  }
+}
+
+/* the thinking row breathes and the caption fades up as the cards build in, only where motion is allowed (reduced motion shows the final state) */
+@media (prefers-reduced-motion: no-preference) {
+  .chat-skel {
+    animation: chat-skel var(--cycle-calm) var(--ease-standard) infinite;
+  }
+
+  .chat-skel:nth-child(2) {
+    animation-delay: var(--stagger-card);
+  }
+
+  .chat-skel:nth-child(3) {
+    animation-delay: calc(var(--stagger-card) * 2);
+  }
+
+  .chat-caption {
+    animation: chat-caption var(--dur-build) var(--ease-out) backwards;
+  }
+}
+
+@keyframes chat-skel {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .45; }
+}
+
+@keyframes chat-caption {
+  from { opacity: 0; transform: translateY(var(--build-rise)); }
+}
+
+@keyframes chat-listen {
+  0% { opacity: .9; transform: scale(1); }
+  45%, 100% { opacity: 0; transform: scale(1.5); }
+}
+
+/* ---- the neumorphic look (round 2, option 2, picked by the owner). Shadows swap at once; only opacity and transform ever move. ----
+   --chat-edge is nothing by default (the look is shadow only). The system contrast preference sets it to a 1 px line. */
+.chat-field[data-input-style="neumorphic"] {
+  --chat-edge: inset 0 0 0 0 transparent;
+}
+
+/* the field, the hero's (RV25): 52 px high, the round send knob inside it the same 8 px from the top, the right and the bottom, 18 px
+   radius, 20 px of room before the text; the knobs sit 8 px apart (the .chat-field gap). Raised at rest in every state, as the hero field,
+   pressed in on focus (the theme ring comes on with it, see ask.css) */
+.ask-box.chat-field[data-input-style="neumorphic"] {
+  height: var(--input-height);
+  padding: 0 var(--chat-pad) 0 var(--space-5);
+  border-radius: var(--input-radius);
+  box-shadow: var(--chat-edge), var(--input-shadow);
+}
+
+.ask-box.chat-field[data-input-style="neumorphic"]:focus-within {
+  box-shadow: var(--chat-edge), var(--input-shadow-focus);
+}
+
+/* the knobs: raised at rest, pressed in on press, the armed send button pressed in darker */
+.chat-field[data-input-style="neumorphic"] .chat-btn {
+  box-shadow: var(--chat-edge), var(--input-btn-shadow);
+}
+
+.chat-field[data-input-style="neumorphic"] .chat-btn:active {
+  box-shadow: var(--chat-edge), var(--input-btn-press);
+}
+
+.chat-field[data-input-style="neumorphic"] .chat-send:active {
+  box-shadow: var(--chat-edge), var(--input-btn-press-solid);
+}
+
+.chat-field[data-input-style="neumorphic"][data-state="sending"] .chat-send {
+  box-shadow: var(--chat-edge), var(--input-btn-press-solid);
+}
+
+.chat-field[data-input-style="neumorphic"] .chat-send[aria-disabled="true"]:active {
+  box-shadow: var(--chat-edge), var(--input-btn-press);
+}
+
+/* More contrast brings back a real 1 px edge on the field and the knobs. */
+@media (prefers-contrast: more) {
+  .chat-field[data-input-style="neumorphic"] {
+    --chat-edge: inset 0 0 0 1px var(--input-border-more);
+  }
+}
+
+/* forced colours: the browser drops box-shadow itself, so no rule here sets it on the knobs; every edge is a system-colour outline or border */
+@media (forced-colors: active) {
+  .chat-key-btn,
+  .chat-keygate-add,
+  .chat-keydlg-btn {
+    border: 1px solid ButtonText;
+  }
+  .chat-keydlg,
+  .chat-keydlg-field {
+    border: 1px solid CanvasText;
+  }
+  .ask-box.chat-field {
+    outline: 1px solid CanvasText;
+    box-shadow: none;
+  }
+  .ask-box.chat-field::after {
+    outline-color: Highlight;
+  }
+  .chat-field .chat-btn {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 1px solid ButtonText;
+  }
+  .chat-field .chat-btn:disabled {
+    color: GrayText;
+    border-color: GrayText;
+  }
+  .chat-field[data-state="disabled"] .chat-text::placeholder {
+    color: GrayText;
+  }
+  .chat-btn:focus-visible {
+    outline-color: Highlight;
+  }
+  .chat-meter-seg {
+    background: Canvas;
+    outline: 1px solid CanvasText;
+  }
+  .chat-meter-fill {
+    background: Highlight;
+  }
+  .chat-voice-pop {
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+  .chat-voice-pop::after {
+    background: Canvas;
+    border-color: CanvasText;
+  }
+  .chat-voice-pop .chat-pop-btn {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 1px solid ButtonText;
+  }
+  .chat-voice-pop .chat-pop-btn:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+/* ---- the voice consent popover (RV11): rises from the mic button, above the field, over the thread. It is a child of the field (the one
+   positioned box), so it sits on the field's right edge with the caret over the mic: the field's right padding is --chat-pad (8 px, the
+   hero's inset, RV25), then the send knob, an 8 px gap, then the mic, so the mic's centre is 8 + 36 + 8 + 18 from that edge (pinned in voiceConsent.test.tsx). Colours are the theme's: --p2 card, --text, the send knob's colours for "Turn on". ---- */
+.chat-voice-pop {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + var(--space-3));
+  z-index: 2;
+  box-sizing: border-box;
+  width: min(300px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--p2);
+  color: var(--text);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-float);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  outline: 1px solid transparent; /* forced colours turns this into a real edge */
+}
+
+.chat-voice-pop:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+
+/* the caret: a small square turned 45 degrees, in the card's colour, pointing down at the mic */
+.chat-voice-pop::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  right: calc(var(--chat-pad) + var(--input-btn) + var(--space-2) + var(--input-btn) / 2 - 6px);
+  width: 12px;
+  height: 12px;
+  background: var(--p2);
+  border-right: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  transform: rotate(45deg);
+}
+
+.chat-voice-title,
+.chat-voice-text {
+  margin: 0;
+}
+
+.chat-voice-title {
+  font-weight: 600;
+  font-size: var(--fs-body);
+}
+
+.chat-voice-actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.chat-pop-btn {
+  flex: 1 1 0;
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-control);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  outline: 1px solid transparent;
+}
+
+.chat-pop-on {
+  background: var(--input-send-bg);
+  color: var(--input-send-ink);
+}
+
+.chat-pop-cancel {
+  background: transparent;
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+.chat-pop-btn:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+
+/* the rise: opacity and a short lift, only where motion is allowed. Under reduced motion it simply appears. */
+@keyframes chat-voice-rise {
+  from { opacity: 0; transform: translateY(var(--space-2)); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chat-voice-pop {
+    animation: chat-voice-rise var(--dur-base) var(--ease-out);
+  }
+}

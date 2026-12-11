@@ -1,0 +1,918 @@
+{
+ "format": "veil-gallery-1041/1",
+ "note": "OWNER-1041 gallery fixture. Hand-written scripted turns for the mocked model: they test the drawing, the binder and the page builders, not the model. Tool results are not recorded: the real tools run on the real engine in the tab. The turns follow the 1041 design (section 1) and need the merged candidate (company_profile with focus, the facts and compare spec blocks). Names and ids come from Relate CLI read-only queries (see each file's queries). Type 13 (chart) needs the breakdown tool and the bars spec block of the agent lane; each chart shot carries the bars it must draw (label and value, Others marked), the Relate CLI rows of U2-CHART-QUESTIONS.json C01 (demo, counts) and C08 (upload, shares), and the gallery checks the drawn labels and figures against them.",
+ "key": "test-fake-key-not-real-gallery",
+ "matrix": {
+  "themes": [
+   "light",
+   "dark"
+  ],
+  "files": [
+   "demo",
+   "upload"
+  ],
+  "shots": 48
+ },
+ "files": {
+  "demo": {
+   "label": "demo data (the default page data)",
+   "file": null,
+   "source": "web/public/data/demo/relate-demo.rl",
+   "queries": [
+    "RELATE_TELEMETRY=off relate query --database web/public/data/demo/relate-demo.rl --read-only --jsonl 'MATCH (c:Company) WHERE c.name IN [\"Lark Labs Ltd\",\"Pine Health Ltd\",\"Brindle Property Ltd\",\"Ivy Media Ltd\"] RETURN c.id AS id, c.name AS name ORDER BY name'",
+    "RELATE_TELEMETRY=off relate query --database web/public/data/demo/relate-demo.rl --read-only --jsonl 'MATCH (p:Person)-[r:CONTROLS]->(c:Company) RETURN p.id AS id, p.display AS name, count(c) AS held ORDER BY held DESC, name LIMIT 4'"
+   ],
+   "ids": {
+    "Lark Labs Ltd": "c:ZZ030396",
+    "Pine Health Ltd": "c:ZZ030633",
+    "Brindle Property Ltd": "c:ZZ030010",
+    "Ivy Media Ltd": "c:ZZ031239",
+    "Ostrel B.": "p:W0001"
+   },
+   "kinds": {
+    "Lark Labs Ltd": "Company",
+    "Pine Health Ltd": "Company",
+    "Brindle Property Ltd": "Company",
+    "Ivy Media Ltd": "Company",
+    "Ostrel B.": "Person"
+   }
+  },
+  "upload": {
+   "label": "Upload your .rl file: samples/second-demo.rl",
+   "file": "samples/second-demo.rl",
+   "source": "samples/second-demo.rl",
+   "queries": [
+    "RELATE_TELEMETRY=off relate query --database samples/second-demo.rl --read-only --jsonl 'MATCH (a)-[:CONTROLS]->(b)-[:CONTROLS]->(c:Company) RETURN c.id AS id, c.name AS name, count(*) AS two ORDER BY two DESC, name LIMIT 6'",
+    "RELATE_TELEMETRY=off relate query --database samples/second-demo.rl --read-only --jsonl 'MATCH (c:Company)-[:CONTROLS*2..6]->(c) RETURN c.id AS id, c.name AS name LIMIT 5'",
+    "RELATE_TELEMETRY=off relate query --database samples/second-demo.rl --read-only --jsonl 'MATCH (c:Company) WHERE c.name IN [\"Dunmarrow Freight Ltd\",\"Harnsey Freight Ltd\",\"Tarnholt Marine Group Plc\",\"Colbrenn Quay Property Ltd\"] RETURN c.id AS id, c.name AS name ORDER BY name'",
+    "RELATE_TELEMETRY=off relate query --database samples/second-demo.rl --read-only --jsonl 'MATCH (p:Person)-[r:CONTROLS]->(c:Company) RETURN p.id AS id, p.display AS name, count(c) AS held ORDER BY held DESC, name LIMIT 4'"
+   ],
+   "ids": {
+    "Dunmarrow Freight Ltd": "c:ZZ072460",
+    "Harnsey Freight Ltd": "c:ZZ072468",
+    "Tarnholt Marine Group Plc": "c:ZZ070001",
+    "Colbrenn Quay Property Ltd": "c:ZZ070009",
+    "Dunvarrow M.": "p:V0001"
+   },
+   "kinds": {
+    "Dunmarrow Freight Ltd": "Company",
+    "Harnsey Freight Ltd": "Company",
+    "Tarnholt Marine Group Plc": "Company",
+    "Colbrenn Quay Property Ltd": "Company",
+    "Dunvarrow M.": "Person"
+   }
+  }
+ },
+ "examples": {
+  "demo": [
+   "Who controls Brindle Property Ltd?",
+   "What red flags does Ivy Media Ltd have?",
+   "Tell me everything about Lark Labs Ltd"
+  ],
+  "upload": [
+   "Who controls Dunmarrow Freight Ltd?",
+   "What red flags does Colbrenn Quay Property Ltd have?",
+   "Tell me everything about Dunmarrow Freight Ltd"
+  ]
+ },
+ "typos": {
+  "demo": {
+   "typed": "Brindel Property",
+   "meant": "Brindle Property Ltd"
+  },
+  "upload": {
+   "typed": "Dunmarow Freight",
+   "meant": "Dunmarrow Freight Ltd"
+  }
+ },
+ "types": [
+  {
+   "n": "01",
+   "slug": "lookup",
+   "title": "Lookup",
+   "shots": {
+    "demo": {
+     "question": "When was Lark Labs Ltd incorporated?",
+     "turns": [
+      {
+       "tool": {
+        "name": "find_anyone",
+        "input": {
+         "q": "Lark Labs Ltd"
+        }
+       }
+      },
+      {
+       "tool": {
+        "name": "company_view",
+        "input": {
+         "id": "c:ZZ030396"
+        }
+       }
+      },
+      {
+       "present": {
+        "v": 1,
+        "lead": {
+         "t": "Lark Labs Ltd was incorporated on {0}.",
+         "s": [
+          "r2.profile.incorporated"
+         ]
+        },
+        "blocks": [
+         {
+          "k": "facts",
+          "r": "r2"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "upload": {
+     "question": "When was Tarnholt Marine Group Plc incorporated?",
+     "turns": [
+      {
+       "tool": {
+        "name": "find_anyone",
+        "input": {
+         "q": "Tarnholt Marine Group Plc"
+        }
+       }
+      },
+      {
+       "tool": {
+        "name": "company_view",
+        "input": {
+         "id": "c:ZZ070001"
+        }
+       }
+      },
+      {
+       "present": {
+        "v": 1,
+        "lead": {
+         "t": "Tarnholt Marine Group Plc was incorporated on {0}.",
+         "s": [
+          "r2.profile.incorporated"
+         ]
+        },
+        "blocks": [
+         {
+          "k": "facts",
+          "r": "r2"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": "02",
+   "slug": "who-controls",
+   "title": "Who controls (chain)",
+   "shots": {
+    "demo": {
+     "question": "Who controls Brindle Property Ltd?",
+     "turns": [
+      {
+       "tool": {
+        "name": "find_anyone",
+        "input": {
+         "q": "Brindle Property Ltd"
+        }
+       }
+      },
+      {
+       "tool": {
+        "name": "owners_of",
+        "input": {
+         "id": "c:ZZ030010",
+         "max_depth": 8
+        }
+       }
+      },
+      {
+       "present": {
+        "v": 1,
+        "lead": {
+         "t": "Brindle Property Ltd is controlled by {0}.",
+         "s": [
+          "r2.1.who"
+         ]
+        },
+        "saved": "r2"
+       }
+      }
+     ]
+    },
+    "upload": {
+     "question": "Who controls Dunmarrow Freight Ltd?",
+     "turns": [
+      {
+       "tool": {
+        "name": "find_anyone",
+        "input": {
+         "q": "Dunmarrow Freight Ltd"
+        }
+       }
+      },
+      {
+       "tool": {
+        "name": "owners_of",
+        "input": {
+         "id": "c:ZZ072460",
+         "max_depth": 8
+        }
+       }
+      },
+      {
+       "present": {
+        "v": 1,
+        "lead": {
+         "t": "Dunmarrow Freight Ltd is controlled by {0}.",
+         "s": [
+          "r2.1.who"
+         ]
+        },
+        "saved": "r2"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": "03",
+   "slug": "compare",
+   "title": "Compare",
+   "shots": {
+    "demo": {
+     "question": "Compare Lark Labs Ltd and Pine Health Ltd",
+     "turns": [
+      {
+       "tool": {
+        "name": "find_anyone",
+        "input": {
+         "q": "Lark Labs Ltd"
+        }
+       }
+      },
+      {
+       "tool": {
+        "name": "find_anyone",
+        "input": {
+         "q": "Pine Health Ltd"
+        }
+       }
+      },
+      {
+       "tool": {
+        "name": "company_view",
+        "input": {
+         "id": "c:ZZ030396"
+        }
+       }
+      },
+      {
+       "tool": {
+        "name": "company_view",
+        "input": {
+         "id": "c:ZZ030633"
+        }
+       }
+      },
+      {
+       "present": {
+        "v": 1,
+        "lead": {
+         "t": "Here is how Lark Labs Ltd and Pine Health Ltd compare.",
+         "s": []
+        },
+        "blocks": [
+         {
+          "k": "compare",
+          "a": "r3",
+          "b": "r4"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "upload": {
+     "question": "Compare Dunmarrow Freight Ltd and Harnsey Freight Ltd",
+     "turns": [
+      {
+       "tool": {
+        "name": "find_anyone",
+        "input": {
+         "q": "Dunmarrow Freight Ltd"
+        }
+       }
+      },
+      {
+       "tool": {
+        "name": "find_anyone",
+        "input": {
+         "q": "Harnsey Freight Ltd"
+        }
+       }
+      },
+      {
+       "tool": {
+        "name": "company_view",
+        "input": {
+         "id": "c:ZZ072460"
+        }
+       }
+      },
+      {
+       "tool": {
+        "name": "company_view",
+        "input": {
+         "id": "c:ZZ072468"
+        }
+       }
+      },
+      {
+       "present": {
+        "v": 1,
+        "lead": {
+         "t": "Here is how Dunmarrow Freight Ltd and Harnsey Freight Ltd compare.",
+         "s": []
+        },
+        "blocks": [
+         {
+          "k": "compare",
+          "a": "r3",
+          "b": "r4"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": "04",
+   "slug": "count-rank",
+   "title": "Count and rank",
+   "shots": {
+    "demo": {
+     "question": "Which owners hold the most companies?",
+     "turns": [
+      {
+       "tool": {
+        "name": "top_owners",
+        "input": {
+         "k": 10
+        }
+       }
+      },
+      {
+       "present": {
+        "v": 1,
+        "lead": {
+         "t": "{0} holds the most companies, with {1}.",
+         "s": [
+          "r1.1.name",
+          "r1.1.held"
+         ]
+        },
+        "blocks": [
+         {
+          "k": "stat",
+          "v": "r1.total",
+          "label": "owners ranked"
+         },
+         {
+          "k": "ranked",
+          "r": "r1",
+          "name": "name",
+          "value": "held",
+          "top": 10
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "upload": {
+     "question": "Which owners hold the most companies?",
+     "turns": [
+      {
+       "tool": {
+        "name": "top_owners",
+        "input": {
+         "k": 10
+        }
+       }
+      },
+      {
+       "present": {
+        "v": 1,
+        "lead": {
+         "t": "{0} holds the most companies, with {1}.",
+         "s": [
+          "r1.1.name",
+          "r1.1.held"
+         ]
+        },
+        "blocks": [
+         {
+          "k": "stat",
+          "v": "r1.total",
+          "label": "owners ranked"
+         },
+         {
+          "k": "ranked",
+          "r": "r1",
+          "name": "name",
+          "value": "held",
+          "top": 10
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": "05",
+   "slug": "red-flags",
+   "title": "Red flags",
+   "shots": {
+    "demo": {
+     "question": "What red flags does Ivy Media Ltd have?",
+     "turns": [
+      {
+       "tool": {
+        "name": "find_anyone",
+        "input": {
+         "q": "Ivy Media Ltd"
+        }
+       }
+      },
+      {
+       "tool": {
+        "name": "company_profile",
+        "input": {
+         "id": "c:ZZ031239",
+         "focus": "flags"
+        }
+       }
+      },
+      {
+       "text": "Done."
+      }
+     ]
+    },
+    "upload": {
+     "question": "What red flags does Colbrenn Quay Property Ltd have?",
+     "turns": [
+      {
+       "tool": {
+        "name": "find_anyone",
+        "input": {
+         "q": "Colbrenn Quay Property Ltd"
+        }
+       }
+      },
+      {
+       "tool": {
+        "name": "company_profile",
+        "input": {
+         "id": "c:ZZ070009",
+         "focus": "flags"
+        }
+       }
+      },
+      {
+       "text": "Done."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": "06",
+   "slug": "person-end",
+   "title": "Person end",
+   "shots": {
+    "demo": {
+     "question": "What does Ostrel B. hold?",
+     "turns": [
+      {
+       "tool": {
+        "name": "find_anyone",
+        "input": {
+         "q": "Ostrel B."
+        }
+       }
+      },
+      {
+       "tool": {
+        "name": "owner_view",
+        "input": {
+         "id": "p:W0001"
+        }
+       }
+      },
+      {
+       "present": {
+        "v": 1,
+        "lead": {
+         "t": "Ostrel B. holds {0} companies.",
+         "s": [
+          "r2.total"
+         ]
+        },
+        "blocks": [
+         {
+          "k": "owner",
+          "r": "r2"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "upload": {
+     "question": "What does Dunvarrow M. hold?",
+     "turns": [
+      {
+       "tool": {
+        "name": "find_anyone",
+        "input": {
+         "q": "Dunvarrow M."
+        }
+       }
+      },
+      {
+       "tool": {
+        "name": "owner_view",
+        "input": {
+         "id": "p:V0001"
+        }
+       }
+      },
+      {
+       "present": {
+        "v": 1,
+        "lead": {
+         "t": "Dunvarrow M. holds {0} companies.",
+         "s": [
+          "r2.total"
+         ]
+        },
+        "blocks": [
+         {
+          "k": "owner",
+          "r": "r2"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": "07",
+   "slug": "overview",
+   "title": "Overview",
+   "shots": {
+    "demo": {
+     "question": "Tell me everything about Lark Labs Ltd",
+     "turns": [
+      {
+       "tool": {
+        "name": "find_anyone",
+        "input": {
+         "q": "Lark Labs Ltd"
+        }
+       }
+      },
+      {
+       "tool": {
+        "name": "company_profile",
+        "input": {
+         "id": "c:ZZ030396"
+        }
+       }
+      },
+      {
+       "text": "Done."
+      }
+     ]
+    },
+    "upload": {
+     "question": "Tell me everything about Dunmarrow Freight Ltd",
+     "turns": [
+      {
+       "tool": {
+        "name": "find_anyone",
+        "input": {
+         "q": "Dunmarrow Freight Ltd"
+        }
+       }
+      },
+      {
+       "tool": {
+        "name": "company_profile",
+        "input": {
+         "id": "c:ZZ072460"
+        }
+       }
+      },
+      {
+       "text": "Done."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": "08",
+   "slug": "identity",
+   "title": "Identity",
+   "shots": {
+    "demo": {
+     "question": "Who are you?",
+     "turns": []
+    },
+    "upload": {
+     "question": "Who are you?",
+     "turns": []
+    }
+   }
+  },
+  {
+   "n": "09",
+   "slug": "refusal",
+   "title": "Refusal",
+   "shots": {
+    "demo": {
+     "question": "What is the weather in Rabat?",
+     "turns": []
+    },
+    "upload": {
+     "question": "What is the weather in Rabat?",
+     "turns": []
+    }
+   }
+  },
+  {
+   "n": "10",
+   "slug": "typo",
+   "title": "Typo",
+   "shots": {
+    "demo": {
+     "question": "Who controls Brindel Property?",
+     "turns": [
+      {
+       "tool": {
+        "name": "find_anyone",
+        "input": {
+         "q": "Brindel Property"
+        }
+       }
+      },
+      {
+       "text": "I could not find Brindel Property."
+      }
+     ]
+    },
+    "upload": {
+     "question": "Who controls Dunmarow Freight?",
+     "turns": [
+      {
+       "tool": {
+        "name": "find_anyone",
+        "input": {
+         "q": "Dunmarow Freight"
+        }
+       }
+      },
+      {
+       "text": "I could not find Dunmarow Freight."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": "11",
+   "slug": "french",
+   "title": "French",
+   "shots": {
+    "demo": {
+     "question": "Qui contrôle Brindle Property Ltd ?",
+     "turns": [
+      {
+       "tool": {
+        "name": "find_anyone",
+        "input": {
+         "q": "Brindle Property Ltd"
+        }
+       }
+      },
+      {
+       "tool": {
+        "name": "owners_of",
+        "input": {
+         "id": "c:ZZ030010",
+         "max_depth": 8
+        }
+       }
+      },
+      {
+       "present": {
+        "v": 1,
+        "lead": {
+         "t": "Brindle Property Ltd is controlled by {0}.",
+         "s": [
+          "r2.1.who"
+         ]
+        },
+        "saved": "r2"
+       }
+      }
+     ]
+    },
+    "upload": {
+     "question": "Qui contrôle Dunmarrow Freight Ltd ?",
+     "turns": [
+      {
+       "tool": {
+        "name": "find_anyone",
+        "input": {
+         "q": "Dunmarrow Freight Ltd"
+        }
+       }
+      },
+      {
+       "tool": {
+        "name": "owners_of",
+        "input": {
+         "id": "c:ZZ072460",
+         "max_depth": 8
+        }
+       }
+      },
+      {
+       "present": {
+        "v": 1,
+        "lead": {
+         "t": "Dunmarrow Freight Ltd is controlled by {0}.",
+         "s": [
+          "r2.1.who"
+         ]
+        },
+        "saved": "r2"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": "13",
+   "slug": "chart",
+   "title": "Chart",
+   "shots": {
+    "demo": {
+     "question": "Show me a chart of companies by amount held outside the UK",
+     "bars": {
+      "source": "reports/U2-CHART-QUESTIONS.json C01 (Relate CLI, read only)",
+      "mode": "count",
+      "whole": null,
+      "items": [
+       {
+        "label": "United States",
+        "value": 42
+       },
+       {
+        "label": "Germany",
+        "value": 7
+       },
+       {
+        "label": "Luxembourg",
+        "value": 7
+       },
+       {
+        "label": "Cayman Islands",
+        "value": 5
+       },
+       {
+        "label": "Switzerland",
+        "value": 5
+       },
+       {
+        "label": "British Virgin Islands",
+        "value": 3
+       },
+       {
+        "label": "Netherlands",
+        "value": 3
+       },
+       {
+        "label": "United Arab Emirates",
+        "value": 3
+       },
+       {
+        "label": "Others (9 places)",
+        "value": 13,
+        "others": true
+       }
+      ]
+     },
+     "turns": [
+      {
+       "tool": {
+        "name": "breakdown",
+        "input": {
+         "by": "country"
+        }
+       }
+      },
+      {
+       "present": {
+        "v": 1,
+        "lead": {
+         "t": "{0} holds the most companies from outside the UK: {1}.",
+         "s": [
+          "r1.1.group",
+          "r1.1.companies"
+         ]
+        },
+        "blocks": [
+         {
+          "k": "bars",
+          "r": "r1"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "upload": {
+     "question": "Graphique des sociétés par statut, en pourcentage",
+     "bars": {
+      "source": "reports/U2-CHART-QUESTIONS.json C08 (Relate CLI, read only)",
+      "mode": "share",
+      "whole": 647,
+      "items": [
+       {
+        "label": "Active",
+        "value": 589
+       },
+       {
+        "label": "Dissolved",
+        "value": 29
+       },
+       {
+        "label": "Liquidation",
+        "value": 29
+       }
+      ]
+     },
+     "turns": [
+      {
+       "tool": {
+        "name": "breakdown",
+        "input": {
+         "by": "status"
+        }
+       }
+      },
+      {
+       "present": {
+        "v": 1,
+        "lead": {
+         "t": "{0} is the most common filed status in this file, with {1} companies.",
+         "s": [
+          "r1.1.group",
+          "r1.1.companies"
+         ]
+        },
+        "blocks": [
+         {
+          "k": "bars",
+          "r": "r1",
+          "as": "share"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

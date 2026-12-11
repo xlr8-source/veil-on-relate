@@ -1,0 +1,217 @@
+/* The graph and chat share the viewport below the site header. The side panel (Ask and Trace) is ONE fixed width, a quarter of the window, never under 21rem (336 px)
+   nor over 32rem (512 px): the same in both modes, with no divider (owner #987, replacing the draggable divider of #586 and the report view's equal halves). The reader may drag the
+   panel's edge (OWNER-1025, PanelEdge.tsx), which overrides --panel-w inline. */
+.explore {
+  --explore-ground: var(--ground);
+  --panel-w: clamp(21rem, 25vw, 32rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--panel-w);
+  grid-template-rows: minmax(0, 1fr);
+  column-gap: var(--space-4);
+  min-height: 0;
+  padding: 0 var(--space-4);
+}
+.explore[data-chat="closed"] { grid-template-columns: minmax(0, 1fr) 0; }
+/* The page is its own stacking context above 900 px. Only the panels carry decorative nodes (D-58: none on the page ground round them).
+   On a phone it is not, so the sheet and scrim stay free to paint above the sticky header. */
+@media not all and (max-width: 900px) { .explore { position: relative; isolation: isolate; } }
+
+/* The panel's text backings and bands share the workspace colour. The phone sheet stays
+   opaque because it slides over the graph. */
+.shell[data-page="explore"] .explore-chat { --explore-panel-ground: var(--explore-ground); }
+.shell[data-page="explore"] .explore-sheet { --explore-panel-ground: var(--p1); }
+.shell[data-page="explore"] .chat-panel {
+  background: transparent;
+  box-shadow: none;
+}
+.shell[data-page="explore"] :is(.mode-head, .chat-foot, .relate-picker) {
+  background: var(--explore-panel-ground);
+}
+.shell[data-page="explore"] :is(.chat-answer > .chat-kicker, .chat-caption, .chat-welcome, .relate-empty p, .relate-more) {
+  background: var(--explore-panel-ground);
+  box-shadow: 0 0 0 2px var(--explore-panel-ground), 0 0 var(--space-3) var(--space-1) var(--explore-panel-ground);
+}
+.shell[data-page="explore"] :is(.chat-answer, .relate-results) .gu-card {
+  background: var(--explore-panel-ground);
+  box-shadow: inset 0 1px var(--hair);
+}
+.shell[data-page="explore"] .chat-answer .gu-code {
+  background: transparent;
+  box-shadow: none;
+}
+
+/* the page's one heading: read by screen readers and the target of focus after a question arrives from the Landing, never drawn */
+.explore-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.explore-title:focus { outline: none; }
+
+/* The toolbar labels fold by the graph width. File progress and errors can wrap below the controls. */
+.explore-stage-head { position: absolute; z-index: 4; inset: 0 0 auto; min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); padding: 4px var(--space-3); pointer-events: none; container-type: inline-size; }
+.explore-stage-head > * { pointer-events: auto; }
+.explore-stage-head .explore-tabs { margin-right: 0; }
+/* the switch: a segmented pair, the open tab filled. 32 px tall (the bar's own height), 44 px on touch and on a phone. */
+.explore-tabs { display: inline-flex; flex: none; gap: 2px; margin-right: var(--space-3); padding: 2px; border-radius: var(--radius-control); background: var(--p1); box-shadow: var(--elev-1); }
+.explore-tab {
+  position: relative;
+  isolation: isolate;
+  height: 28px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* the hover wash is a layer that fades (opacity only, like the toggle); the open tab is filled and needs none */
+.explore-tab::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--live-soft); opacity: 0; transition: opacity var(--dur-fast) var(--ease-standard); }
+.explore-tab:hover { color: var(--text); }
+.explore-tab:hover::before { opacity: 1; }
+.explore-tab[aria-selected="true"]:hover { color: var(--on-live-strong); }
+.explore-tab[aria-selected="true"]::before { opacity: 0; }
+.explore-tab[aria-selected="true"] { background: var(--live-strong); color: var(--on-live-strong); }
+.explore-tab:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+@media (pointer: coarse) { .explore-tab { height: 40px; } }
+/* forced colours drop the strong pair (the text colour would be forced to CanvasText on Highlight): pin the system pair */
+@media (forced-colors: active) { .explore-tab { border: 1px solid transparent; } .explore-tab[aria-selected="true"] { background: Highlight; color: HighlightText; border-color: Highlight; forced-color-adjust: none; } }
+
+.explore-graph { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+/* The dot grid marks the interactive part of the shared surface. */
+.explore-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  --explore-head: 0px; /* the head's measured height; Explore.tsx sets it inline on this stage, which wins over this default */
+  border-radius: var(--radius-sheet);
+  --graph-stage-ground: var(--explore-ground);
+  background-color: var(--graph-stage-ground);
+  background-image: radial-gradient(var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: left bottom; /* the dots line up from the bottom edge, so the band under the controls (below) carries the same dots */
+  overflow: hidden;
+}
+
+/* Zoomed in, the picture slid under the floating controls (EXPLORE-1K-LABELS-2, Orbit item 3). Above the phone breakpoint a band of the
+   stage's own ground lies over the picture under them: their 44 px (a 36 px button in a group padded 4 px each side) and their 16 px from the
+   bottom edge, fading in over the 16 px of air above them. Under the controls and the node card. A band over the picture, not a
+   mask on it: a mask on the WebGL stage re-composites the whole stage every frame (1k settled 6 to 36% slower under software GL). The labels
+   keep out of the whole strip (sigmaRenderer placeNames); at rest the camera fit keeps every node above it. A phone has no bar over its stage. */
+@media not all and (max-width: 40rem) {
+  .explore-stage .graph-panel:has(> .graph-controls)::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    z-index: 1;
+    height: calc(2 * var(--space-4) + 44px);
+    pointer-events: none;
+    background-color: var(--graph-stage-ground);
+    background-image: radial-gradient(var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-position: left bottom;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, currentColor var(--space-4));
+    mask-image: linear-gradient(to bottom, transparent, currentColor var(--space-4));
+  }
+  .shell[data-page="explore"] :is(.gc-group, .gc-size, .gc-run, .gc-count) {
+    box-shadow: none;
+    background: transparent;
+  }
+}
+
+.explore-chat { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+@media (min-width: 901px) {
+  .explore[data-chat="open"] .explore-chat { border-inline-start: 1px solid var(--hair); }
+}
+@media (prefers-contrast: more) and (min-width: 901px) {
+  .explore[data-chat="open"] .explore-chat { border-inline-start-color: var(--edge); }
+}
+.explore-chat-panel { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.explore-chat-panel[hidden] { display: none; }
+/* one panel per mode, both mounted; the idle one is hidden. Showing one fades it in after a switch (never on the first view). */
+/* relative: a positioned box for what a panel lays inside it (the chat's own decoration takes the chat's body, chat.css, MODE-PANELS) */
+.explore-mode-panel { position: relative; display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.explore-mode-panel[hidden] { display: none; }
+.explore-ask-file-note { margin: 0; padding: var(--space-2) var(--space-3); color: var(--muted); font-size: var(--fs-meta); line-height: var(--lh-meta); text-wrap: pretty; }
+.explore[data-switched] .explore-mode-panel:not([hidden]) { animation: explore-panel-in var(--dur-move) var(--ease-standard); }
+@keyframes explore-panel-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .explore[data-switched] .explore-mode-panel:not([hidden]) { animation: none; } }
+/* Trace is the ownership report (relate/report): it draws itself, with no decoration field (its question form and the field behind it are gone, OWNER-963). */
+#explore-panel-relate { isolation: isolate; border-radius: var(--radius-panel); }
+
+/* the chat icon button: a square quiet button with the same wash-and-press states as the header switches */
+.explore-toggle {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--p1);
+  color: var(--text);
+  box-shadow: var(--elev-1);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-settle);
+  -webkit-tap-highlight-color: transparent;
+}
+.explore-toggle::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--live-soft); opacity: 0; transition: opacity var(--dur-fast) var(--ease-standard); }
+.explore-toggle:hover::before { opacity: 1; }
+.explore-toggle:active { transform: translateY(1px) scale(var(--build-scale)); }
+.explore-toggle:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+.explore-toggle:disabled { opacity: .5; cursor: not-allowed; }
+.explore-toggle-icon { display: block; }
+@media (pointer: coarse) { .explore-toggle { width: 44px; height: 44px; } }
+@media (max-width: 480px) { .explore-toggle { width: 44px; height: 44px; } }
+@media (max-width: 480px) { .explore-tab { flex: 1; height: 40px; } }
+@media (forced-colors: active) { .explore-toggle { border: 1px solid ButtonText; } }
+
+/* At intermediate widths, stack the panel directly below the graph. */
+@media (max-width: 900px) {
+  .explore { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(18rem, 50dvh) auto; }
+  .explore { column-gap: 0; }
+  .explore[data-chat="closed"] { grid-template-columns: minmax(0, 1fr); }
+  .explore-graph { grid-column: 1; grid-row: 1; }
+  .explore-chat { grid-column: 1; grid-row: 2; }
+  .explore[data-chat="open"] .explore-chat:not(.explore-sheet) { border-block-start: 1px solid var(--hair); }
+  .explore-chat-panel { min-height: 30rem; }
+}
+
+/* ---- phone (P1b): the whole graph on one page, the chat a bottom sheet (sheet/sheet.css) opened from a button at the bottom right ----
+   The breakpoint is PHONE_MQ (graph/phone.ts). The shell makes the page one screen tall (app/shell.css), so nothing scrolls the document. The
+   bar is not drawn here (the tabs and the store line live in the sheet's head); the graph panel takes everything between the header and the
+   compact footer, and leaves room at the bottom right of its own bar for the opener (--graph-dock-end). */
+@media (max-width: 40rem) {
+  .explore { display: flex; flex-direction: column; gap: 0; padding: 0; }
+  .explore-graph { position: relative; flex: 1 1 auto; --graph-dock-end: calc(7.5rem + var(--space-3) + var(--space-2)); }
+  .explore-chat { grid-column: auto; grid-row: auto; }
+  .explore-chat-panel { min-height: 0; }
+  .shell[data-page="explore"] :is(.gc-run, .gc-size) { background: transparent; box-shadow: none; }
+  .shell[data-page="explore"] .brand-footer[data-compact] .page-footer { display: block; flex-basis: 100%; }
+  /* The inline link labels can wrap so the footer fits the phone width. */
+  .shell[data-page="explore"] .page-footer p:has(> [data-footer-link="about"]),
+  .shell[data-page="explore"] .page-footer p:has(> a[download]) { display: inline; }
+  .shell[data-page="explore"] .page-footer p:has(> a[download])::before { margin-inline-start: var(--space-2); }
+}
+
+@media (forced-colors: active) {
+  .shell[data-page="explore"] :is(.gc-btn, .gc-seg, .gc-key) { border: 1px solid ButtonText; }
+}
+
+.explore[data-report-view][data-mode="relate"] #explore-panel-relate {
+  background: transparent;
+  border-radius: 0;
+}
+
+/* 17c: the file row (byod/OpenData.tsx: the status and a plain error; the button is in the Save group above, owner #953) is the head's second line on a wide screen, so no band sits between the site header and the graph (owner
+   Round 1, #486). On a phone the row opens the sheet's content. The row spans the head; only its own controls and text take the pointer, so the empty
+   rest lets hover, click and drag reach the graph. */
+.explore-stage-head .explore-byod { order: 10; flex: 1 0 100%; min-width: 0; pointer-events: none; }
+.explore-stage-head .explore-byod :is(button, p, .open-data-problem) { pointer-events: auto; }
+.explore-byod:not(:has(.open-data > *)) { display: none; }
+.explore-sheet .explore-byod { flex: none; padding: var(--space-1) var(--space-3) var(--space-2); }

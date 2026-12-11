@@ -1,0 +1,368 @@
+/* The Landing. Tokens only (the pagesCss guard: no raw colour, no raw time, motion moves opacity and transform only).
+   The hero field fills the first screen and the copy sits on its left; the how-it-answers band is full
+   bleed with the faint grid of the hero; the cards and tiles are VEIL's own surfaces. The Relate cues (--relate-*) appear only where the
+   page talks about Relate. */
+/* --landing-top: the 56 px header plus the 20 px of air the first screen keeps under it, so the next section starts just inside the fold and the hero is tight */
+.landing { display: block; --landing-top: 76px; --landing-col: 72rem; }
+
+/* ---- first screen: the hero field behind, the copy and the ask on its left */
+.landing-hero-section {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(30rem, calc(100dvh - var(--landing-top)), 52rem);
+  overflow: hidden;
+}
+/* the copy and the field share one grid cell, so the section is as tall as the taller of the two: the hero is never cropped */
+.landing-hero-copy, .landing-hero-frame { grid-area: 1 / 1; }
+.landing-hero-frame {
+  position: relative;
+  z-index: -1;
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  overflow: hidden;
+}
+/* the hero spans the full width and sets its own ratio inline (1366 / 620; 360 / 450 on a phone); the waiting box holds the same room */
+.landing-hero { width: 100%; max-width: none; flex: none; }
+/* RV20: on a laptop or desktop the field stretches to the whole frame, so it runs from the nav to the hero bottom and the picture (scaled to cover, home-hero/field.ts) leaves no empty band above or below. */
+.landing-hero-frame > .landing-hero { align-self: stretch; }
+.landing-hero-wait { aspect-ratio: 1366 / 620; background: var(--ground); }
+/* RV42: the copy block is as wide as the page column and takes no pointer, so the graph beside the words stays live. The text zone inside it is
+   exactly the box of the headline, the sub line and the field (as wide as the widest of them, never under the field's 32rem), and it does take
+   the pointer: the nodes stay drawn behind the words, and none of them can be hovered, dragged or triggered there. */
+.landing-hero-copy { pointer-events: none; }
+.landing-hero-zone { pointer-events: auto; display: flex; flex-direction: column; align-items: flex-start; width: fit-content; min-width: min(100%, 32rem); max-width: 100%; }
+.landing-hero-copy {
+  width: min(100% - 2 * var(--space-6), var(--landing-col));
+  margin-inline: auto;
+  padding-block: var(--space-10);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.landing-headline {
+  margin: 0;
+  max-width: 13ch;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 1.6rem + 2.6vw, 4.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.landing-sub { margin: var(--space-4) 0 0; max-width: 34rem; color: var(--muted); font-size: var(--fs-lg); line-height: var(--lh-lg); }
+.landing-data-label { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--fs-meta); line-height: var(--lh-meta); font-weight: 600; text-transform: uppercase; }
+/* the ask: the owner-approved neumorphic field ("chat input 2"), 52 px high, drawn for the hero with no plate behind it. Soft raised depth at
+   rest, pressed in on focus with the theme ring; the round send button sits inside it, the same 8 px from the top, right and bottom. All of it
+   is the shared input tokens (tokens.css), so light, dark and the contrast switch follow the chat input. The field is opaque. */
+.landing-ask { --ask-h: var(--input-height); --ask-pad: calc((var(--input-height) - var(--input-btn)) / 2); --ask-fs: 15px; width: 100%; max-width: 32rem; margin-top: var(--space-6); text-align: left; }
+.landing-ask-field {
+  --ask-left: var(--space-5);
+  --ask-edge: inset 0 0 0 0 transparent;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--ask-h);
+  padding: var(--ask-pad) var(--ask-pad) var(--ask-pad) var(--ask-left);
+  border-radius: var(--input-radius);
+  background: var(--input-bg);
+  color: var(--input-text);
+  box-shadow: var(--ask-edge), var(--input-shadow);
+  outline: 1px solid transparent; /* forced colours turns this into a real edge */
+}
+.landing-ask-field:focus-within { box-shadow: var(--ask-edge), var(--input-shadow-focus); }
+@media (prefers-contrast: more) { .landing-ask-field { --ask-edge: inset 0 0 0 1px var(--input-border-more); } }
+.landing-ask-text {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  outline: none;
+  color: inherit;
+  font-family: var(--font-ui);
+  font-size: var(--ask-fs);
+  line-height: var(--lh-body);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* the words are the recorded question and do not change; on a phone they are longer than the field, so they end in an ellipsis (focused or not) */
+.landing-ask-text::placeholder { color: var(--input-placeholder); opacity: 1; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+/* a focused input draws no ellipsis of its own, so where :has() works the field draws the same words (data-ph) over the hidden placeholder */
+@supports selector(:has(a)) {
+  .landing-ask-text::placeholder { color: transparent; }
+  .landing-ask-field:has(.landing-ask-text:placeholder-shown)::before {
+    content: attr(data-ph);
+    content: attr(data-ph) / "";
+    position: absolute;
+    left: var(--ask-left);
+    right: calc(var(--ask-pad) + var(--ask-h) - 2 * var(--ask-pad) + var(--space-2));
+    top: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    pointer-events: none;
+    color: var(--input-placeholder);
+    font-family: var(--font-ui);
+    font-size: var(--ask-fs);
+    line-height: var(--ask-h);
+  }
+}
+/* the ring follows the field's corners and is at full strength the moment the field is focused (WCAG 1.4.11); leaving it fades out */
+.landing-ask-field::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+  opacity: 0;
+  pointer-events: none;
+}
+/* only the leaving fades: the ring has no transition while focused, so it is at full strength on the first frame */
+.landing-ask-field:not(:focus-within)::after { transition: opacity var(--dur-fast) var(--ease-linear); }
+.landing-ask-field:focus-within::after { opacity: 1; }
+/* the button wears its own ring, so the field steps its ring aside while the button has the keyboard */
+.landing-ask-field:focus-within:has(.landing-ask-send:focus-visible)::after { opacity: 0; }
+/* the send button: raised at rest in the field's own fill, solid ink once there is a question to send, pressed in on press */
+.landing-ask-send {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: var(--input-btn);
+  height: var(--input-btn);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-round);
+  background: var(--input-idle-bg);
+  color: var(--input-idle-ink);
+  box-shadow: var(--ask-edge), var(--input-btn-shadow);
+  cursor: pointer;
+  outline: 1px solid transparent;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.landing-ask-field[data-state="typing"] .landing-ask-send { background: var(--input-send-bg); color: var(--input-send-ink); }
+.landing-ask-icon { display: block; pointer-events: none; }
+.landing-ask-send:hover { transform: scale(1.04); }
+.landing-ask-send:active { box-shadow: var(--ask-edge), var(--input-btn-press); }
+.landing-ask-field[data-state="typing"] .landing-ask-send:active { box-shadow: var(--ask-edge), var(--input-btn-press-solid); }
+.landing-ask-send:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+/* nothing to send yet: still reachable and named, and it does not grow */
+.landing-ask-send[aria-disabled="true"] { cursor: default; }
+.landing-ask-send[aria-disabled="true"]:hover { transform: none; }
+/* FX0-T6: sent (aria-busy), from Enter until Explore paints. The field stays pressed in, the question dims and the send button is held
+   pushed in: it drops its solid ink for the field's own fill with the press shadow. Colour and inset shadow only, so no box moves and
+   nothing animates (reduced motion has nothing to stop). Shared input tokens, so light, dark and the contrast switch follow. */
+.landing-ask-field[aria-busy="true"] { box-shadow: var(--ask-edge), var(--input-shadow-focus); cursor: progress; }
+.landing-ask-field[aria-busy="true"] .landing-ask-text { color: var(--input-placeholder); cursor: progress; }
+.landing-ask-field[aria-busy="true"] .landing-ask-send,
+.landing-ask-field[aria-busy="true"] .landing-ask-send:hover,
+.landing-ask-field[aria-busy="true"] .landing-ask-send:active {
+  transform: none;
+  cursor: progress;
+  background: var(--input-idle-bg);
+  color: var(--input-idle-ink);
+  box-shadow: var(--ask-edge), var(--input-btn-press);
+}
+
+@media (max-width: 900px) {
+  .landing-hero-section { display: flex; flex-direction: column; min-height: 0; }
+  .landing-hero-copy { padding-block: var(--space-8) var(--space-1); }
+  .landing-hero-frame { z-index: 0; width: 100%; align-self: auto; }
+}
+@media (max-width: 700px) {
+  .landing-hero-wait { aspect-ratio: 360 / 450; }
+  .landing-ask { --ask-fs: 16px; } /* 16 px: a phone does not zoom on focus */
+}
+@media (max-width: 480px) {
+  .landing-hero-copy { width: calc(100% - 2 * var(--space-4)); padding-block: var(--space-3) var(--space-1); }
+}
+
+/* ---- ownership example: a full-bleed band on the plain site ground, no grid (RV22 variant). Compact (D-08 4): the whole section fits one
+   1366 by 657 screen. */
+.landing-how {
+  position: relative;
+  background-color: var(--ground);
+  border-block: 1px solid var(--hair);
+}
+.landing-how-in { max-width: 84rem; margin: 0 auto; padding: var(--space-4) var(--space-6) var(--space-4); }
+.landing-how-head { margin-bottom: var(--space-5); }
+.landing-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--relate-soft);
+  box-shadow: inset 0 0 0 1px var(--relate-line);
+  color: var(--relate-ink);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  font-weight: 600;
+  outline: 1px solid transparent;
+}
+.landing-how-title { margin-bottom: 0; font-size: var(--fs-h2); line-height: var(--lh-h2); }
+.landing-note { margin: var(--space-6) 0 0; padding: var(--space-4); border-radius: var(--radius-card); background: var(--p2); color: var(--muted); box-shadow: var(--elev-1); }
+
+/* ---- "Your turn": the vibrant panel in the room under the first four steps of the ownership example (RV5, RV6). The V loops through its
+   poses only while data-loop is "running" (on screen, motion allowed): every animation below is under that selector, so off screen and under
+   reduced motion nothing moves. Only opacity and transform animate. */
+.landing-pair { display: flex; flex-direction: column; min-width: 0; }
+.landing-pair-in {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  padding: var(--space-3) var(--space-8);
+  border-radius: var(--radius-sheet);
+  background:
+    radial-gradient(120% 150% at 0% 0%, color-mix(in srgb, var(--live) 34%, transparent) 0%, transparent 62%),
+    radial-gradient(90% 130% at 100% 100%, color-mix(in srgb, var(--relate-pulse) 22%, transparent) 0%, transparent 64%),
+    var(--p1);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--live-strong) 40%, var(--hair)), var(--elev-1);
+  outline: 1px solid transparent;
+}
+/* the hero's faint background nodes and links lie on the whole panel, under everything in it (RV39; deco-nodes): a still picture with no
+   node and no edge behind the title, the line and the button. Two fields, one per layout of the panel: the row, and the one column */
+.landing-pair-in > .deco-nodes[data-deco="pair-tall"] { display: none; }
+.landing-pair-stage { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: var(--space-5); padding: 0 var(--space-4); }
+/* the soft light behind the pair: a disc of the live violet that breathes while the panel is live */
+.landing-pair-spot { position: absolute; z-index: -1; inset: -14% -10%; border-radius: var(--radius-round); background: radial-gradient(closest-side, color-mix(in srgb, var(--live) 58%, transparent), transparent); opacity: .75; }
+.landing-pair-v, .landing-pair-mate { display: block; line-height: 0; }
+.landing-pair-box { display: block; width: 96px; height: 96px; }
+.landing-pair-img { display: block; width: 96px; height: 96px; object-fit: contain; }
+.landing-pair[data-loop="running"] .landing-pair-spot { animation: landing-breathe calc(var(--dur-slow) * 8) var(--ease-standard) infinite alternate; }
+@keyframes landing-breathe { from { opacity: .6; transform: scale(.94); } to { opacity: .95; transform: scale(1.06); } }
+.landing-pair-copy { max-width: 26rem; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+.landing-pair-copy .page-section-title { margin: 0; font-family: var(--font-display); font-size: var(--fs-h2); line-height: var(--lh-h2); }
+.landing-pair-body { margin: 0; color: var(--text); font-size: var(--fs-lg); line-height: var(--lh-lg); }
+.landing-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  margin-top: 0;
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-control);
+  background: var(--live);
+  color: var(--on-live);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--elev-1), 0 10px 22px -10px color-mix(in srgb, var(--live-strong) 75%, transparent);
+  outline: 1px solid transparent;
+  transition: transform var(--dur-fast) var(--ease-standard);
+}
+.landing-cta svg { transition: transform var(--dur-fast) var(--ease-standard); }
+.landing-cta:hover { transform: translateY(-1px); }
+.landing-cta:hover svg { transform: translateX(3px); }
+.landing-cta:active { transform: translateY(0) scale(.98); }
+.landing-cta:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+@media (max-width: 720px) {
+  .landing-pair-in { flex-direction: column; gap: var(--space-4); padding: var(--space-4) var(--space-5); text-align: center; }
+  .landing-pair-copy { align-items: center; }
+  .landing-pair-in > .deco-nodes[data-deco="pair"] { display: none; }
+  .landing-pair-in > .deco-nodes[data-deco="pair-tall"] { display: block; }
+}
+
+/* HOME-FIX 2: the Relate strip under the hero: one small official lockup, centred, never above the VEIL mark's height (56 px). */
+.landing-strip { display: flex; justify-content: center; padding: var(--space-5) var(--space-6); }
+
+/* ---- credits: tier 1 large, tier 2 a wall of small tiles */
+.landing-tier1 { list-style: none; margin: 0 0 var(--space-10); padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.landing-t1 { display: flex; align-items: center; gap: var(--space-6); min-height: 9rem; padding: var(--space-8) var(--space-6); border-radius: var(--radius-panel); background: var(--p1); box-shadow: var(--elev-1); outline: 1px solid transparent; }
+/* RV8: both tier-1 marks sit in a slot of the same fixed height, centred, so the two names under them ("Relate by Neo4j", "Neo4j") start on the same line. */
+.landing-t1-mark { flex: none; display: flex; align-items: center; height: 5.5rem; max-width: 100%; line-height: 0; }
+.landing-t1-mark:empty { display: none; }
+.landing-t1[data-credit="relate"], .landing-t1[data-credit="neo4j"] { flex-direction: column; align-items: flex-start; gap: var(--space-5); }
+/* the official Relate lockup as a single image */
+.landing-t1-lockup { display: block; max-width: 100%; }
+.landing-t1-lockup .landing-t1-logo { max-width: 100%; }
+/* the official Neo4j logo, full colour as served: sized only. Its brand colours are under 3:1 on the dark card (measured in logos.test.ts), so in
+   dark mode it sits on a light plate (a plain surface token, no glow); the file itself is never altered. */
+.landing-t1-neo4j { display: block; max-width: 100%; height: auto; }
+.landing-t1-backing { display: inline-block; max-width: 100%; line-height: 0; }
+[data-theme="dark"] .landing-t1-backing { background: var(--text); padding: var(--space-3) var(--space-4); border-radius: var(--radius-card); forced-color-adjust: none; }
+.landing-t1-text { display: flex; flex-direction: column; gap: var(--space-1); }
+.landing-t1-name { font-family: var(--font-display); font-size: var(--fs-h2); line-height: var(--lh-h2); font-weight: 700; text-decoration-thickness: 1px; }
+.landing-t1-body { color: var(--muted); }
+.landing-stack-title { margin: 0 0 var(--space-3); text-align: center; font-family: var(--font-display); font-size: var(--fs-title); line-height: var(--lh-title); }
+/* RV14: two groups, the page (4 tiles) and the tools (5). Every tile is one size; a row is centred, so the row of four sits centred over the row of
+   five (two columns on a narrow screen: 2 and 2, then 2, 2 and one centred). The lead of each group is centred over its row. */
+.landing-wall-group { margin: 0 0 var(--space-5); }
+.landing-wall-lead { margin: 0 0 var(--space-2); text-align: center; color: var(--muted); font-size: var(--fs-meta); line-height: var(--lh-meta); }
+.landing-wall { --wall-cols: 5; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
+/* a tile is two rows: the logo in a row of one fixed height (so every name sits on the same line across the wall), then the name and licence */
+.landing-tile { flex: 0 0 calc((100% - (var(--wall-cols) - 1) * var(--space-3)) / var(--wall-cols)); max-width: 14rem; min-width: 0; display: flex; flex-direction: column; align-items: stretch; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-radius: var(--radius-card); background: var(--p1); box-shadow: var(--elev-1); outline: 1px solid transparent; }
+.landing-tile-art { display: flex; align-items: center; justify-content: flex-start; height: 32px; line-height: 0; overflow: hidden; }
+.landing-tile-logo { display: block; height: 32px; width: auto; max-width: 100%; object-fit: contain; }
+.landing-tile-wordmark { font-family: var(--font-display); font-size: var(--fs-lg); line-height: 32px; font-weight: 700; letter-spacing: -0.01em; color: var(--text); white-space: nowrap; }
+.landing-tile-line { display: flex; align-items: baseline; gap: var(--space-3); }
+.landing-tile-name { color: var(--text); font-weight: 600; white-space: nowrap; }
+.landing-tile-licence { margin-left: auto; color: var(--muted); font-size: var(--fs-meta); white-space: nowrap; }
+.landing-fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--fs-meta); line-height: var(--lh-meta); max-width: 70ch; }
+
+@media (max-width: 900px) {
+  .landing-tier1 { grid-template-columns: minmax(0, 1fr); }
+  .landing-how-in { padding: var(--space-6) var(--space-4) var(--space-4); }
+  .landing-wall { --wall-cols: 2; }
+}
+@media (max-width: 480px) {
+  .page-section { padding: var(--space-8) var(--space-4); }
+  .landing-t1 { padding: var(--space-6) var(--space-5); gap: var(--space-4); }
+}
+
+@media (forced-colors: active) {
+  .landing-ask-field { outline: 1px solid CanvasText; box-shadow: none; background: Canvas; }
+  .landing-ask-field::after { outline-color: Highlight; }
+  .landing-ask-field:has(.landing-ask-text:placeholder-shown)::before { color: GrayText; }
+  .landing-ask-send { background: ButtonFace; color: ButtonText; border: 1px solid ButtonText; }
+  .landing-ask-send[aria-disabled="true"] { color: GrayText; border-color: GrayText; }
+  .landing-ask-field[aria-busy="true"] .landing-ask-text { color: GrayText; }
+  .landing-ask-send:focus-visible { outline-color: Highlight; }
+}
+
+/* ---- HERO-LOCKUP (direction A; #667: the VEIL logo alone) on ONE line above all hero text (no Relate logo and no credit here).
+   Never stacked, never wrapped (owner). The row scales with the copy column's width: VEIL is 56 px wherever the column has room (desktop)
+   and shrinks to fit a phone (about 27 px at 320). The VEIL logo is sized by height only (width auto keeps the file's ratio); nothing else touches it.
+   --lk-col is the copy column's width, worked out from the viewport as .landing-hero-copy sets it (no size container: the hero lane contract).
+   --lk-relate is the unit of the margin under the row on a phone (16 px up to about 390 px wide, 26 px at 700), kept from the logo row so the
+   headline keeps the y it had. */
+.landing-lockup { --lk-col: min(100vw - 2 * var(--space-6), var(--landing-col)); --lk-relate: min(36px, (var(--lk-col) - 1px) / 15.8); width: 100%; margin-bottom: var(--space-10); }
+/* MUST-2: the copy column takes no pointer (RV42), so the row takes it back: no node behind the logos can be hovered or grabbed. The row is
+   as wide as its logos (max-content), so the field beside it stays live. */
+/* #667: the credit that stood beside VEIL is gone, but VEIL keeps the size it had beside it (--lk-fs is that credit's font size, kept only to work out
+   the same --lk-veil): 56 px on a desktop and about 27 px at 320, so the headline keeps its y on every screen. */
+.landing-lockup-row {
+  pointer-events: auto;
+  --lk-fs: clamp(12.5px, var(--lk-col) * 0.042, var(--fs-lg));
+  --lk-veil: min(56px, (var(--lk-col) - 12.9 * var(--lk-fs) - 2px) / 4.7);
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  width: max-content;
+}
+.landing-lockup-row > * { flex: none; }
+.landing-lockup-veil { height: var(--lk-veil); width: auto; }
+.landing-lockup-veil-dark { display: none; }
+[data-theme="dark"] .landing-lockup-veil-light { display: none; }
+[data-theme="dark"] .landing-lockup-veil-dark { display: block; }
+/* the lockup sits above the text; the copy takes the same height again at its foot, so the headline, the sub line and the field keep the y
+   they had (the hero's clear zone, home-hero/layout.ts CLEAR_ZONE, is measured against them). Wide screens only: from 900 px down the copy
+   sits above the field and nothing is centred. The 56px is LOCKUP.veil (HeroLockup.tsx); heroLockup.test.tsx ties the two, and
+   heroLockup.browser.test.ts checks the headline's y with and without the lockup. */
+@media (min-width: 901px) { .landing-hero-copy { padding-bottom: calc(var(--space-10) + 56px + var(--space-10)); } }
+/* phone (MUST-1, Orbit): 16 px under the row, the house gutter, so the hero's chain keeps its first-screen room (16 px
+   up to about 390 px wide, 26 px at 700, as it was with the logo row). */
+@media (max-width: 700px) { .landing-lockup { margin-bottom: max(var(--space-4), var(--lk-relate) * 26 / 36); } }
+@media (max-width: 480px) { .landing-lockup { --lk-col: calc(100vw - 2 * var(--space-4)); } }
+@media (forced-colors: active) and (prefers-color-scheme: dark) { [data-theme] .landing-lockup-veil-light { display: none; } [data-theme] .landing-lockup-veil-dark { display: block; } }
+@media (forced-colors: active) and (prefers-color-scheme: light) { [data-theme] .landing-lockup-veil-dark { display: none; } [data-theme] .landing-lockup-veil-light { display: block; } }

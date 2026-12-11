@@ -1,0 +1,21 @@
+/* Shared page parts: the section, the text link, the footer lines. Tokens only (theme/tokens.css, typography.css, motion.css).
+   Every control has hover, press, focus-visible and disabled states. Only opacity and transform animate. */
+.page-section { max-width: 72rem; margin: 0 auto; padding: var(--space-10) var(--space-4); }
+.page-section-title { margin: 0 0 var(--space-2); color: var(--text); }
+.page-section-lead { margin: 0 0 var(--space-6); color: var(--muted); font-size: var(--fs-lg); line-height: var(--lh-lg); max-width: 60ch; }
+
+.page-link {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  border-radius: var(--radius-xs);
+  transition: opacity var(--dur-fast) var(--ease-standard);
+}
+.page-link:hover { color: var(--live-text); }
+.page-link:active { opacity: .7; }
+.page-link:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+
+/* the footer's own box (.brand-footer in shell.css) is the 72rem column, so these lines start where the page sections' text starts */
+.page-footer { display: flex; flex-direction: column; gap: var(--space-1); }
+.page-footer p { margin: 0; color: var(--muted); max-width: 90ch; }
+.page-footer .page-footer-notice { margin-bottom: var(--space-2); }

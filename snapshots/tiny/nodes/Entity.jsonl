@@ -1,0 +1,5 @@
+{"country":"Luxembourg","country_class":"foreign","id":"e:E1","kind":"corporate","name":"Cedar Capital SA","reg_number":"B100","source":"psc"}
+{"country":"Jersey","country_class":"cd_ot","id":"e:E2","kind":"corporate","name":"Kestrel Nominees Limited","reg_number":"9001","source":"psc"}
+{"country":null,"country_class":"unknown","id":"e:E3","kind":"corporate","name":"ALDER HOLDINGS LIMITED","reg_number":"X77","source":"psc"}
+{"country":"United Kingdom","country_class":"uk","id":"e:E4","kind":"corporate","name":"Northgate Secretaries Limited","reg_number":"ZZ999999","source":"officer"}
+{"country":null,"country_class":"unknown","id":"e:E5","kind":"corporate","name":null,"reg_number":null,"source":"officer"}

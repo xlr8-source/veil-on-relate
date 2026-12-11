@@ -1,0 +1,47 @@
+{
+  "name": "ubograph-web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Front end shell: five routes, one Backend seam, a fixture backend.",
+  "scripts": {
+    "dev": "vite",
+    "build:site": "vite build --mode site && node scripts/check-bundle.mjs --dist dist-site --require-wasm",
+    "build:local": "vite build --mode local-app",
+    "build:public": "vite build --mode public && node scripts/check-bundle.mjs --dist dist-public --require-wasm",
+    "build:pages": "vite build --mode pages && node scripts/check-bundle.mjs --dist dist-pages --pages --require-wasm",
+    "build:hosted": "vite build --mode public && node scripts/check-bundle.mjs --dist dist-public --hosted --require-wasm",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:node": "node --test scripts/publish-check.test.mjs scripts/check-bundle.test.mjs scripts/check-wording.test.mjs scripts/site-facts.test.mjs e2e/insights-check.test.mjs",
+    "build:data": "node scripts/build-data.mjs",
+    "check:bundle": "node scripts/check-bundle.mjs",
+    "check:wording": "node scripts/check-wording.mjs",
+    "check:recorded": "node scripts/check-recorded.mjs",
+    "e2e": "node --test --test-concurrency=1 e2e/landing-no-wasm.spec.mjs e2e/graph-chrome.spec.mjs e2e/insights.spec.mjs e2e/insights-dev.spec.mjs e2e/insights-life.spec.mjs e2e/page-top.spec.mjs",
+    "e2e:drag-follow": "VITE_GRAPH_BENCH=1 vite build --mode site --outDir dist-bench && node --test e2e/drag-follow.spec.mjs",
+    "e2e:click-calm": "VITE_GRAPH_BENCH=1 vite build --mode site --outDir dist-bench && node --test e2e/click-calm.spec.mjs",
+    "e2e:insights-drag": "VITE_GRAPH_BENCH=1 vite build --mode site --outDir dist-bench && node --test e2e/insights-drag.spec.mjs",
+    "e2e:ring-calm": "VITE_GRAPH_BENCH=1 vite build --mode site --outDir dist-bench && node --test e2e/ring-calm.spec.mjs",
+    "e2e:hold-calm": "VITE_GRAPH_BENCH=1 vite build --mode site --outDir dist-bench && node --test e2e/hold-calm.spec.mjs",
+    "e2e:lrl-settle": "VITE_GRAPH_BENCH=1 vite build --mode site --outDir dist-bench && node --test e2e/lrl-settle.spec.mjs"
+  },
+  "dependencies": {
+    "@relate/relate-wasm": "1.0.1",
+    "d3-force": "3.0.1",
+    "force-graph": "1.52.1",
+    "graphology": "0.26.0",
+    "preact": "11.2.0",
+    "sigma": "4.0.6"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "ajv": "8.20.0",
+    "graphology-layout-forceatlas2": "0.10.1",
+    "playwright-core": "1.64.1",
+    "preact-render-to-string": "6.8.3",
+    "typescript": "7.0.2",
+    "vite": "7.3.8",
+    "vitest": "5.1.0"
+  }
+}

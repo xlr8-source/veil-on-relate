@@ -1,0 +1,14 @@
+{
+  "target": "pack_line",
+  "why": "a Person row with the dropped reach key and a k: id",
+  "schema_rejects": true,
+  "data": [
+    "Person",
+    {
+      "display": "Person A",
+      "id": "p:P1",
+      "kind": "individual",
+      "reach": "k:aaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ]
+}

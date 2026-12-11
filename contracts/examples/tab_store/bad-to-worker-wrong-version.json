@@ -1,0 +1,10 @@
+{
+  "target": "to_worker",
+  "why": "protocol version 2",
+  "schema_rejects": true,
+  "data": {
+    "v": 2,
+    "id": 1,
+    "op": "close"
+  }
+}

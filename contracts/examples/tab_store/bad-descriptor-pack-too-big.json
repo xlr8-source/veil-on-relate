@@ -1,0 +1,44 @@
+{
+  "target": "descriptor",
+  "why": "raw_bytes is over the 25 MiB per-file cap",
+  "schema_rejects": true,
+  "data": {
+    "format": "ubograph-tab-store/1",
+    "dataset": "demo",
+    "manifest_sha256": "823dbc0c88d29bcf9ce63e2aea504392fc07d157cfb76efc65f3840865213cb1",
+    "created_at": "2026-11-15T00:00:00Z",
+    "relate": "1.0.1",
+    "pack": {
+      "path": "store-14217c031e11.jsonl.gz",
+      "raw_sha256": "14217c031e110d047cf6cb29810360ffea4ccde821cd399d95e9ef862cfdc97e",
+      "raw_bytes": 26214401,
+      "gz_bytes": 1947
+    },
+    "counts": {
+      "nodes": {
+        "Company": 34,
+        "Entity": 5,
+        "Person": 6
+      },
+      "rels": {
+        "CONTROLS": 34,
+        "MAYBE_SAME": 1,
+        "OFFICER_OF": 6
+      }
+    },
+    "dropped": {
+      "Company": [
+        "district"
+      ],
+      "Entity": [
+        "reg_number"
+      ],
+      "Person": [
+        "reach"
+      ],
+      "CONTROLS": [
+        "notified_on"
+      ]
+    }
+  }
+}

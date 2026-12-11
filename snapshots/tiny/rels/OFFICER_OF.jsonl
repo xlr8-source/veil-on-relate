@@ -1,0 +1,6 @@
+{"appointed_on":"2016-01-04","dst":"c:ZZ000101","id":"o:001","nominee":false,"role":"director","role_class":"director","src":"p:P5"}
+{"appointed_on":"2016-01-04","dst":"c:ZZ000101","id":"o:002","nominee":false,"role":"secretary","role_class":"secretary","src":"p:P6"}
+{"appointed_on":"2018-06-01","dst":"c:ZZ000118","id":"o:003","nominee":false,"role":"corporate-director","role_class":"director","src":"c:ZZ000103"}
+{"appointed_on":"2018-06-01","dst":"c:ZZ000118","id":"o:004","nominee":false,"role":"corporate-secretary","role_class":"secretary","src":"e:E4"}
+{"appointed_on":null,"dst":"c:ZZ000119","id":"o:005","nominee":false,"role":"corporate-secretary","role_class":"secretary","src":"e:E4"}
+{"appointed_on":null,"dst":"c:ZZ000124","id":"o:006","nominee":true,"role":"corporate-nominee-director","role_class":"director","src":"e:E5"}

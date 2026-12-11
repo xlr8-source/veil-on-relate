@@ -1,0 +1,148 @@
+/*
+ * The Landing hero: a field of invented companies with one traced ownership chain. App tokens only (no hex, no raw time or curve).
+ * The canvas draws and moves things by script; the few fades here read their length from the motion tokens, and only opacity and
+ * transform move. Courier Prime (SIL OFL 1.1, public/fonts-hero/courier-prime/OFL.txt) is the font of the tags and nothing else.
+ *
+ * Layers, bottom to top: the grid, the still (SVG, the first paint), the stage (two canvases, then the tags). The still hides when
+ * data-hero is "live", which start.ts sets after the engine has drawn a frame. The still's background carries one static mask (a long ramp
+ * on the left, a 40 px fade on the right and 20 px fades at the top and bottom). The live canvas has no CSS mask: the same fades are baked into a bitmap once and each
+ * frame multiplies by it (fade.ts, paint.ts), so the browser never composites a mask over a canvas that changes. The chain layer is not faded.
+ */
+@font-face { font-family: "Courier Prime"; src: url("/fonts-hero/courier-prime/CourierPrime-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url("/fonts-hero/courier-prime/CourierPrime-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+.home-hero {
+  position: relative;
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  isolation: isolate;
+  /* the first company's lighter ring: the chain purple over the page */
+  --hh-lilac: color-mix(in srgb, var(--live-text) 55%, var(--base));
+}
+.hh-pic { position: absolute; inset: 0; }
+
+/* ---- the mask: the left ramp (fade.ts writes these stops), then a 40 px fade on the right and a 20 px one at the top and bottom (RV20: the ink starts and ends within 24 px of the field's edges), intersected. Only the still carries it: the live canvas has the same fades baked in (fade.ts). */
+.hh-masked {
+  --hh-left: linear-gradient(90deg, rgb(0 0 0 / 0.5) 0%, rgb(0 0 0 / 0.33) 6%, rgb(0 0 0 / 0.14) 12%, rgb(0 0 0 / 0.1) 18%, rgb(0 0 0 / 0.11) 24%, rgb(0 0 0 / 0.14) 30%, rgb(0 0 0 / 0.2) 36%, rgb(0 0 0 / 0.28) 42%, rgb(0 0 0 / 0.47) 48%, rgb(0 0 0 / 0.69) 54%, rgb(0 0 0 / 0.91) 60%, rgb(0 0 0 / 1) 66%);
+  -webkit-mask-image: var(--hh-left), linear-gradient(90deg, rgb(0 0 0 / 1) calc(100% - 40px), transparent 100%), linear-gradient(180deg, transparent 0, rgb(0 0 0 / 1) 20px, rgb(0 0 0 / 1) calc(100% - 20px), transparent 100%);
+  mask-image: var(--hh-left), linear-gradient(90deg, rgb(0 0 0 / 1) calc(100% - 40px), transparent 100%), linear-gradient(180deg, transparent 0, rgb(0 0 0 / 1) 20px, rgb(0 0 0 / 1) calc(100% - 20px), transparent 100%);
+  -webkit-mask-composite: source-in, source-in;
+  mask-composite: intersect, intersect;
+}
+
+/* ---- the grid: faint squares under the right half only, fading out with the graph */
+.hh-grid {
+  position: absolute;
+  inset: 0;
+  /* two static gradients, intersected: under the right half only with a 40 px fade at the right edge, and the 20 px fades at the top and bottom. The layer never changes, so this costs one pass at the first paint. */
+  -webkit-mask-image: linear-gradient(90deg, transparent 44%, rgb(0 0 0 / 1) 66%, rgb(0 0 0 / 1) calc(100% - 40px), transparent 100%), linear-gradient(180deg, transparent 0, rgb(0 0 0 / 1) 20px, rgb(0 0 0 / 1) calc(100% - 20px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 44%, rgb(0 0 0 / 1) 66%, rgb(0 0 0 / 1) calc(100% - 40px), transparent 100%), linear-gradient(180deg, transparent 0, rgb(0 0 0 / 1) 20px, rgb(0 0 0 / 1) calc(100% - 20px), transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 30px 30px;
+  opacity: 0.38;
+}
+[data-theme="dark"] .hh-grid { opacity: 0.45; }
+.home-hero[data-theme="light"] .hh-grid { opacity: 0.38; }
+
+/* ---- the still: the first paint, and the picture in forced colours or when the page asks for the still alone */
+.hh-still { position: absolute; inset: 0; }
+.hh-svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.hh-svg-tall { display: none; }
+/* a narrow, tall field moves the picture left to keep the chain's words in (field.ts); the engine sets how far, so the still moves with it */
+.hh-svg-wide { transform: translateX(var(--hh-shift, 0px)); }
+.hh-still-chain { visibility: hidden; }
+.home-hero[data-live="off"] .hh-still-chain { visibility: visible; }
+.hh-s-edge { fill: none; stroke: var(--deco-link); stroke-width: var(--deco-link-width); }
+.hh-s-dash { stroke-dasharray: 3 3; }
+.hh-s-node { fill: var(--node); }
+.hh-s-chain-edge { stroke: var(--live-text); stroke-width: 2; stroke-linecap: round; }
+.hh-s-ring { fill: var(--base); stroke: var(--live-text); stroke-width: 2; }
+.hh-s-ring-first { stroke: var(--hh-lilac); }
+.hh-s-dot { fill: var(--hh-lilac); }
+.hh-s-lilac { stop-color: var(--hh-lilac); }
+.hh-s-live { stop-color: var(--live-text); }
+.hh-s-capsule { fill: var(--text); stroke: var(--live-text); stroke-width: 1; }
+[data-theme="dark"] .hh-s-capsule { fill: var(--live-text); }
+.hh-s-lock { fill: var(--base); }
+.hh-s-shackle { fill: none; stroke: var(--base); stroke-width: 1.3; }
+.hh-s-tag rect { fill: var(--well); stroke: var(--hair); stroke-width: 1; }
+.hh-s-tag text { font: 400 13px "Courier Prime", ui-monospace, monospace; fill: var(--muted); }
+.hh-s-tag .hh-s-name { font-weight: 700; fill: var(--text); }
+.hh-s-owner rect { fill: var(--p1); stroke: var(--edge); }
+.hh-s-chev { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---- the stage: hidden until the engine has drawn, then it takes over from the still in one --dur-base */
+.hh-stage {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  /* a swipe that starts on empty graph scrolls the page; start.ts keeps the one that starts on a node */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.hh-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
+/* force-graph's own canvas (live.ts): transparent, over the two layers, it takes the press and the drag */
+.hh-live { position: absolute; inset: 0; }
+.home-hero[data-hero="live"] .hh-stage { opacity: 1; transition: opacity var(--dur-base) var(--ease-out); }
+.home-hero[data-hero="live"] .hh-still { opacity: 0; transition: opacity var(--dur-base) var(--ease-out); }
+
+/* ---- the tags: placed by transform from the engine, glued to their nodes */
+.hh-tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 3px 7px;
+  border-radius: var(--radius-xs);
+  background: var(--well);
+  box-shadow: 0 0 0 1px var(--hair);
+  font: 400 13px/1.25 "Courier Prime", ui-monospace, monospace;
+  color: var(--muted);
+  white-space: nowrap;
+  pointer-events: none;
+  will-change: transform;
+  transition: filter var(--dur-fast) var(--ease-out);
+}
+.hh-tag b { color: var(--text); font-weight: 700; }
+.hh-chain b, .hh-chain span { display: block; }
+.hh-tag.is-dim { filter: opacity(0.35); }
+.hh-owner { translate: -100% -50%; display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px 3px 7px; background: var(--p1); box-shadow: 0 0 0 1px var(--edge); }
+.hh-name { translate: 0 -50%; font-weight: 700; color: var(--text); }
+.hh-name.is-left { translate: -100% -50%; }
+
+/* ---- the phone box: the tall graph at its own ratio, no left ramp, the hint steps aside */
+@media (max-width: 700px) {
+  .home-hero { aspect-ratio: 360 / 450 !important; }
+  .hh-svg-wide { display: none; }
+  .hh-svg-tall { display: block; }
+  .hh-hint { display: none; }
+  .hh-masked { -webkit-mask-image: linear-gradient(180deg, transparent 0, rgb(0 0 0 / 1) 20px, rgb(0 0 0 / 1) calc(100% - 20px), transparent 100%); mask-image: linear-gradient(180deg, transparent 0, rgb(0 0 0 / 1) 20px, rgb(0 0 0 / 1) calc(100% - 20px), transparent 100%); }
+  .hh-grid { display: none; }
+}
+
+/* ---- reduced motion: the dim of the tags is instant too */
+@media (prefers-reduced-motion: reduce) {
+  .hh-tag, .home-hero[data-hero="live"] .hh-stage, .home-hero[data-hero="live"] .hh-still { transition: none; }
+}
+
+/* ---- forced colours: the engine does not start; the still stays, in system colours, with the chain lit and the tags outlined. The left ramp stays, so the graph never runs at full strength behind the words. */
+@media (forced-colors: active) {
+  .hh-grid { display: none; }
+  .hh-still-chain { visibility: visible; }
+  .hh-s-edge { stroke: CanvasText; }
+  .hh-s-node { fill: CanvasText; }
+  .hh-s-chain-edge, .hh-s-ring, .hh-s-ring-first { stroke: Highlight; }
+  .hh-s-chain-edge.hh-s-first { stroke: Highlight; }
+  .hh-s-ring { fill: Canvas; }
+  .hh-s-dot { fill: Highlight; }
+  .hh-s-capsule, [data-theme="dark"] .hh-s-capsule { fill: CanvasText; stroke: Highlight; }
+  .hh-s-lock { fill: Canvas; }
+  .hh-s-shackle { stroke: Canvas; }
+  .hh-s-tag rect, .hh-s-owner rect { fill: Canvas; stroke: CanvasText; }
+  .hh-s-tag text, .hh-s-tag .hh-s-name { fill: CanvasText; }
+  .hh-s-chev { stroke: CanvasText; }
+}

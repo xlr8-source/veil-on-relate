@@ -1,0 +1,129 @@
+/* Layout of the empty shell. Colours, type and spacing come from theme/tokens.css only. */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--text); font-family: var(--font-ui); line-height: 1.5; }
+.shell-main { padding: var(--space-5) var(--space-4); max-width: 72rem; margin: 0 auto; }
+.shell-main h1 { margin-top: 0; }
+.shell-door { color: var(--muted); }
+
+/* ---- the header tools: the two switches and the GitHub link, to the right of the nav ---- */
+.brand-tools { display: flex; align-items: center; gap: var(--space-1); margin-left: var(--space-3); padding-left: var(--space-3); border-left: 1px solid var(--hair); }
+
+/* RV28: a switch is a 44 px square icon button on every width (no printed words: the name is its aria-label and tooltip). The hover wash is its
+   own layer (only opacity animates), the press moves a pixel, and the pressed state keeps the wash on and the icon in the text colour, so the
+   state shows by more than the icon. */
+.shell-switch {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-settle);
+  -webkit-tap-highlight-color: transparent;
+}
+.shell-switch::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--p3);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-standard);
+}
+.shell-switch:hover { color: var(--text); }
+.shell-switch:hover::before { opacity: 1; }
+.shell-switch:active { transform: translateY(1px) scale(var(--build-scale)); }
+.shell-switch:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+.shell-switch:disabled { opacity: .5; cursor: not-allowed; }
+.shell-switch:disabled::before { opacity: 0; }
+.shell-switch[aria-pressed="true"] { color: var(--text); }
+.shell-switch[aria-pressed="true"]::before { opacity: 1; }
+.shell-icon { display: block; flex: none; width: 20px; height: 20px; }
+
+/* RV30: the GitHub mark, the same 44 px box and 20 px icon as the switches, one colour (the muted text, the text on hover). */
+.shell-gh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-control);
+  color: var(--muted);
+  text-decoration: none;
+  transition: transform var(--dur-fast) var(--ease-settle);
+  -webkit-tap-highlight-color: transparent;
+}
+.shell-gh:hover { color: var(--text); }
+.shell-gh:active { transform: translateY(1px) scale(var(--build-scale)); }
+.shell-gh:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+
+/* The footer is the same 72rem column as .page-section (which is border-box, so its text starts one --space-4 inside it): the lines, the credit
+   and the trademark all start on that edge. header.css gives the footer its --space-4 padding. */
+.brand-footer { max-width: 72rem; margin-inline: auto; }
+
+@media (max-width: 900px) {
+  /* header.css gives the bar a 56 px minimum; wrapped parts need it to grow. `header.` outranks that rule whatever the load order. */
+  header.brand-bar { height: auto; min-height: 56px; padding-block: 6px; }
+  .brand-bar { flex-wrap: wrap; row-gap: var(--space-1); }
+  .brand-tools { margin-left: 0; padding-left: 0; border-left: 0; flex-wrap: wrap; }
+}
+/* the phone header is one row (RV29: no demo strip under it), so it keeps the same 6 px above and below: 56 px, like the wide bar */
+@media (max-width: 480px) { header.brand-bar { row-gap: 0; } }
+/* Forced colours: the pressed switch takes the system highlight pair (the wash layer is dropped there); the icons draw in currentColor. */
+@media (forced-colors: active) {
+  .shell-switch[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  /* the wash layer would inherit forced-color-adjust: none and paint the light panel colour over Highlight, hiding the icon */
+  .shell-switch::before { content: none; }
+  .shell-gh { color: LinkText; }
+}
+
+/* Explore (E9, ruling G3): on a wide screen the shell is exactly one viewport tall, a column of banner, page and footer, so nothing on
+   Explore scrolls the document. The footer is the compact row here (every line kept, same 13 px token); elsewhere it is the normal block. */
+@media (min-width: 901px) {
+  .shell[data-page="explore"] { display: flex; flex-direction: column; height: 100dvh; min-height: 36rem; }
+  .shell[data-page="explore"] > .explore { flex: 1; min-height: 0; }
+  .brand-footer[data-compact] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--space-4);
+    row-gap: 0;
+    max-width: none;
+    margin-inline: 0;
+    padding: var(--space-1) var(--space-4) var(--space-2);
+  }
+  .brand-footer[data-compact] .page-footer { display: contents; }
+  .brand-footer[data-compact] .page-footer > p { flex-basis: auto; }
+}
+
+/* Explore on a phone (P1b): the same one-screen column, so the graph fills what the banner and the compact footer leave and the document never
+   scrolls. The sheet is a fixed layer above it. viewport-fit=cover (both HTML entries) lets the page reach the screen edges, so the shell keeps
+   clear of the notch and the home indicator itself: the side and top insets here, the bottom one in the footer and the graph's bottom bar. */
+@media (max-width: 40rem) {
+  .shell { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); padding-top: env(safe-area-inset-top); }
+  .shell[data-page="explore"] { display: flex; flex-direction: column; height: 100dvh; }
+  .shell[data-page="explore"] > .explore { flex: 1; min-height: 0; }
+  .brand-footer[data-compact] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--space-3);
+    row-gap: 0;
+    max-width: none;
+    margin-inline: 0;
+    padding: var(--space-1) var(--space-3) max(var(--space-1), env(safe-area-inset-bottom));
+  }
+  .brand-footer[data-compact] .page-footer { display: contents; }
+  .brand-footer[data-compact] .page-footer > p { flex-basis: auto; }
+}

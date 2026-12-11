@@ -1,0 +1,373 @@
+{
+  "format": "ubograph-insights/1",
+  "dataset": {
+    "id": "demo",
+    "kind": "invented",
+    "manifest_sha256": "aea70f28f1024842b1b5e4c141824b8035d182076b39d85ffb534cd751c466cc",
+    "slice_rule": null
+  },
+  "counts": {
+    "companies": 14,
+    "persons": 9,
+    "entities": 3,
+    "controls": 17,
+    "loops": 1,
+    "companies_in_loops": 3,
+    "offshore_companies": 2,
+    "groups": 2,
+    "no_identified_controller": 7
+  },
+  "nodes": {
+    "c:ZZ040101": {
+      "id": "c:ZZ040101",
+      "label": "Company",
+      "text": "Quenlo Holdings Ltd",
+      "sub": "ZZ040101",
+      "badge": null
+    },
+    "c:ZZ040102": {
+      "id": "c:ZZ040102",
+      "label": "Company",
+      "text": "Quenlo Trading Ltd",
+      "sub": "ZZ040102",
+      "badge": null
+    },
+    "c:ZZ040103": {
+      "id": "c:ZZ040103",
+      "label": "Company",
+      "text": "Quenlo Assets Ltd",
+      "sub": "ZZ040103",
+      "badge": null
+    },
+    "c:ZZ040201": {
+      "id": "c:ZZ040201",
+      "label": "Company",
+      "text": "Sarvik Retail Ltd",
+      "sub": "ZZ040201",
+      "badge": null
+    },
+    "c:ZZ040202": {
+      "id": "c:ZZ040202",
+      "label": "Company",
+      "text": "Sarvik Foods Ltd",
+      "sub": "ZZ040202",
+      "badge": null
+    },
+    "c:ZZ040203": {
+      "id": "c:ZZ040203",
+      "label": "Company",
+      "text": "Sarvik Logistics Ltd",
+      "sub": "ZZ040203",
+      "badge": null
+    },
+    "c:ZZ040204": {
+      "id": "c:ZZ040204",
+      "label": "Company",
+      "text": "Brivane Stores Ltd",
+      "sub": "ZZ040204",
+      "badge": null
+    },
+    "c:ZZ040205": {
+      "id": "c:ZZ040205",
+      "label": "Company",
+      "text": "Brivane Supplies Ltd",
+      "sub": "ZZ040205",
+      "badge": null
+    },
+    "c:ZZ040301": {
+      "id": "c:ZZ040301",
+      "label": "Company",
+      "text": "Ostrel Retail Ltd",
+      "sub": "ZZ040301",
+      "badge": null
+    },
+    "c:ZZ040302": {
+      "id": "c:ZZ040302",
+      "label": "Company",
+      "text": "Ostrel Holdings Ltd",
+      "sub": "ZZ040302",
+      "badge": null
+    },
+    "c:ZZ040401": {
+      "id": "c:ZZ040401",
+      "label": "Company",
+      "text": "Kelvane Group Plc",
+      "sub": "ZZ040401",
+      "badge": null
+    },
+    "c:ZZ040402": {
+      "id": "c:ZZ040402",
+      "label": "Company",
+      "text": "Kelvane North Ltd",
+      "sub": "ZZ040402",
+      "badge": null
+    },
+    "c:ZZ040403": {
+      "id": "c:ZZ040403",
+      "label": "Company",
+      "text": "Kelvane South Ltd",
+      "sub": "ZZ040403",
+      "badge": null
+    },
+    "e:E5": {
+      "id": "e:E5",
+      "label": "Entity",
+      "text": "Ostrel Trust Company",
+      "sub": "registered in Jersey",
+      "badge": null
+    }
+  },
+  "edges": {
+    "r:001": {
+      "id": "r:001",
+      "type": "CONTROLS",
+      "src": "c:ZZ040101",
+      "dst": "c:ZZ040102",
+      "lo": 5001,
+      "hi": 7499,
+      "text": "more than 50 and under 75 percent"
+    },
+    "r:002": {
+      "id": "r:002",
+      "type": "CONTROLS",
+      "src": "c:ZZ040102",
+      "dst": "c:ZZ040103",
+      "lo": 5001,
+      "hi": 7499,
+      "text": "more than 50 and under 75 percent"
+    },
+    "r:003": {
+      "id": "r:003",
+      "type": "CONTROLS",
+      "src": "c:ZZ040103",
+      "dst": "c:ZZ040101",
+      "lo": 7500,
+      "hi": 10000,
+      "text": "75 percent or more"
+    },
+    "r:010": {
+      "id": "r:010",
+      "type": "CONTROLS",
+      "src": "e:E5",
+      "dst": "c:ZZ040302",
+      "lo": 7500,
+      "hi": 10000,
+      "text": "75 percent or more"
+    },
+    "r:011": {
+      "id": "r:011",
+      "type": "CONTROLS",
+      "src": "c:ZZ040302",
+      "dst": "c:ZZ040301",
+      "lo": 7500,
+      "hi": 10000,
+      "text": "75 percent or more"
+    }
+  },
+  "blocks": {
+    "ubo_ranking": {
+      "id": "ubo_ranking",
+      "query": "ubo_paths",
+      "status": "ok",
+      "total": 2,
+      "notes": [],
+      "items": [
+        {
+          "rank": 1,
+          "person": {
+            "key": "g1",
+            "text": "Sarvik B.",
+            "sub": "British, lives in United Kingdom"
+          },
+          "companies": 3,
+          "majority": 2,
+          "items_total": 3,
+          "items": [
+            {
+              "company": "c:ZZ040201",
+              "band": {
+                "lo": 7500,
+                "hi": 10000,
+                "text": "75 percent or more"
+              },
+              "layers": 1,
+              "majority": true
+            },
+            {
+              "company": "c:ZZ040202",
+              "band": {
+                "lo": 5001,
+                "hi": 7499,
+                "text": "more than 50 and under 75 percent"
+              },
+              "layers": 2,
+              "majority": true
+            },
+            {
+              "company": "c:ZZ040203",
+              "band": {
+                "lo": 2501,
+                "hi": 5000,
+                "text": "more than 25 up to 50 percent"
+              },
+              "layers": 1,
+              "majority": false
+            }
+          ]
+        },
+        {
+          "rank": 2,
+          "person": {
+            "key": "p:W0555",
+            "text": "Mira K.",
+            "sub": null
+          },
+          "companies": 2,
+          "majority": 1,
+          "items_total": 2,
+          "items": [
+            {
+              "company": "c:ZZ040204",
+              "band": {
+                "lo": 7500,
+                "hi": 10000,
+                "text": "75 percent or more"
+              },
+              "layers": 1,
+              "majority": true
+            },
+            {
+              "company": "c:ZZ040205",
+              "band": {
+                "lo": 2501,
+                "hi": 5000,
+                "text": "more than 25 up to 50 percent"
+              },
+              "layers": 1,
+              "majority": false
+            }
+          ]
+        }
+      ]
+    },
+    "loops": {
+      "id": "loops",
+      "query": "cycles_all",
+      "status": "ok",
+      "total": 1,
+      "notes": [],
+      "items": [
+        {
+          "size": 3,
+          "nodes": [
+            "c:ZZ040101",
+            "c:ZZ040102",
+            "c:ZZ040103",
+            "c:ZZ040101"
+          ],
+          "edges": [
+            "r:001",
+            "r:002",
+            "r:003"
+          ]
+        }
+      ]
+    },
+    "offshore": {
+      "id": "offshore",
+      "query": "offshore_paths",
+      "status": "ok",
+      "total": 2,
+      "notes": [],
+      "items": [
+        {
+          "by_country": [
+            {
+              "country": "Jersey",
+              "class": "cd_ot",
+              "companies": 2,
+              "owners": 1
+            },
+            {
+              "country": "United States",
+              "class": "foreign",
+              "companies": 1,
+              "owners": 1
+            },
+            {
+              "country": "other",
+              "class": "other",
+              "companies": 1,
+              "owners": 1
+            }
+          ],
+          "longest": [
+            {
+              "top": "e:E5",
+              "company": "c:ZZ040301",
+              "nodes": [
+                "e:E5",
+                "c:ZZ040302",
+                "c:ZZ040301"
+              ],
+              "edges": [
+                "r:010",
+                "r:011"
+              ],
+              "layers": 2
+            }
+          ]
+        }
+      ]
+    },
+    "groups": {
+      "id": "groups",
+      "query": "company_links",
+      "status": "ok",
+      "total": 2,
+      "notes": [],
+      "items": [
+        {
+          "key": "G1",
+          "label": "c:ZZ040401",
+          "members": 4,
+          "sample": [
+            "c:ZZ040402",
+            "c:ZZ040403"
+          ],
+          "cut_below": null
+        },
+        {
+          "key": "G2",
+          "label": "c:ZZ040302",
+          "members": 2,
+          "sample": [
+            "c:ZZ040301"
+          ],
+          "cut_below": null
+        }
+      ]
+    },
+    "unidentified": {
+      "id": "unidentified",
+      "query": "no_controller",
+      "status": "ok",
+      "total": 7,
+      "notes": [],
+      "items": [
+        {
+          "code": "psc-exists-but-not-identified",
+          "companies": 3
+        },
+        {
+          "code": "no-individual-or-entity-with-signficant-control",
+          "companies": 2
+        },
+        {
+          "code": "none_filed",
+          "companies": 2
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,319 @@
+{
+  "format": "ubograph-analytics-negatives/1",
+  "note": "Each item mutates a copy of the base file named by `target` (insights, facts and runs: the demo examples in this folder; queries: contracts/relate_analytics.json; features: contracts/relate_features.json). schema says whether the JSON schema alone must refuse it; the readers (web/src/analytics/parse.ts, tests/test_analytics_contract.py) must refuse every item.",
+  "items": [
+    {
+      "id": "extra_key",
+      "target": "insights",
+      "op": "add",
+      "path": [
+        "counts",
+        "extra"
+      ],
+      "value": 1,
+      "schema": true,
+      "why": "an unlisted key"
+    },
+    {
+      "id": "float",
+      "target": "insights",
+      "op": "set",
+      "path": [
+        "counts",
+        "companies"
+      ],
+      "value": 1.5,
+      "schema": true,
+      "why": "a float where an integer is required"
+    },
+    {
+      "id": "float_us",
+      "target": "runs",
+      "op": "set",
+      "path": [
+        "dataset_runs",
+        "counts",
+        "us"
+      ],
+      "value": 2.5,
+      "schema": true,
+      "why": "a float time"
+    },
+    {
+      "id": "k_string",
+      "target": "insights",
+      "op": "set",
+      "path": [
+        "blocks",
+        "ubo_ranking",
+        "items",
+        0,
+        "person",
+        "key"
+      ],
+      "value": "k:aaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "schema": true,
+      "why": "a raw reach key as a person key"
+    },
+    {
+      "id": "k_text",
+      "target": "insights",
+      "op": "set",
+      "path": [
+        "blocks",
+        "ubo_ranking",
+        "items",
+        0,
+        "person",
+        "text"
+      ],
+      "value": "Jane k:aaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "schema": true,
+      "why": "a reach key inside a visible string"
+    },
+    {
+      "id": "birth_key",
+      "target": "facts",
+      "op": "add",
+      "path": [
+        "persons",
+        "p:W0001",
+        "born"
+      ],
+      "value": "1980-01",
+      "schema": true,
+      "why": "a birth field on a person"
+    },
+    {
+      "id": "unknown_format",
+      "target": "runs",
+      "op": "set",
+      "path": [
+        "format"
+      ],
+      "value": "ubograph-relate-runs/2",
+      "schema": true,
+      "why": "a format this reader does not know"
+    },
+    {
+      "id": "unknown_capability",
+      "target": "queries",
+      "op": "set",
+      "path": [
+        "items",
+        0,
+        "capability"
+      ],
+      "value": "teleport",
+      "schema": true,
+      "why": "a capability outside the vocabulary"
+    },
+    {
+      "id": "unknown_feature_capability",
+      "target": "features",
+      "op": "set",
+      "path": [
+        "items",
+        0,
+        "capability"
+      ],
+      "value": "teleport",
+      "schema": true,
+      "why": "the same in the feature list"
+    },
+    {
+      "id": "unknown_query_id",
+      "target": "insights",
+      "op": "set",
+      "path": [
+        "blocks",
+        "loops",
+        "query"
+      ],
+      "value": "made_up",
+      "schema": true,
+      "why": "a block that names no known query"
+    },
+    {
+      "id": "unknown_run_query",
+      "target": "runs",
+      "op": "add",
+      "path": [
+        "dataset_runs",
+        "made_up"
+      ],
+      "value": {
+        "rows": 1,
+        "us": 1
+      },
+      "schema": true,
+      "why": "a recorded run of no known query"
+    },
+    {
+      "id": "missing_chip",
+      "target": "insights",
+      "op": "set",
+      "path": [
+        "blocks",
+        "groups",
+        "items",
+        0,
+        "sample",
+        0
+      ],
+      "value": "c:ZZ099999",
+      "schema": false,
+      "why": "a named company with no chip"
+    },
+    {
+      "id": "officer_edge",
+      "target": "insights",
+      "op": "set",
+      "path": [
+        "edges",
+        "r:001",
+        "type"
+      ],
+      "value": "OFFICER_OF",
+      "schema": true,
+      "why": "an officer edge on an analytics page"
+    },
+    {
+      "id": "register_path",
+      "target": "insights",
+      "op": "set",
+      "path": [
+        "nodes",
+        "c:ZZ040101",
+        "sub"
+      ],
+      "value": "/officers/abc",
+      "schema": true,
+      "why": "a UK register path in a string"
+    },
+    {
+      "id": "reach_group_of_one",
+      "target": "facts",
+      "op": "set",
+      "path": [
+        "reach",
+        "7"
+      ],
+      "value": [
+        "p:W0001"
+      ],
+      "schema": true,
+      "why": "a reach group with fewer than 2 people"
+    },
+    {
+      "id": "empty_with_items",
+      "target": "insights",
+      "op": "set",
+      "path": [
+        "blocks",
+        "loops",
+        "status"
+      ],
+      "value": "empty",
+      "schema": false,
+      "why": "status empty while items exist"
+    },
+    {
+      "id": "loop_not_closed",
+      "target": "insights",
+      "op": "set",
+      "path": [
+        "blocks",
+        "loops",
+        "items",
+        0,
+        "size"
+      ],
+      "value": 2,
+      "schema": false,
+      "why": "a loop whose size does not match its nodes"
+    },
+    {
+      "id": "write_query",
+      "target": "queries",
+      "op": "set",
+      "path": [
+        "items",
+        0,
+        "text"
+      ],
+      "value": "CREATE (n:Company {id: 'x'}) RETURN n",
+      "schema": false,
+      "why": "a shown query that writes"
+    },
+    {
+      "id": "params_nested",
+      "target": "runs",
+      "op": "set",
+      "path": [
+        "dataset_params",
+        "path",
+        "a"
+      ],
+      "value": {
+        "x": 1
+      },
+      "schema": true,
+      "why": "a recorded parameter that is neither a whole number nor text"
+    },
+    {
+      "id": "params_missing_search",
+      "target": "runs",
+      "op": "delete",
+      "path": [
+        "dataset_params",
+        "search"
+      ],
+      "schema": false,
+      "why": "a recorded search run with no parameters to show"
+    },
+    {
+      "id": "total_below_items",
+      "target": "insights",
+      "op": "set",
+      "path": [
+        "blocks",
+        "unidentified",
+        "total"
+      ],
+      "value": 1,
+      "schema": false,
+      "why": "a block total smaller than the items it lists"
+    },
+    {
+      "id": "items_total_below_items",
+      "target": "insights",
+      "op": "set",
+      "path": [
+        "blocks",
+        "ubo_ranking",
+        "items",
+        0,
+        "items_total"
+      ],
+      "value": 1,
+      "schema": false,
+      "why": "a row total smaller than the companies it lists"
+    },
+    {
+      "id": "rank_gap",
+      "target": "insights",
+      "op": "set",
+      "path": [
+        "blocks",
+        "ubo_ranking",
+        "items",
+        0,
+        "rank"
+      ],
+      "value": 3,
+      "schema": false,
+      "why": "ranks that do not run 1 to n"
+    }
+  ]
+}

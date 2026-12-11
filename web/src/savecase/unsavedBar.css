@@ -1,0 +1,37 @@
+/* OWNER-1025: the small bar at the top of the side panel after a reload that left a case unsaved. One sentence and its three answers: Restore is the one that fills, the others stay quiet. */
+.explore-unsaved {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--live-soft);
+  box-shadow: inset 0 -1px var(--hair);
+  color: var(--text);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+}
+.explore-unsaved-text { margin: 0; font-weight: 600; }
+.explore-unsaved-actions { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.explore-unsaved-btn {
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+.explore-unsaved-btn:hover { background: var(--p1); }
+.explore-unsaved-btn[data-primary] { background: var(--live-strong); color: var(--on-live-strong); }
+.explore-unsaved-btn[data-primary]:hover { background: var(--live-strong); filter: brightness(1.08); }
+.explore-unsaved-btn:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+@media (pointer: coarse), (max-width: 480px) { .explore-unsaved-btn { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .explore-unsaved-btn { transition: none; } }
+@media (forced-colors: active) { .explore-unsaved-btn { border: 1px solid ButtonText; } .explore-unsaved-btn[data-primary] { background: Highlight; color: HighlightText; forced-color-adjust: none; } }

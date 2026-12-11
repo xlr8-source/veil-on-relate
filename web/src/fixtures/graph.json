@@ -1,0 +1,199 @@
+{
+  "nodes": [
+    {
+      "id": "c:ZZ000501",
+      "label": "Company",
+      "text": "Brindle Mill Foods Ltd",
+      "sub": "ZZ000501",
+      "badge": null
+    },
+    {
+      "id": "c:ZZ000502",
+      "label": "Company",
+      "text": "Hollow Oak Group Ltd",
+      "sub": "ZZ000502",
+      "badge": null
+    },
+    {
+      "id": "c:ZZ000503",
+      "label": "Company",
+      "text": "Fennel Quay Trading Ltd",
+      "sub": "ZZ000503",
+      "badge": null
+    },
+    {
+      "id": "p:P501",
+      "label": "Person",
+      "text": "Jane D.",
+      "sub": "British, lives in Jersey",
+      "badge": null
+    },
+    {
+      "id": "p:P502",
+      "label": "Person",
+      "text": "Omar K.",
+      "sub": "Moroccan, lives in United Kingdom",
+      "badge": null
+    },
+    {
+      "id": "p:P503",
+      "label": "Person",
+      "text": "Lena V.",
+      "sub": "Dutch, lives in Netherlands",
+      "badge": null
+    },
+    {
+      "id": "e:E501",
+      "label": "Entity",
+      "text": "Tamarisk Holdings Limited",
+      "sub": "Entity, Jersey",
+      "badge": null
+    },
+    {
+      "id": "c:ZZ000511",
+      "label": "Company",
+      "text": "Amber Wharf Ltd",
+      "sub": "ZZ000511",
+      "badge": null
+    },
+    {
+      "id": "c:ZZ000512",
+      "label": "Company",
+      "text": "Birch Wharf Ltd",
+      "sub": "ZZ000512",
+      "badge": null
+    },
+    {
+      "id": "c:ZZ000513",
+      "label": "Company",
+      "text": "Cobalt Wharf Ltd",
+      "sub": "ZZ000513",
+      "badge": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "o:501",
+      "type": "OFFICER_OF",
+      "src": "p:P503",
+      "dst": "c:ZZ000501",
+      "lo": null,
+      "hi": null,
+      "text": null
+    },
+    {
+      "id": "r:501",
+      "type": "CONTROLS",
+      "src": "p:P501",
+      "dst": "c:ZZ000502",
+      "lo": 7500,
+      "hi": 10000,
+      "text": "75 percent or more"
+    },
+    {
+      "id": "r:502",
+      "type": "CONTROLS",
+      "src": "e:E501",
+      "dst": "c:ZZ000502",
+      "lo": 2501,
+      "hi": 5000,
+      "text": "more than 25 up to 50 percent"
+    },
+    {
+      "id": "r:503",
+      "type": "CONTROLS",
+      "src": "c:ZZ000502",
+      "dst": "c:ZZ000501",
+      "lo": 7500,
+      "hi": 10000,
+      "text": "75 percent or more"
+    },
+    {
+      "id": "r:504",
+      "type": "CONTROLS",
+      "src": "p:P502",
+      "dst": "c:ZZ000501",
+      "lo": 2501,
+      "hi": 5000,
+      "text": "more than 25 up to 50 percent"
+    },
+    {
+      "id": "r:505",
+      "type": "CONTROLS",
+      "src": "c:ZZ000502",
+      "dst": "c:ZZ000503",
+      "lo": 2501,
+      "hi": 5000,
+      "text": "more than 25 up to 50 percent"
+    },
+    {
+      "id": "r:511",
+      "type": "CONTROLS",
+      "src": "c:ZZ000511",
+      "dst": "c:ZZ000512",
+      "lo": 5001,
+      "hi": 7499,
+      "text": "more than 50 and under 75 percent"
+    },
+    {
+      "id": "r:512",
+      "type": "CONTROLS",
+      "src": "c:ZZ000512",
+      "dst": "c:ZZ000513",
+      "lo": 5001,
+      "hi": 7499,
+      "text": "more than 50 and under 75 percent"
+    },
+    {
+      "id": "r:513",
+      "type": "CONTROLS",
+      "src": "c:ZZ000513",
+      "dst": "c:ZZ000511",
+      "lo": 5001,
+      "hi": 7499,
+      "text": "more than 50 and under 75 percent"
+    }
+  ],
+  "layout": {
+    "c:ZZ000501": [
+      620,
+      380
+    ],
+    "c:ZZ000502": [
+      380,
+      380
+    ],
+    "c:ZZ000503": [
+      380,
+      160
+    ],
+    "p:P501": [
+      140,
+      280
+    ],
+    "p:P502": [
+      860,
+      380
+    ],
+    "p:P503": [
+      860,
+      160
+    ],
+    "e:E501": [
+      140,
+      500
+    ],
+    "c:ZZ000511": [
+      200,
+      800
+    ],
+    "c:ZZ000512": [
+      440,
+      880
+    ],
+    "c:ZZ000513": [
+      440,
+      700
+    ]
+  }
+}
