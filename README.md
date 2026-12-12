@@ -8,7 +8,7 @@ Site: https://veil-on-relate.pages.dev (no key needed; live Ask = run locally wi
 
 Every company, person and holding in the demo is invented. The world is built to mirror patterns found in public ownership registers: long chains, loops, offshore holders, nominee officers and formation agents. Any likeness to a real company or person is chance.
 
-Built for public ownership registers such as the UK's persons with significant control register. The demo data is invented and VEIL connects to no register: see [Why the data is invented](#why-the-data-is-invented).
+Built for public ownership registers such as the UK's persons with significant control register. The demo data is invented only to follow the contest rules, which ban other people's personal data without their permission (Section 11). You can use your real data: press "Upload your .rl file" on Explore or Insights and load your own Relate file, for example one built from a real register. It connects to no register itself: see [Why the data is invented](#why-the-data-is-invented).
 
 What is in: see CHANGELOG.md.
 
@@ -24,13 +24,13 @@ Explore lets you open a Trace report on any company, in the demo graph or in you
 | --- | --- | --- |
 | Relate and connected context (30) | One Relate file holds the whole product: 800 nodes and 726 links. Queries follow owner chains up to eight layers deep. Relate runs as the CLI, as the Python package and as WebAssembly in the browser tab. | [How it uses Relate](#how-it-uses-relate), [Relate features used](#relate-features-used), [docs/STORE.md](docs/STORE.md) |
 | Functionality (25) | Ask, Explore, Trace and Insights run on the invented world. `make verify` runs the worked example on the committed `.rl` file with the Relate CLI and prints two paths with the exact Cypher. Ask plays 11 recorded answers with no key. | [Features](#features), [Setup and run](#setup-and-run), [AGENTS.md](AGENTS.md) |
-| Usefulness (20) | Answers "who really controls this company?" for analysts, journalists and investigators. You can load your own Relate file. Explore, Trace and Insights run on it, in your tab. | [Your own data](#your-own-data), [Why the data is invented](#why-the-data-is-invented) |
+| Usefulness (20) | Answers "who really controls this company?" for analysts, journalists and investigators. You can load your own Relate file. Explore, Trace and Insights run on it, in your tab. The demo is invented only to follow the contest's privacy rule. | [Your own data](#your-own-data), [Why the data is invented](#why-the-data-is-invented) |
 | Docs and reproducibility (15) | A fresh clone builds and runs with no Docker and no account. Each Relate feature links to the line that uses it. The tests run offline. | [Setup and run](#setup-and-run), [Relate features used](#relate-features-used), [docs/DATA.md](docs/DATA.md) |
 | Creativity (10) | Ownership shown as a graph you can ask questions of: the answer lights up the chain, with its query under it. Any Relate file can be investigated the same way. | [Features](#features), [Your own data](#your-own-data) |
 
 ## Why the data is invented
 
-VEIL is about who owns and runs companies, so a real ownership register is full of other people's personal data. The contest rules say, in Section 11 (Privacy) at https://relate.devpost.com/rules: "Do not include personal data of other people in your submission without their permission." We could not get that permission from the many people on any such register, so VEIL ships an invented world: every company, person and holding is made up, built to mirror what real registers show (chains, loops, offshore holders, nominee officers and formation agents; see [docs/DATA.md](docs/DATA.md)).
+VEIL is about who owns and runs companies, so a real ownership register is full of real people's names and personal data. The contest rules say, in Section 11 (Privacy) at https://relate.devpost.com/rules: "Do not include personal data of other people in your submission without their permission." We could not get that permission from the many people on any such register, so VEIL ships an invented world, only to follow that rule and stay eligible. Every company, person and holding is made up, built to mirror what real registers show (chains, loops, offshore holders, nominee officers and formation agents; see [docs/DATA.md](docs/DATA.md)).
 
 The invented world is the demo. VEIL itself is a workbench for your own files. Load any Relate file, or the pack that `make pack` writes, and Explore, Trace and Insights run on it in your browser tab. Nothing leaves your machine. Ask on your own file needs your own AI key and sends query results to the AI provider you choose. See [Your own data](#your-own-data).
 
@@ -113,7 +113,7 @@ Every feature below is in the code. Items marked **local only** need the live As
 
 ### Your own data
 
-- **Upload your .rl file**: on Explore or Insights, open a Relate file saved in JSON format, or the `.jsonl.gz` pack that `make pack` writes. It is read in your tab and nothing leaves your machine. Trace and Insights then run on your file.
+- **Upload your .rl file (use your real data)**: on Explore or Insights, open a Relate file saved in JSON format, or the `.jsonl.gz` pack that `make pack` writes. It is read in your tab and nothing leaves your machine. Trace and Insights then run on your file.
 - **Plain refusals**: a file that is too big, damaged, not a Relate file or saved as Parquet is refused in plain words. For Parquet it shows the `relate clone` line to copy.
 - **Second sample file**: the `samples` folder holds another invented world with 1,000 nodes. Upload it to try the button. See Setup and run for its name and how it is rebuilt.
 - **Back to the demo**: return to the demo, then go Back to your file without uploading it again.
