@@ -68,13 +68,9 @@ Every feature below is in the code. Items marked **local only** need the live As
 - **Add your AI key** (**local only**): on a local build, paste an Anthropic key in the page. It stays in that tab, goes only to Anthropic, and Forget key removes it.
 - **Live Ask door** (**local only**): `ANTHROPIC_API_KEY=your-key make ai-dev` starts the local door. See Keys.
 
-![Ask: "Are there ownership loops anywhere?" The three loops are listed and lit on the graph](docs/devpost/10-ask-ownership-loops.png)
+![Ask with an AI key on: the worked example "Are there ownership loops anywhere?" lists the three loops and lights them on the graph](docs/devpost/14-ask-loops-key-on.png)
 
-![Ask: "Who holds the most companies?" The top holders are ranked and shown on the graph](docs/devpost/11-ask-most-companies.png)
-
-![Ask: a chart of companies held from outside the UK, by country, on the full graph](docs/devpost/12-ask-chart-outside-uk.png)
-
-![Ask: a chart of companies by filed status, as shares, on the full graph](docs/devpost/13-ask-chart-filed-status.png)
+![Ask with an AI key on: the worked example "Who holds the most companies?" ranks the top holders on the full graph](docs/devpost/15-ask-most-companies-key-on.png)
 
 ### Explore: Trace
 
